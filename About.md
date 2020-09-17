@@ -5,7 +5,7 @@ Welcome to the Hierarchical-Sensor-Monitoring wiki!
 
 **Program features:**
 * collection of information about data streams passing through specific devices, saving it in the program database;
-* data collection via SNMP, Netflow and many other protocols;
+* data collection via GRPC, https protocols;
 * viewing statistics in the database in the form of graphs and tables;
 * statistics of transmitted data packets and ping time;
 * viewing results in real time or for a certain period of time in the past on different devices;
