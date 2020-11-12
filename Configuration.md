@@ -42,3 +42,20 @@ Server is now configured to work in a data collection mode, follow next steps co
 9. Put server certificate file, which usually has .pfx extension, to this folder (the name of the certificate should have been written in config.xml file at the step 4.
 10. Put client certificates, which usually have .crt extension, to this folder (please notice, that the files must have the names, which were used in 7.2)
 Server configuration is now done, you may use the whole product functionality as soon as you configure and start the first client app
+
+## Client configuration
+
+Here are the steps for configuring HSM desktop client properly:
+1. Create a folder with name 'Config' in the folder, where you have installed HSM client (if the config folder does not already exist)
+2. Create a file named 'Config.xml'.
+3. Your config file must be looking similar to this one:
+```
+<?xml version="1.0" ?>
+<config>
+	<connection address="https://localhost" port="5015" />
+</config>
+```
+4. Put the address of the HSM server you want to connect in the 'address' attribute, and write the port from 'gRPCPort' in server configuration in the 'port' attribute.
+5. Return to 'Config' folder and create a folder named 'Certificates'
+6. Put your client SSL certificate file, the one which contains both public and private keys, into 'Certificates' folder.
+That's it, you have now configured your HSM client and it is ready to start.
