@@ -36,7 +36,7 @@ Server is now configured to work in a data collection mode, follow next steps co
 7. Add 'user' node for every user you want to be able to connect to the server
 * Write username as a 'Name' attribute value
 * Write client certificate name for the user in the 'Certificate' attribute.
-*IMPORTANT!!! Please note, that every client app must have a unique username and certificate to login, otherwise, sensor updates will be missing!
+* IMPORTANT!!! Please note, that every client app must have a unique username and certificate to login, otherwise, sensor updates will be missing!
 * Add 'product' node, and put the product name in the 'Name' attribute for every product you want the user to be able to monitor. (The feature is currently disabled).
 8. Create a folder named 'Certificates' in the 'Config' folder
 9. Put server certificate file, which usually has .pfx extension, to this folder (the name of the certificate should have been written in config.xml file at the step 4.
