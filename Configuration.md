@@ -6,12 +6,13 @@ Here are the steps to configure HSM server to work properly.
 1. Create a folder with name 'Config' in the folder, where HSM server is installed.
 2. Create a file with name 'config.xml'
 3. Here are the example of the file contents
-`<?xml version="1.0" ?>
+``<?xml version="1.0" ?>
 <config>
   <serverConfiguration certificate="hsm.server.pfx">
     <endpointsConfiguration gRPCPort="5015" sensorsPort="44330"/>
   </serverConfiguration>
 </config>`
+`a`
 4. Parameter 'certificate', which is in the node 'serverConfiguration', should contain the name of your server certificate file without the path
 5. The parameters of the 'endpointsConfiguration' have the following meanings:
 5.1. gRPCPort - the parameter is a port number, which all desktop client apps will be using to connect via gRPC protocol.
