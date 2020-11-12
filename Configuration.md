@@ -1,4 +1,4 @@
-HSM server needs some configuration steps to be performed before using it. Configuration steps for HSM server are provided first, if you have a working HSM server and need to configure a new client, go to the Client configuration section.
+HSM server needs some configuration steps to be performed before using it. Configuration steps for HSM server are provided first, if you have a working HSM server and need to configure a new client, go to the [Client configuration section](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration#client-configuration).
 
 ## Server configuration
 
