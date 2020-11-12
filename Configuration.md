@@ -55,7 +55,7 @@ Here are the steps for configuring HSM desktop client properly:
 	<connection address="https://localhost" port="5015" />
 </config>
 ```
-4. Put the address of the HSM server you want to connect in the 'address' attribute, and write the port from 'gRPCPort' in server configuration in the 'port' attribute.
+4. Put the address of the HSM server you want to connect in the 'address' attribute, and write the port from 'gRPCPort' in [server configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration#server-configuration) in the 'port' attribute.
 5. Return to 'Config' folder and create a folder named 'Certificates'
 6. Put your client SSL certificate file, the one which contains both public and private keys, into 'Certificates' folder.
 That's it, you have now configured your HSM client and it is ready to start.
