@@ -21,7 +21,7 @@ Here are the steps to configure HSM server to work properly.
 Server is now configured to work in a data collection mode, follow next steps co configure client connections
 6. Create a file with name 'Users.xml'
 7. Here are the example of the file contents
-`<?xml version="1.0" ?>
+```<?xml version="1.0" ?>
 <users>
   <user Name="test" Certificate="test.crt">
     <products>
@@ -30,7 +30,7 @@ Server is now configured to work in a data collection mode, follow next steps co
 	  <product Name="TEST" />
 	</products>	  
   </user>
-</users>`
+</users>```
 7. Add 'user' node for every user you want to be able to connect to the server
 7.1. Write username as a 'Name' attribute value
 7.2. Write client certificate name for the user in the 'Certificate' attribute. 
