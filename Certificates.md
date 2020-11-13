@@ -104,3 +104,10 @@ That is it: you can use certificate file (the one with .crt extension) to place 
 
 ## How to make pfx
 Use this to create a .pfx file from existing .key and .crt files:
+```
+openssl pkcs12 -export -out certificate.pfx -inkey certificate.key -in certificate.crt
+```
+If you also have a CA and or (and) an intermediate certificate, use this command:
+```
+openssl pkcs12 -export -out certificate.pfx -inkey certificate.key -in certificate.crt -in intermediate.crt -in ca.crt
+```
