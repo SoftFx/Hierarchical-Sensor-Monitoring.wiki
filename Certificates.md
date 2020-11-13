@@ -28,10 +28,62 @@ Organizational Unit Name (eg, section) []:
 Common Name (e.g. server FQDN or YOUR name) []:
 Email Address []:
 ```
-Root CA certificate is now created, you just need to install it as a Trusted Root Certificate Authority.
+Root CA certificate is now created, you just need to install it as a Trusted Root Certificate Authority (for example, you can doubleclick on your ca.crt file and follow the instructions).
 
 
 ## Creating Server Certificate
+1. Start from creating private key (you can use 2048 to make the key shorter):
+```
+openssl genrsa -out server.key 4096
+```
+2. Next step is generating the signing request:
+```
+openssl req -new -key server.key -out server.csr
+```
+You will be asked questions, as when creating CA, you can use configuration file, which also allows to specify some important parameters, for example subjectAltName, the example of config file:
+```
+###############################################
+# Remaining options below  should not be edited
+###############################################
 
+[ req ]
+default_bits = 4096
+distinguished_name  = req_distinguished_name
+req_extensions     = req_ext
+
+[ req_distinguished_name ]
+countryName                  = Country Name (2 letter code)
+countryName_default          = RU
+stateOrProvinceName          = State or Province Name (full name)
+stateOrProvinceName_default  = Russia
+localityName                 = Locality Name (eg, city)
+localityName_default         = Irkutsk
+organizationName             = Organization Name (eg, company)
+organizationName_default     = Example, Co.
+commonName                   = Common Name (eg, YOUR name or FQDN)
+commonName_max               = 64
+
+[ req_ext ]
+basicConstraints = CA:FALSE
+keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+
+###############################################
+# Edit this line to set subjectAltName contents
+###############################################
+subjectAltName          = DNS:example.com, DNS:www.example.com, DNS:example.net
+```
+If you use configuration file, the command should be the following (the configuration file will have name openssl-csr.cnf in the below examples):
+```
+openssl req -new -key server.key -config openssl-csr.cnf -reqexts req_ext -out server.csr
+```
+
+3. Final step is signing your request with certificate authority:
+```
+openssl ca -cert ca.crt -keyfile ca.key -in server.csr -out server.crt
+```
+Or, if you used configuration file, you can rather use the following command:
+```
+openssl x509 -req -days 365  -CA ca.crt -CAkey ca.key -set_serial 01 -extfile openssl-csr.cnf -extensions req_ext -in server.csr -out server.crt
+```
 ## Creating Client Certificate
 
