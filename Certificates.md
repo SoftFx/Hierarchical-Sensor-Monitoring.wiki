@@ -7,7 +7,7 @@ Here is the guide for creating your own Certificate Authority, then creating you
 Please note, that HSM server app currently requires .crt files for client certificate public keys to be used in server app, as well as .pfx client certificate file to be used in client desktop app.
 
 ## Creating Certificate Authority (CA)
-Note: if you have an existing CA and want to use it, you can simply skip this step and go to [Client certificate]() or rather [Server certificate]().
+Note: if you have an existing CA and want to use it, you can simply skip this step and go to [Client certificate](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Certificates#creating-client-certificate) or rather [Server certificate](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Certificates#creating-server-certificate).
 
 ## Creating Server Certificate
 
