@@ -87,3 +87,20 @@ openssl x509 -req -days 365  -CA ca.crt -CAkey ca.key -set_serial 01 -extfile op
 ```
 ## Creating Client Certificate
 
+Creating client certificate requires almost same steps:
+1. Start from creating private key (you can use 2048 to make the key shorter):
+```
+openssl genrsa -out client.key 4096
+```
+2. Next step is generating the signing request:
+```
+openssl req -new -key client.key -out client.csr
+```
+3. The you just need to sign your certificate with CA:
+```
+openssl x509 -sha256 -req -in client.csr -out client.crt -CA ca.crt -CAkey ca.key -CAcreateserial -days 1095
+```
+That is it: you can use certificate file (the one with .crt extension) to place it in Certificates folder in HSM server folder, but you need to create .pfx file to use it in client app. You can simply go to []().
+
+## How to make pfx
+Use this to create a .pfx file from existing .key and .crt files:
