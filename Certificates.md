@@ -8,3 +8,8 @@ Please note, that HSM server app currently requires .crt files for client certif
 
 ## Creating Certificate Authority (CA)
 Note: if you have an existing CA and want to use it, you can simply skip this step and go to [Client certificate]() or rather [Server certificate]().
+
+## Creating Server Certificate
+
+## Creating Client Certificate
+
