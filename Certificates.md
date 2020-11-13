@@ -85,6 +85,7 @@ Or, if you used configuration file, you can rather use the following command:
 ```
 openssl x509 -req -days 365  -CA ca.crt -CAkey ca.key -set_serial 01 -extfile openssl-csr.cnf -extensions req_ext -in server.csr -out server.crt
 ```
+HSM server requires .pfx certificate file, which is just another way of storing certificates and having both private and public keys in the same file. To create the file, follow the instructions [How to make .pfx certificate file](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Certificates#how-to-make-pfx).
 ## Creating Client Certificate
 
 Creating client certificate requires almost same steps:
@@ -100,7 +101,7 @@ openssl req -new -key client.key -out client.csr
 ```
 openssl x509 -sha256 -req -in client.csr -out client.crt -CA ca.crt -CAkey ca.key -CAcreateserial -days 1095
 ```
-That is it: you can use certificate file (the one with .crt extension) to place it in Certificates folder in HSM server folder, but you need to create .pfx file to use it in client app. You can simply go to []().
+That is it: you can use certificate file (the one with .crt extension) to place it in Certificates folder in HSM server folder, but you need to create .pfx file to use it in client app. You can simply go to [How to make .pfx file](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Certificates#how-to-make-pfx).
 
 ## How to make pfx
 Use this to create a .pfx file from existing .key and .crt files:
