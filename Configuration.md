@@ -9,18 +9,12 @@ Here are the steps to configure HSM server to work properly.
 ```
 <?xml version="1.0" ?>
 <config>
-  <serverConfiguration certificate="hsm.server.pfx">
-    <endpointsConfiguration gRPCPort="5015" sensorsPort="44330"/>
-  </serverConfiguration>
+  <serverConfiguration certificate="hsm.server.pfx" />
 </config>
 ```
 4. Parameter 'certificate', which is in the node 'serverConfiguration', should contain the name of your server certificate file without the path
-5. The parameters of the 'endpointsConfiguration' have the following meanings:
-*  gRPCPort - the parameter is a port number, which all desktop client apps will be using to connect via gRPC protocol.
-* sensorsPort - the port for receiving data, which should be used when send it to the server (Link will be added later)
-Server is now configured to work in a data collection mode, follow next steps co configure client connections
-6. Create a file with name 'Users.xml'
-7. Here are the example of the file contents
+5. Create a file with name 'Users.xml'
+6. Here are the example of the file contents
 ```
 <?xml version="1.0" ?>
 <users>
@@ -55,7 +49,7 @@ Here are the steps for configuring HSM desktop client properly:
 	<connection address="https://localhost" port="5015" />
 </config>
 ```
-4. Put the address of the HSM server you want to connect in the 'address' attribute, and write the port from 'gRPCPort' in [server configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration#server-configuration) in the 'port' attribute.
+4. Put the address of the HSM server you want to connect in the 'address' attribute. HSM client app uses a specific 5015 port for communicating with the server, so simply put '5015' as the value of 'port' attribute.
 5. Return to 'Config' folder and create a folder named 'Certificates'
 6. Put your client SSL certificate file, the one which contains both public and private keys, into 'Certificates' folder.
 That's it, you have now configured your HSM client and it is ready to start.
