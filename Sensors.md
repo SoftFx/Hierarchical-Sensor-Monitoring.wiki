@@ -10,5 +10,5 @@ When data is sent to the server, two parameters are required. The parameters do 
 
 * **Path** - a string of specific format, which shows the path to the sensor inside a tree. A product is a tree root and the sensor is a tree leaf.
 
-**Path** has the following format: "branch1/branch2/branch3/sensor_name". "branch1", "branch2" and "branch3" display the path to the sensor, "sensor_name" is the name of the particular sensor.
+**Path** has the following format: "branch1/branch2/branch3/sensor_name". "branch1", "branch2" and "branch3" display the path to the sensor, "sensor_name" is the name of the particular sensor. The string after the last '/' symbol in the path is considered to be the sensor name, if there are no other sensor values with the given name by the given path, a new sensor object is created on the server. Data with incorrect **Path** value is simply ignored.
  
