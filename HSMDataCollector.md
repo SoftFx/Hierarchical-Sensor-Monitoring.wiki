@@ -10,3 +10,16 @@ You can visit the [NuGet page](https://www.nuget.org/packages/HSMDataCollector.H
 
 From version 1.3.13 HSMDataCollector.HSMDataCollector is the only package you need to install, if you want to use previous versions (which is not recommended), you also need to install HSMDataCollector.HSMSensorDataObjects (we recommend to use same version, as HSMDataCollector).
 
+
+## Usage
+
+HSMDataCollector is currently a C# library, so you need to add HSMDataCollector.HSMDataCollector to your project. To start using DataCollector, create an instance of IDataCollector intreface:
+
+```C#
+IDataCollector collector = new DataCollector("2201cd7959dc87a1dc82b8abf29f48", "https://localhost", 44330)
+collector.Initialize()
+```
+
+The first parameter is a product key, [go here to learn more about product keys](). Second parameter is your HSM server address, and the third parameter is HSM server swagger port, which is usually 44330 if there is no other port routing configuration. Method Initialize() must be called before any other method you use.
+
+
