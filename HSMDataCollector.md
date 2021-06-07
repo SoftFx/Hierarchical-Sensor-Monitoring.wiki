@@ -42,11 +42,17 @@ IDataCollector supports creating different sensors of 6 common types: boolean, i
 
 ### Boolean sensor
 
-Sensor value has boolean type, which means it can be true or false only. The data is passed to a sending queue immediately.
+Sensor value has boolean type, which means it can be true or false only. The data is passed to a sending queue immediately. The usage is the following:
+```C#
+var boolSensor = collector.CreateBoolSensor("sensors/vs/bool2");
+boolSensor.AddValue(true);
+boolSensor.AddValue(true, "True value");
+boolSensor.AddValue(false, SensorStatus.Error, "False value comment");
+```
 
 ### Integer sensor
 
-The value is an integer number, which is 'int' type from c# language. The value is also sent immediately, values history is a graph on the client side.
+The value is an integer number, which is 'int' type from C# language. The value is also sent immediately, values history is a graph on the client side.
 
 ### Double sensor
 
