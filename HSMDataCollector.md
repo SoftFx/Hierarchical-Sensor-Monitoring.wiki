@@ -23,3 +23,21 @@ collector.Initialize();
 The first parameter is a product key, [go here to learn more about product keys](). Second parameter is your HSM server address, and the third parameter is HSM server swagger port, which is usually 44330 if there is no other port routing configuration. Method Initialize() must be called before any other method you use.
 
 IDataCollector is derived from IDisposable interface, which means that IDataCollector can be applied inside the 'using' clause. Method IDataCollector.Stop() must be called at the end of the program. You may skip calling this method if use 'IDataCollector' inside' using.
+
+### Standard sensors
+
+IDataCollector provides standard groups of sensors. They monitor current working process and operating system. Add the following lines to initialize this sensors:
+
+```C#
+collector.InitializeSystemMonitoring(true, true);
+collector.InitializeProcessMonitoring(true, true, true);
+collector.MonitorServiceAlive();
+```
+
+InitializeSystemMonitoring() creates sensors, which collect information about free RAM and common CPU usage. The data is stored in five minute bars. InitializeProcessMonitoring() creates three sensors: current process thread count, current process CPU usage, and current process RAM usage. MonitorServiceAlive creates one sensor, which sends boolean 'true' values every 15 seconds. PLEASE NOTE, that 
+
+### Common sensor types
+
+IDataCollector supports creating different sensors of 6 common types: boolean, int, double, string, intBar and doubleBar.
+
+####
