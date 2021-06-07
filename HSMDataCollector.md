@@ -52,7 +52,10 @@ boolSensor.AddValue(false, SensorStatus.Error, "False value comment");
 
 ### Integer sensor
 
-The value is an integer number, which is 'int' type from C# language. The value is also sent immediately, values history is a graph on the client side.
+The value is an integer number, which is 'int' type from C# language. The value is also sent immediately, values history is a graph on the client side. Sensor creation is similar to creation boolean sensor:
+```C#
+var intSensor = collector.CreateIntSensor("sensors/vs/Int1");
+```
 
 ### Double sensor
 
