@@ -1,17 +1,17 @@
 HSMDataCollector is a .Net library for collecting monitoring data and sending it to the running HSM Server. You just create a C# object for a new sensor and call a method to pass new values. Current guide can be applied to versions from 1.3.13 and higher, some features may not have appeared in previous yet.
 
-## Supported versions
+# Supported versions
 
 HSMDataCollector currently supports .Net Framework4.6.1 and higher, and also .Net Core3.0 and higher.
 
-## Installation
+# Installation
 
 You can visit the [NuGet page](https://www.nuget.org/packages/HSMDataCollector.HSMDataCollector/) to learn about the different ways of installing the package, or simply use visual studio to add it. 
 
 From version 1.3.13 HSMDataCollector.HSMDataCollector is the only package you need to install, if you want to use previous versions (which is not recommended), you also need to install HSMDataCollector.HSMSensorDataObjects (we recommend to use same version, as HSMDataCollector).
 
 
-## Usage
+# Usage
 
 HSMDataCollector is currently a C# library, so you need to add HSMDataCollector.HSMDataCollector to your project. To start using DataCollector, create an instance of IDataCollector intreface:
 
@@ -24,7 +24,7 @@ The first parameter is a product key, [go here to learn more about product keys]
 
 IDataCollector is derived from IDisposable interface, which means that IDataCollector can be applied inside the 'using' clause. Method IDataCollector.Stop() must be called at the end of the program. You may skip calling this method if use 'IDataCollector' inside' using.
 
-### Standard sensors
+## Standard sensors
 
 IDataCollector provides standard groups of sensors. They monitor current working process and operating system. Add the following lines to initialize this sensors:
 
@@ -36,8 +36,24 @@ collector.MonitorServiceAlive();
 
 InitializeSystemMonitoring() creates sensors, which collect information about free RAM and common CPU usage. The data is stored in five minute bars. InitializeProcessMonitoring() creates three sensors: current process thread count, current process CPU usage, and current process RAM usage. MonitorServiceAlive creates one sensor, which sends boolean 'true' values every 15 seconds. PLEASE NOTE, that 
 
-### Common sensor types
+## Common sensor types
 
-IDataCollector supports creating different sensors of 6 common types: boolean, int, double, string, intBar and doubleBar.
+IDataCollector supports creating different sensors of 6 common types: boolean, int, double, string, intBar and doubleBar. Every sensor has a 'comment' field, so the comment can be added to every value. There is also a 'status' field, which can be set to make pre-server value validation. Statuses and comments are displayed on the client side if they exist, passing no values is also possible.
 
-####
+### Boolean sensor
+
+Sensor value has boolean type, which means it can be true or false only. The data is passed to a sending queue immediately.
+
+### Integer sensor
+
+The value is an integer number, which is 'int' type from c# language. The value is also sent immediately, values history is a graph on the client side.
+
+### Double sensor
+
+Double sensor is very similar to integer sensor, besides the fact, that the value field has 'double' type. Precision can be set for double values to avoid long terribly looking numbers.
+
+### String sensor
+
+String sensor has a 'string' value field. 
+
+### Integer bar sensor
