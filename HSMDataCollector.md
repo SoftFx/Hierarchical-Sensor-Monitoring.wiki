@@ -82,4 +82,22 @@ stringSensor.AddValue("The process launched successfully", "Automatically create
 stringSensor.AddValue(new Exception().ToString(), SensorStatus.Error, "Error occurred!");
 ```
 
-### Integer bar sensor
+## Bar sensors
+
+Bar sensors give you more opportunities, because they collect data in a "analyzable way". Basically, the bar sensor is a list, which collects all the values within the given period (defaults to 5 minutes), and then sends the following info: values count, last value, min, max, median, average value, and some precentiles. Now the percentiles are the first and the third quartiles, the ability to configure percentiles will be added in later versions. The sensor also sends intermediate values to be displayed in clients, intermediate values interval is 15 seconds by default.
+
+### Integer Bar sensor
+
+Integer bar sensor collects values of integer type. There are methods for creating with default bar time values 1 minute, 5 minutes, 10 minutes, 30 minutes, and an hour. Creation and usage examples:
+
+```C#
+var intMinute = collector.Create1MinIntBarSensor("sensors/IntOneMinute");
+var intFiveMinutes = collector.Create5MinIntBarSensor("sensors/IntFiveMinute");
+var intTenMinutes = collector.Create10MinIntBarSensor("sensors/IntTenMinute");
+var intHalfAnHour = collector.Create30MinIntBarSensor("sensors/IntHalfAnHour");
+var intHour = collector.Create1HrIntBarSensor("sensors/IntHour");
+var intBarCustomTime = collector.CreateIntBarSensor("sensors/CustomTime", 700000, 40000);
+intBarCustomTime.AddValue(31);
+```
+
+### Double Bar sensors
