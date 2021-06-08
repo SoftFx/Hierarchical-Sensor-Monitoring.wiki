@@ -101,3 +101,15 @@ intBarCustomTime.AddValue(31);
 ```
 
 ### Double Bar sensors
+
+Double Bar sensor collects data of double type, creation methods are same as for [Integer Bar Sensor](). Double Bar sensor also allows to specify precision for all values and calculations. Default precision value is 2, which means two decimal digits. The following code snippet demonstrates creation sensor instances and sensor objects usage:
+
+```C#
+var doubleBarMinute = collector.Create1MinDoubleBarSensor("sensors/DoubleBarOneMinute");
+var doubleBarFiveMinutes = collector.Create1MinDoubleBarSensor("sensors/DoubleBarFiveMinutes", 4);
+var doubleBarTenMinutes = collector.Create1MinDoubleBarSensor("sensors/DoubleBarTenMinutes", 10);
+var doubleBarThirtyMinutes = collector.Create1MinDoubleBarSensor("sensors/DoubleBarThirtyMinutes");
+var doubleBarHour = collector.Create1MinDoubleBarSensor("sensors/DoubleBarHour");
+var doubleBarCustomTime = collector.CreateDoubleBarSensor("sensors/CustomTimeDouble", 800000, 20000, 1);
+doubleBarCustomTime.AddValue(876.42567);
+```
