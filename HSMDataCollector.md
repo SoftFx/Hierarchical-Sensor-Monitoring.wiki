@@ -34,7 +34,7 @@ collector.InitializeProcessMonitoring(true, true, true);
 collector.MonitorServiceAlive();
 ```
 
-InitializeSystemMonitoring() creates sensors, which collect information about free RAM and common CPU usage. The data is stored in five minute bars. InitializeProcessMonitoring() creates three sensors: current process thread count, current process CPU usage, and current process RAM usage. MonitorServiceAlive creates one sensor, which sends boolean 'true' values every 15 seconds. PLEASE NOTE, that 
+InitializeSystemMonitoring() creates sensors, which collect information about free RAM and common CPU usage. The data is stored in five minute bars. InitializeProcessMonitoring() creates three sensors: current process thread count, current process CPU usage, and current process RAM usage. MonitorServiceAlive creates one sensor, which sends boolean 'true' values every 15 seconds. PLEASE NOTE, that system and process monitoring are currently not supported on non-Windows operating systems, however the HSMDataCollector library is compatible with .Net Core3.0-5.0 projects as well as with .Net Framework4.7.2 and higher.
 
 ## Common sensor types
 
@@ -44,7 +44,7 @@ IDataCollector supports creating different sensors of 6 common types: boolean, i
 
 Sensor value has boolean type, which means it can be true or false only. The data is passed to a sending queue immediately. The usage is the following:
 ```C#
-var boolSensor = collector.CreateBoolSensor("sensors/vs/bool2");
+var boolSensor = collector.CreateBoolSensor("sensors/Boolean");
 boolSensor.AddValue(true);
 boolSensor.AddValue(true, "True value");
 boolSensor.AddValue(false, SensorStatus.Error, "False value comment");
@@ -54,15 +54,32 @@ boolSensor.AddValue(false, SensorStatus.Error, "False value comment");
 
 The value is an integer number, which is 'int' type from C# language. The value is also sent immediately, values history is a graph on the client side. Sensor creation is similar to creation boolean sensor:
 ```C#
-var intSensor = collector.CreateIntSensor("sensors/vs/Int1");
+var intSensor = collector.CreateIntSensor("sensors/Integer");
+intSensor.AddValue(823);
+intSensor.AddValue(0, "Zero value");
+intSensor.AddValue(-1, SensorStatus.Error, "Error: negative values are not allowed!");
 ```
 
 ### Double sensor
 
-Double sensor is very similar to integer sensor, besides the fact, that the value field has 'double' type. Precision can be set for double values to avoid long terribly looking numbers.
+Double sensor is very similar to integer sensor, besides the fact, that the value field has 'double' type. The following code snippet demonstrates usage of double sensor:
+
+```C#
+var doubleSensor = collector.CreateDoubleSensor("sensors/Double");
+doubleSensor.AddValue(34.42341341);
+doubleSensor.AddValue(1.60934, "Kilometers in one mile");
+doubleSensor.AddValue(0.44, SensorStatus.Warning, "The probability is lower than 0.5");
+```
 
 ### String sensor
 
-String sensor has a 'string' value field. 
+String sensor has a 'string' value field. You still can add comment and status for string sensors, we recommend to use it in combination with other sensors. For example, create boolean sensor to determine whether some action starts or not, and pass launch error to string sensor if such an error occurs. Usage of string sensor:
+
+```C#
+var stringSensor = collector.CreateStringSensor("sensors/String");
+stringSensor.AddValue("Hello world!");
+stringSensor.AddValue("The process launched successfully", "Automatically created message.");
+stringSensor.AddValue(new Exception().ToString(), SensorStatus.Error, "Error occurred!");
+```
 
 ### Integer bar sensor
