@@ -1,4 +1,4 @@
-#Common information
+# Common information
 
 **Sensor** - software tool whose task is to collect, process and provide the information received upon request.
 
