@@ -10,4 +10,3 @@ HSMServer
 
 HSMDataCollector
  - [[HSMDataCollector]]
- - [[DataCollector examples]]
