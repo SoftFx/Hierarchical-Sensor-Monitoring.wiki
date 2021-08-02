@@ -1,6 +1,6 @@
-*Server configuration*
+# Server configuration
 
-**Email invites**
+## Email invites
 
 HSM allows admins and product managers invite new users to register via creating unique register links and sending them via email. Once the user is registered via the link, they are granted the specified role within the specified project. 
 
