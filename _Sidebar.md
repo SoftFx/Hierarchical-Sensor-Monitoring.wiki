@@ -7,7 +7,6 @@ Common information
 
 HSMServer
  - [[Server installation]]
- - [[Server usage]]
 
 HSMDataCollector
  - [[HSMDataCollector]]
