@@ -1,5 +1,5 @@
-[[Home]]
-[[Common information]]
- - [[Architecture]]
- - [[Glossary]]
- - [[About]]
+Home
+Common information
+ Common information: Architecture
+ Common information: Glossary
+ Common information: About
