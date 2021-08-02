@@ -1,7 +1,6 @@
 [[Home]]
 
 Common information
- - [[Architecture]]
  - [[Glossary]]
  - [[Sensors]]
  - [[About]]
