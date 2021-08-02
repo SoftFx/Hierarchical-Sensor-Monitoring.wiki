@@ -12,8 +12,10 @@ Go to [docker.com](https://www.docker.com/) to see the docker installation guide
 
 To download the image just pull it from the dockerhub. Use the following terminal command:
 ```terminal
-docker pull hsmonitoring/hierarchical_sensor_monitoring
+docker pull hsmonitoring/hierarchical_sensor_monitoring:_version_
 ```
+
+Substitute the *_version_* with the HSM server version you want to install. For example, current stable version is 2.1.4.
 
 ## Launching a container
 
