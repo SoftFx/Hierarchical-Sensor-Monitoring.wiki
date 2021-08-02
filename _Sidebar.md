@@ -1,5 +1,12 @@
 [[Home]]
 Common information
- - Common information: [[Architecture]]
- - Common information: [[Glossary]]
- - Common information: [[About]]
+ - [[Architecture]]
+ - [[Glossary]]
+ - [[Sensors]]
+ - [[About]]
+HSMServer
+ - [[Server installation]]
+ - [[Server usage]]
+HSMDataCollector
+ - [[HSMDataCollector]]
+ - [[DataCollector examples]]
