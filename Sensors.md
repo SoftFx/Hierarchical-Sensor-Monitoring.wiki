@@ -54,3 +54,7 @@ String sensor collects values of type 'string'. There is no special plot type, t
 There are two BarSensors: IntegerBarSensor and DoubleBarSensor. They work identically. The only difference is the ability to specify precision for DoubleBarSensor, which is applied to all calculations.
 
 BarSensor is a bit more complicated than all the above sensors: it has two timers and values list inside. One timer, which is called 'big timer', specifies the timeout on which BarData is collected. One more timer, small timer, specifies the time for passing intermediate data to the server. Once the timer passes, some numeric characteristics of the stored data are calculated: mean, median, min, max, quartiles and values count. These numeric parameters are stored in the database. BarSensors are plotted as boxplots.
+
+* File sensor
+
+File sensor is a special sensor, which allows you to store different files. IMPORTANT NOTE: only latest file value is stored. The files can be passed to the server in two shapes: string with all file content and bytes array. Extension and filename can be specified and all extensions can be stored. The only limitation is file size, which is given by the biggest size of HTTPS request. All files can be downloaded to client's computer, some of them can be also viewed directly in browser (like html files).
