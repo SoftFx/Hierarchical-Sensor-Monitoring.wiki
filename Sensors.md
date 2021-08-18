@@ -14,6 +14,7 @@ When data is sent to the server, two parameters are required. The parameters do 
 
 **Path** has the following format: "branch1/branch2/branch3/sensor_name". "branch1", "branch2" and "branch3" display the path to the sensor, "sensor_name" is the name of the particular sensor. The string after the last '/' symbol in the path is considered to be the sensor name, if there are no other sensor values with the given name by the given path, a new sensor object is created on the server. Data with incorrect **Path** value is simply ignored.
 
+
 # Sensor guides
 
 There are some rules you should follow when send monitoring data. The rules are:
@@ -26,4 +27,30 @@ There are some rules you should follow when send monitoring data. The rules are:
 
 * When request sensor history, the type of the last value is used. Unconvertable data is ignored.
 
-* To create new node, simply add the node to the path. The node is created automativally.
+* To create new node, simply add the node to the path. The node is created automatically.
+
+# Sensor types
+
+There are some predefined sensor types. Each type has its' own data type, and has a different plot presenting it.
+
+* Boolean sensor
+
+Boolean sensor has two possible values: true and false. Booleans are presented as 0 (false) and 1(true) on bar plot.
+
+* Int sensor
+
+Integer sensor collects values of type 'int' (defined by C# language specification as 4 bytes number from -2147483648 to 2147483647). The graph, presenting the sensor, is a simple lines graph.
+
+* Double sensor
+
+Double sensor has same practical value as double sensor. The only difference is about value, Double sensor stores values of 'double' C# type. Different precisions can be specified.
+
+* String sensor
+
+String sensor collects values of type 'string'. There is no special plot type, the only way to view the data is simple data table. 
+
+* BarSensor
+
+There are two BarSensors: IntegerBarSensor and DoubleBarSensor. They work identically. The only difference is the ability to specify precision for DoubleBarSensor, which is applied to all calculations.
+
+BarSensor is a bit more complicated than all the above sensors: it has two timers and values list inside. One timer, which is called 'big timer', specifies the timeout on which BarData is collected. One more timer, small timer, specifies the time for passing intermediate data to the server. Once the timer passes, some numeric characteristics of the stored data are calculated: mean, median, min, max, quartiles and values count. These numeric parameters are stored in the database. BarSensors are plotted as boxplots.
