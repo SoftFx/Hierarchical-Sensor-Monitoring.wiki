@@ -1,3 +1,5 @@
+If you do not want to read the whole article, please proceed to [Limitations](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Sensors#limitations) to avoid possible mistakes;
+
 # Common information
 
 **Sensor** - software tool whose task is to collect, process and provide the information received upon request.
@@ -58,3 +60,10 @@ BarSensor is a bit more complicated than all the above sensors: it has two timer
 * File sensor
 
 File sensor is a special sensor, which allows you to store different files. IMPORTANT NOTE: only latest file value is stored. The files can be passed to the server in two shapes: string with all file content and bytes array. Extension and filename can be specified and all extensions can be stored. The only limitation is file size, which is given by the biggest size of HTTPS request. All files can be downloaded to client's computer, some of them can be also viewed directly in browser (like html files).
+
+# Limitations
+
+There are now several limits applied to sensors. 
+* Sensor path must be unique! Two sensors of different types with same path will be interpreted as same sensor which will lead to data loss and unexpectedly looking plots/tables/files with the data.
+* Sensor path nodes is currently limited to 10. This limit may be changed by admins on Admin page.
+* HSMDataCollector passes to the server string representations of the collected data (numbers, booleans and bar datas are converted to strings). These strings must not be longer than 1024 characters, all characters after the 2014th are simply trimmed.
