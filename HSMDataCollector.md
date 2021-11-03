@@ -38,7 +38,7 @@ InitializeSystemMonitoring() creates sensors, which collect information about fr
 
 ## Common sensor types
 
-IDataCollector supports creating different sensors of 6 common types: boolean, int, double, string, intBar and doubleBar. Every sensor has a 'comment' field, so the comment can be added to every value. There is also a 'status' field, which can be set to make pre-server value validation. Statuses and comments are displayed on the client side if they exist, passing no values is also possible.
+IDataCollector supports creating different sensors of 6 common types: boolean, int, double, string, intBar and doubleBar. Every sensor has a 'comment' field, so the comment can be added to every value. There is also a 'status' field, which can be set to make pre-server value validation. Statuses and comments are displayed on the client side if they exist, passing no values is also possible. The types below represent different data types. HSM sensors may also have different functionality, [visit this page](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/DataCollector-sensor-types) to learn more.
 
 ### Boolean sensor
 
