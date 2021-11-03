@@ -29,5 +29,19 @@ IDataCollector.InitializeSystemMonitoring(bool isCPU, bool isFreeRam);
 
 # Current Process
 
-The node collects the information about the current process (HSM Server process). PerformanceCounter class is used for Windows (like for [System Monitoring]().
+The node collects the information about the current process (HSM Server process). PerformanceCounter class is used for Windows (like for [System Monitoring](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Standard-DataCollector-Sensors#system-monitoring). For non-Windows operating systems C# Process class is used.
+
+## Process CPU
+
+The sensor collects CPU usage percentage into a bar. For Windows, the PerformanceCounter has the following parameters: categoryName = 'Process', counterName = '% Processor Time'. For other systems, the following C# code is used:
+```C#
+Process currentProcess = Process.GetCurrentProcess();
+return 100 * currentProcess.PrivilegedProcessorTime.TotalMilliseconds /
+                       currentProcess.TotalProcessorTime.TotalMilliseconds;
+```
+
+You should call the following method, passing 'true' as the first parameter, to use the sensor:
+```C#
+IDataCollector.InitializeProcessMonitoring(bool isCPU, bool isMemory, bool isThreads);
+```
 
