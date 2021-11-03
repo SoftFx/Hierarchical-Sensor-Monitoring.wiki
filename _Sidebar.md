@@ -8,6 +8,7 @@ Common information
 HSMServer
  - [[Server installation]]
  - [[Server configuration]]
+ - [[HSM Server Monitoring]]
 
 HSMDataCollector
  - [[HSMDataCollector]]
