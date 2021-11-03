@@ -34,7 +34,7 @@ collector.InitializeProcessMonitoring(true, true, true);
 collector.MonitorServiceAlive();
 ```
 
-InitializeSystemMonitoring() creates sensors, which collect information about free RAM and common CPU usage. The data is stored in five minute bars. InitializeProcessMonitoring() creates three sensors: current process thread count, current process CPU usage, and current process RAM usage. MonitorServiceAlive creates one sensor, which sends boolean 'true' values every 15 seconds. PLEASE NOTE, that system and process monitoring are currently not supported on non-Windows operating systems, however the HSMDataCollector library is compatible with .Net Core3.0-5.0 projects as well as with .Net Framework4.7.2 and higher.
+InitializeSystemMonitoring() creates sensors, which collect information about free RAM and common CPU usage. The data is stored in five minute bars. InitializeProcessMonitoring() creates three sensors: current process thread count, current process CPU usage, and current process RAM usage. MonitorServiceAlive creates one sensor, which sends boolean 'true' values every 15 seconds. PLEASE NOTE, that system and process monitoring are currently not supported on non-Windows operating systems, however the HSMDataCollector library is compatible with .Net Core3.0-5.0 projects as well as with .Net Framework4.7.2 and higher. Visit [this page](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Standard-DataCollector-Sensors) to learn more about standard sensors.
 
 ## Common sensor types
 
