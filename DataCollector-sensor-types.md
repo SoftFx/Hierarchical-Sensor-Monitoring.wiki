@@ -41,4 +41,8 @@ var errorSensor = dataCollector.CreateNoParamsFuncSensor<string>("sensors/Error"
 
 ## ParamsFuncSensor
 
-ParamsFuncSensor is a sophisticated combination of BarSensor and NoParamsFuncSensor. 
+ParamsFuncSensor is a sophisticated combination of BarSensor and NoParamsFuncSensor. In general, is is represented by the following interface:
+```C#
+public interface IParamsFuncSensor<T, U>
+```
+The sensor collects values of type ```U``` into the ```List<U>```. Once the timer ticks, ```Func<List<U>, T>``` is invoked. The invocation result is sent to the server in case it is successful. Otherwise, invocation error is sent.
