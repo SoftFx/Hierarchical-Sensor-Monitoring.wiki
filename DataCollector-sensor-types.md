@@ -17,3 +17,25 @@ The sensor also works with simple data types. The difference is that only the la
 ```C#
 public interface ILastValueSensor<T>
 ```
+
+## Bar sensor
+
+Bar sensors may have only two data types: double and int. The bar sensor collects all the data, passed to it. Once the timer ticks, some statistics are calculated and sent to server. The server does not collect all data arrays, only statistical values. Some extra information about bar sensors is provided [here](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/HSMDataCollector#bar-sensors).
+
+## NoParamsFuncSensor
+
+The sensor accepts two parameters: interval and object of type ```Func<T>```. Once the timer ticks, HSMDataCollector tries to invoke the function and get the result. The result is sent to the server then. Otherwise, the error is sent to the server. You can see some code examples below:
+
+```C#
+//Current amount of seconds will be sent 
+var secondsSensor = dataCollector.CreateNoParamsFuncSensor<string>("sensors/second", "", () => DateTime.Now.Second);
+
+//The error will be sent to the server
+var errorSensor = dataCollector.CreateNoParamsFuncSensor<string>("sensors/Error", "",
+                () =>
+                {
+                    string str = "Hello";
+                    throw new Exception("WRONG");
+                }, 15000);
+```
+
