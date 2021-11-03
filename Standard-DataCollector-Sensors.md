@@ -1,4 +1,4 @@
-Standard sensors currently include 6 sensors, which allow users to collect general performance data. The sensors are divided into two nodes: Current Process and System Monitoring. Each node may contain up to three sensors depending on the configuration. The sensors' work differs when use them on Windows or other operating systems. All sensors (except Service Alive) use System.Diagnostics.PerformanceCounter standard class [see more](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.performancecounter?view=windowsdesktop-5.0) for collecting monitoring data. When used under non-Windows operating system (like Linux), the sensors work differently. Please note, that System Monitoring sensors are supported for Windows only!
+Standard sensors currently include 6 sensors, which allow users to collect general performance data. The sensors are divided into two nodes: Current Process and System Monitoring. Each node may contain up to three sensors depending on the configuration. The sensors' work differs when use them on Windows or other operating systems. All sensors (except Service Alive) use System.Diagnostics.PerformanceCounter standard class ([see more](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.performancecounter?view=windowsdesktop-5.0)) for collecting monitoring data. When used under non-Windows operating system (like Linux), the sensors work differently. Please note, that System Monitoring sensors are supported for Windows only!
 
 # System monitoring
 
@@ -45,3 +45,26 @@ You should call the following method, passing 'true' as the first parameter, to 
 IDataCollector.InitializeProcessMonitoring(bool isCPU, bool isMemory, bool isThreads);
 ```
 
+## Process memory mb
+The sensor collects current process working set into a bar. For Windows, the PerformanceCounter has the following parameters: categoryName = 'Process', counterName = 'Working set'. For other systems, the following C# code is used:
+```C#
+Process currentProcess = Process.GetCurrentProcess();
+return currentProcess.WorkingSet64;
+```
+
+You should call the following method, passing 'true' as the second parameter, to use the sensor:
+```C#
+IDataCollector.InitializeProcessMonitoring(bool isCPU, bool isMemory, bool isThreads);
+```
+
+## Process thread count
+The sensor gets the amount of threads, associated with current process, and collects it into a bar. For Windows, the PerformanceCounter has the following parameters: categoryName = 'Process', counterName = 'Thread Count'. For other systems, the following C# code is used:
+```C#
+Process currentProcess = Process.GetCurrentProcess();
+return currentProcess.Threads.Count;
+```
+
+You should call the following method, passing 'true' as the thirdsecond parameter, to use the sensor:
+```C#
+IDataCollector.InitializeProcessMonitoring(bool isCPU, bool isMemory, bool isThreads);
+```
