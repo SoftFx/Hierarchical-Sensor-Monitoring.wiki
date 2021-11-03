@@ -25,3 +25,9 @@ The sensor collects data about the amount of currently available RAM memory into
 
 ```C#
 IDataCollector.InitializeSystemMonitoring(bool isCPU, bool isFreeRam);
+```
+
+# Current Process
+
+The node collects the information about the current process (HSM Server process). PerformanceCounter class is used for Windows (like for [System Monitoring]().
+
