@@ -64,7 +64,7 @@ Process currentProcess = Process.GetCurrentProcess();
 return currentProcess.Threads.Count;
 ```
 
-You should call the following method, passing 'true' as the thirdsecond parameter, to use the sensor:
+You should call the following method, passing 'true' as the third parameter, to use the sensor:
 ```C#
 IDataCollector.InitializeProcessMonitoring(bool isCPU, bool isMemory, bool isThreads);
 ```
