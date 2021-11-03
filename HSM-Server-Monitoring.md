@@ -4,7 +4,7 @@ HSM Server Monitoring product has three sub-nodes. There are CurrentProcess, Dat
 
 ## CurrentProcess
 
-CurrentProcess node contains three standard HSMDataCollector performance sensors: Process CPU, Process Memory MB and Process Thread Count. Their functionality is described here (add link later).
+CurrentProcess node contains three standard HSMDataCollector performance sensors: Process CPU, Process Memory MB and Process Thread Count. Their functionality is described here [Standard DataCollector Sensors](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Standard-DataCollector-Sensors).
 
 ## Database
 
