@@ -39,3 +39,6 @@ var errorSensor = dataCollector.CreateNoParamsFuncSensor<string>("sensors/Error"
                 }, 15000);
 ```
 
+## ParamsFuncSensor
+
+ParamsFuncSensor is a sophisticated combination of BarSensor and NoParamsFuncSensor. 
