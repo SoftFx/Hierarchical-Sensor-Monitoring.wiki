@@ -4,6 +4,7 @@ Common information
  - [[Glossary]]
  - [[Sensors]]
  - [[About]]
+ - [[What's new]]
 
 HSMServer
  - [[Server installation]]
