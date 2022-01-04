@@ -1,3 +1,14 @@
+### Rev: 2.1.25 (29.12.2021)
+
+* Added max visible length to sensor/node name;
+* Added limit for string;
+* Added expected and actual sensor update time;
+* Added tooltip on hovering cursor over sensor/node;
+* Moved tree to the left page side;
+* Fixed dublicate appearing;
+* Fixed error - Cann't read properties of undefined;
+* Fixed error - DisaplayList undefined error.
+
 ### Rev: 2.1.21 (29.10.2021)
 
 * Changed tree display;
