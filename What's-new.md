@@ -1,3 +1,17 @@
+
+### Rev: 2.5.0 (22.02.2022)
+* Added vertical scroll in tree;
+* Added log archiving;
+* Added server version in the site footer;
+* Improved database stability;
+* Improved/fixed product manager/viewer rights.
+
+### Rev: 2.2.1 (27.01.2022)
+* Added custom sensor path to DataColletor sensors;
+* Improved database stability;
+* Improved server performance;
+* Fixed some server crashes.
+
 ### Rev: 2.1.25 (29.12.2021)
 
 * Added max visible length to sensor/node name;
