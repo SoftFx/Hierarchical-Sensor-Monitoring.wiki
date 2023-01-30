@@ -30,7 +30,7 @@ AddDiskMonitoringSensors
 
 AddWindowsInfoSensors
 
-## Common
+## Other
 
 * AddCollectorAlive
 
@@ -44,6 +44,6 @@ AddWindowsInfoSensors
 
 AddProcessSensors
 
-## Common
+## Other
 
 * AddCollectorAlive
