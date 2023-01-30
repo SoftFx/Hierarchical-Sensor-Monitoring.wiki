@@ -15,4 +15,4 @@ HSMDataCollector
  - [[HSMDataCollector]]
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
- - [[Default sensors ]]
+ - [[Default sensors collection]]
