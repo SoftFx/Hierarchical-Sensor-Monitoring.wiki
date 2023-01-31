@@ -6,7 +6,7 @@
 * AddProcessMemory
 * AddProcessThreadCount
 
-AddProcessSensors
+AddProcessMonitoringSensors
 
 ## System
 
@@ -28,7 +28,7 @@ AddDiskMonitoringSensors
 * AddWindowsLastUpdate
 * AddWindowsLastRestart
 
-AddWindowsInfoSensors
+AddWindowsInfoMonitoringSensors
 
 ## Other
 
@@ -42,7 +42,7 @@ AddWindowsInfoSensors
 * AddProcessMemory
 * AddProcessThreadCount
 
-AddProcessSensors
+AddProcessMonitoringSensors
 
 ## Other
 
