@@ -16,7 +16,9 @@
 ## Disk
 
 * AddFreeDiskSpace
-* AddFreeDiskSpacePredictor
+* AddFreeDisksSpace
+* AddFreeDiskSpacePrediction
+* AddFreeDisksSpacePrediction
 * AddDiskMonitoringSensors
 
 ## WindowsInfo
