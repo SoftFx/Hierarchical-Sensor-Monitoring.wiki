@@ -5,30 +5,26 @@
 * AddProcessCpu
 * AddProcessMemory
 * AddProcessThreadCount
-
-AddProcessMonitoringSensors
+* AddProcessMonitoringSensors
 
 ## System
 
 * AddTotalCpu
 * AddFreeRamMemory
-
-AddSystemMonitoringSensors
+* AddSystemMonitoringSensors
 
 ## Disk
 
 * AddFreeDiskSpace
 * AddFreeDiskSpacePredictor
-
-AddDiskMonitoringSensors
+* AddDiskMonitoringSensors
 
 ## WindowsInfo
 
 * AddWindowsNeedUpdate
 * AddWindowsLastUpdate
 * AddWindowsLastRestart
-
-AddWindowsInfoMonitoringSensors
+* AddWindowsInfoMonitoringSensors
 
 ## Other
 
@@ -41,8 +37,7 @@ AddWindowsInfoMonitoringSensors
 * AddProcessCpu
 * AddProcessMemory
 * AddProcessThreadCount
-
-AddProcessMonitoringSensors
+* AddProcessMonitoringSensors
 
 ## Other
 
