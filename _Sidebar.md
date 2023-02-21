@@ -3,6 +3,7 @@
 Common information
  - [[About]]
  - [[Glossary]]
+ - [[HSM architecture]]
  - [[Sensors]]
  - [[What's new]]
 
