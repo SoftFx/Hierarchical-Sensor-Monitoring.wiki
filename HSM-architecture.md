@@ -1,13 +1,14 @@
 ![MainScheme](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Architecrute/Arch1.png)
-Основные модули:
 
-HSM Server - основной сервис проекта, является конечной точкой для пользовательских данных. Служит для обработки, валидирования и хранения данных;
+Main modules:
 
-HSM objects - апи продукта, содержит описание в каком виде должны приходить значения на HSM Server для корректной обработки;
+**HSM Server** - the main service of the project, is the end point for user data. Serves for processing, validating and storing data;
 
-Datacollector - нагет с классами для корректных запросов на сервер и различными реализациями датчиков для компьютера;
+**HSM objects** - api of the product, contains a description in what form the values ​​should come to the HSM Server for correct processing;
 
-Wrapper - обёртка над Datacollector, написанная на С++ для возможности использования в плюсовых проектах.
+**Datacollector** - nugget with classes for correct requests to the server and various sensor implementations for the computer;
+
+**Wrapper** - a Datacollector wrapper written in C++ to be used in positive projects.
 
 ![MainScheme](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Architecrute/Arch4.png)
 
