@@ -1,8 +1,8 @@
 [[Home]]
 
 Common information
- - [[Glossary]]
  - [[About]]
+ - [[Glossary]]
  - [[Sensors]]
  - [[What's new]]
 
