@@ -2,8 +2,8 @@
 
 Common information
  - [[Glossary]]
- - [[Sensors]]
  - [[About]]
+ - [[Sensors]]
  - [[What's new]]
 
 HSMServer
