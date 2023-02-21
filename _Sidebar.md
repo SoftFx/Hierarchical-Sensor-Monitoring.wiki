@@ -8,7 +8,7 @@ Common information
  - [[What's new]]
 
 HSMSite
- -[[Components of HSM Site]]
+ - [[Components of HSM Site]]
 
 HSMServer
  - [[Server installation]]
