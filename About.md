@@ -13,9 +13,9 @@
 
 The results can be displayed through the program's own graphical interface or in an Internet browser. In addition, a web server is integrated into the program, which allows you to receive data using a remote connection, and the built-in authentication system allows you to monitor the results in multi-user mode.
 
-![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About1.PNG)
-[https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About2.PNG]
-[https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About3.PNG]
-[https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About4.PNG]
+![About1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About1.PNG)
+![About2](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About2.PNG)
+![About3](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About3.PNG)
+![About4](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About4.PNG)
 
 
