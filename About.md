@@ -22,7 +22,7 @@ At some point, communication with LP was interrupted. The aggregator reports thi
 HSM perceives this as an erroneous situation, changes the status of the product on the site, and sends a notification to the user that the connection with LP is broken.
 ![About3](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About3.PNG)
 
-
+The LP connection error will last until the connection is restored and the aggregator sends information about it. As soon as this happens, the HSM server will update the data on the site and send a telegram notification that the connection with LP has been restored.
 ![About4](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About4.PNG)
 
 
