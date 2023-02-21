@@ -7,6 +7,8 @@ Common information
  - [[Sensors]]
  - [[What's new]]
 
+HSMSite
+
 HSMServer
  - [[Server installation]]
  - [[Server configuration]]
