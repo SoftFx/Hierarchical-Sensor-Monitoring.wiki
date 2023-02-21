@@ -9,21 +9,22 @@ Main modules:
 
 ![MainScheme](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Architecrute/Arch4.png)
 
-Server:
+**Server:**
 
-* HSMServer - веб сервер для приёма данных от клиентов и управлением клиентскими сайтами
-* HSMServer.Core - библиотека для хранения и пересчёта глобального состояния дерева сенсоров
-* HSMServer.Core.Monitoring - библиотека для мониторинга HSM сервера
+* HSMServer - web server for receiving data from clients and managing client sites
+* HSMServer.Core - library for storing and recalculating the global state of the sensor tree
+* HSMServer.Core.Monitoring - library for monitoring HSM server
 
-Database:
+**Database:**
 
-* HSMDatabase - менеджер баз данных, служит фасадом для запрос к бд
-* HSMDatabase.AccessManager - протокол формата сущностей баз данных, необходим для изоляции реализации бд
-* HSMDatabase.LevelDB - бинарная база данных NoSQL формата, изолирована от общей сборки и работает через AccessManager 
+* HSMDatabase - database manager, serves as a facade for querying the database
+* HSMDatabase.AccessManager - database entity format protocol, needed to isolate the database implementation
+* HSMDatabase.LevelDB - binary database NoSQL format, isolated from the general assembly and works through the AccessManager
 
-LevelDB:
+**LevelDB:**
 
-* EnviromentData - база данных с метаинформацией о структуре хсм (юзеры, продукты, сенсоры, ключи, фильтры, настройки и т.д.)
-* SensorValues - база данных сенсора облегчённого формата (появилась после Sprint 8)
-* MonitoringData - база данных старого формата (запись отключена после Sprint 8, чтение отключено после Sprint 12)
+* EnviromentData - a database with meta-information about the xcm structure (users, products, sensors, keys, filters, settings, etc.)
+* SensorValues ​​- lightweight sensor database (introduced after Sprint 8)
+* MonitoringData - old format database (write disabled after Sprint 8, read disabled after Sprint 12)
+
 ![MainScheme](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Architecrute/Arch5.png)
