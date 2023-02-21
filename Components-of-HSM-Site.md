@@ -1,3 +1,3 @@
-
+**Product (Product)** - a logical group in which a physical computer or a group of computers must be specified. Each product must have a unique name. Each product is assigned a unique key, which is used to send data specific to that particular product. In the client application, the product specifies the root of the tree. Sample product list below:
 
 ![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components%20of%20HSM%20Site/Components1.PNG)
