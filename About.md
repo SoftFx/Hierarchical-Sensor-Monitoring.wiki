@@ -11,10 +11,14 @@
 * viewing results in real time or for a certain period of time in the past on different devices;
 * collection of data on the load on the memory subsystems and the processor.
 
-The results can be displayed through the program's own graphical interface or in an Internet browser. In addition, a web server is integrated into the program, which allows you to receive data using a remote connection, and the built-in authentication system allows you to monitor the results in multi-user mode.
+The results can be displayed through the program's own graphical interface or in an Internet browser. In addition, a web server is integrated into the program, which allows you to receive data using a remote connection, and the built-in authentication system allows you to monitor the results in multi-user mode. An example of work is below:
 
+Aggregator - a connected product to the HSM system. In this example, we are tracking the connection Aggregator - Liquidity Provider (LP). The aggregator sends the current state to the HSM server, which, in turn, sends this data to the site, for visualization convenience, and to Telegram, to notify customers about the current situation on the product.
 ![About1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About1.PNG)
+
+At some point, communication with LP was interrupted.
 ![About2](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About2.PNG)
+
 ![About3](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About3.PNG)
 ![About4](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/About/About4.PNG)
 
