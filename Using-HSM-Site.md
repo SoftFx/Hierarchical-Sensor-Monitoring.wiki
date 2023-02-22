@@ -1,6 +1,6 @@
 When working with HSM, the main way to visualize the state of client products is the site. The client can use the data presented in graphical or tabular form. Examples are shown below.
-![1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components3.PNG)
-
+![1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components4.PNG)
+![1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components5.PNG)
 
 If an erroneous behavior of the sensor is detected on the side of the client application or the server (for example, the sensor is not updated for more than a specified period of time), the client has the opportunity to receive a notification about this in a telegram. Example below:
 ![1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components3.PNG)
