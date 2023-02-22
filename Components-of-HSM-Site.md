@@ -2,8 +2,10 @@
 
 ![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components1.PNG)
 
-**Sensor**- an entity that transmits its state to the server. The sensor is identified by its name and path in the product tree. An example list of sensors is below:
+**Sensor** - an entity that transmits its state to the server. The sensor is identified by its name and path in the product tree. An example list of sensors is below:
 
 ![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components2.PNG)
+
+**Node** - a subgroup for collecting sensors together that is smaller than a product and is represented by a node in the visual tree. An example node for sensors is below (Service monitoring is a node, for sensors Process CPU, Process memory MB, etc.)
 
 ![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components3.PNG)
