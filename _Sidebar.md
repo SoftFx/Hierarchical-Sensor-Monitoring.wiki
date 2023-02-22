@@ -10,6 +10,7 @@ Common information
 HSMSite
  - [[Components of HSM Site]]
  - [[Using HSM Site]]
+ - [[Site structure]]
 
 HSMServer
  - [[Server installation]]
