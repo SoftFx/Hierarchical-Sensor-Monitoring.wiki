@@ -41,6 +41,26 @@ In addition to displaying statuses on the tree, the user sees an indication of n
 ![image](https://user-images.githubusercontent.com/43994777/220884436-2794386b-4074-4fc6-8ea3-c58907ae03fc.png));
 * Telegram notifications are disabled(
 ![image](https://user-images.githubusercontent.com/43994777/220884554-ee4c24ba-94c5-4ac6-adbd-16489a0c922e.png)).
-
 ![image](https://user-images.githubusercontent.com/43994777/220884220-ff99145d-f1a2-4253-97bd-6eaae5bbfe87.png)
+
+### Data filtering
+
+For the convenience of working with the tree, filters are used that the user configures personally for himself. To call the filtering settings, click on the “Filters” button. The filter settings form appears as a pop-up window to the left of the tree:
+
+![image](https://user-images.githubusercontent.com/43994777/220884807-52f3b977-ec3c-4386-8cd9-7a1fc713910b.png)
+
+Possible filtering settings:
+1. **Update tree interval** - time for updating statuses in the tree. Default = 5 seconds. Example: Update tree interval = 5 seconds. After updating the sensor status on the server, within 5 seconds the new status will be displayed on the tree.
+1. **Status** - display sensors with the selected status on the tree. In this case, if the selected status is “lower” in priority than the one on the tree, then the status “higher” in priority will be indicated in the products and nodes. Example:
+The tree is filtered to show all products, nodes and sensors with the status “Ok”, however there are sensors in the Bitmakerts Live product and node Feed Connections with the status “Error”. In this case, the user sees the nodes with the “Ok” status, and those products and nodes where there is an error is shown with the “Error” status, and the sensors that caused the error are not displayed directly. This is done so that in the case when the user monitors the system on the “Ok” status, there will be no error skipping situation.
+1. **History** - this filter is used to add to the list the display of products for which there is no information. Either it did not come, or all data was cleared / deleted. FxClub Crypto Demo example below:
+1. **Notification** - allows you to leave in the tree display sensors that have enabled (Telegram - ) or disabled (Ignored Sensors - ) personal notifications in the telegram.
+1. **Blocked** - includes all products that have been blocked in the display. (This functionality is being removed at the moment).
+1. **Sort By** - used to define the sort order:
+   - By Name () - alphabetically, from A to Z. Used by default;
+   - By Last Update () - by the time of the last update. That product will be higher, whose update time is closer to the current one. Example, at the given time 17:00, there are 3 products in the list of products: Product 1 (16:50), Product 2 (16:13), Product 3 (16:57). When using sorting by last update time, the order in which products will be displayed in the tree will be as follows (from top to bottom): Product 3, Product 1, Product 2.
+1. **Apply** - This button is used to confirm and apply the filter option that the user has selected.
+
+
+
 
