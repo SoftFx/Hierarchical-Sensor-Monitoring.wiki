@@ -17,7 +17,7 @@ A tree structure is used to present information about products connected by cust
 
 The tree structure displays all products, nodes and sensors. Each of the above has 4 possible statuses (the order of the statuses, displays their priority, from lowest to highest, from top to bottom):
 * OffTime (
-![image](https://user-images.githubusercontent.com/43994777/220883198-60094b28-bce5-43cd-a10c-45bd25e45580.png)
+![image](https://user-images.githubusercontent.com/43994777/220883375-586c9f6c-f30a-4363-ac96-91216fffebb0.png)
 ) - no data available due to schedule settings on the client or server application;
 * Ok () - the data received by the sensor corresponds to the expected result;
 * Warning () - data received by the sensor, requires attention and verification, because errors are possible;
