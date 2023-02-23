@@ -35,9 +35,12 @@ The list of parameters available to the user depends on the rights granted to hi
 
 In addition to displaying statuses on the tree, the user sees an indication of notifications for products. Types of indication on the tree:
 
-* Connected personal notification in telegram ();
-* Group notification is connected in telegram();
-* Telegram notifications are disabled().
+* Connected personal notification in telegram (
+![image](https://user-images.githubusercontent.com/43994777/220884342-a5284155-14d4-43e8-94df-cc30f2fe87fb.png));
+* Group notification is connected in telegram(
+![image](https://user-images.githubusercontent.com/43994777/220884436-2794386b-4074-4fc6-8ea3-c58907ae03fc.png));
+* Telegram notifications are disabled(
+![image](https://user-images.githubusercontent.com/43994777/220884554-ee4c24ba-94c5-4ac6-adbd-16489a0c922e.png)).
 
 ![image](https://user-images.githubusercontent.com/43994777/220884220-ff99145d-f1a2-4253-97bd-6eaae5bbfe87.png)
 
