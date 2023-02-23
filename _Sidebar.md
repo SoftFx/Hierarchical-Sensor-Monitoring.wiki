@@ -11,6 +11,7 @@ HSMSite
  - [[Components of HSM Site]]
  - [[Using HSM Site]]
  - [[Site structure]]
+ - [[[Tree]]]
 
 HSMServer
  - [[Server installation]]
