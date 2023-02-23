@@ -10,7 +10,7 @@ The HSM site is the main product for visualizing data coming to the server. It h
 Let's take a look at each of the blocks below.
 
 ## Tree
-
+### Work with Tree
 A tree structure is used to present information about products connected by customers to the HSM site. A tree structure is one way of representing a hierarchical structure in a graphical way. It is so called due to the fact that it visually looks like an upside down tree. Tree example below:
 
 ![image](https://user-images.githubusercontent.com/43994777/220882637-0e35aa2e-f97c-4905-bde9-95653407697f.png)
@@ -24,3 +24,20 @@ The tree structure displays all products, nodes and sensors. Each of the above h
 ![image](https://user-images.githubusercontent.com/43994777/220883638-c9cd4bd5-c059-46f8-a456-30b39dc1aa61.png)) - data received by the sensor, requires attention and verification, because errors are possible;
 * Error (
 ![image](https://user-images.githubusercontent.com/43994777/220883712-79809a2e-8a02-41ed-8026-f0d1dd71e173.png)) - the data received by the sensor contains an error.
+
+The user has the ability to set up alerts, ignore the sensor, edit product metadata by right-clicking on the product.
+
+![image](https://user-images.githubusercontent.com/43994777/220883836-1b2cd135-14a1-4413-807f-bee07e30a3c8.png)
+
+The list of parameters available to the user depends on the rights granted to him on the site. Rights and accesses will be described in more detail in the Roles section on the site.
+
+### Products indication
+
+In addition to displaying statuses on the tree, the user sees an indication of notifications for products. Types of indication on the tree:
+
+* Connected personal notification in telegram ();
+* Group notification is connected in telegram();
+* Telegram notifications are disabled().
+
+![image](https://user-images.githubusercontent.com/43994777/220884220-ff99145d-f1a2-4253-97bd-6eaae5bbfe87.png)
+
