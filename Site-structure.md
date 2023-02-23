@@ -108,9 +108,53 @@ The state of the nodes in the form of a list:
    - Status;
    - The latest data;
    - The time of the last update.
-   - Time period for which the data is displayed;
-   - Number of bars (only for sensors that collect information in bars);
-   - Data collected by the sensor in the form of a Graph or a Table. By default, the number of entries to display = 100.
+1. Time period for which the data is displayed;
+1. Number of bars (**only for sensors that collect information in bars**);
+1. Data collected by the sensor in the form of a Graph or a Table. By default, the number of entries to display = 100.
+
+![image](https://user-images.githubusercontent.com/43994777/220901391-6c872893-9587-4fbd-9042-a9ad84308df1.png)
+
+### Products
+
+![image](https://user-images.githubusercontent.com/43994777/220903183-f9ed4ad0-7c1d-481c-a5a6-6990c7c68578.png)
+
+The products tab is required to create/edit/delete and view products added by customers on HSM. After opening the tab, the user will see a list of products available to him on the project.
+
+![image](https://user-images.githubusercontent.com/43994777/220903327-5c80ddfc-f46f-447b-b690-2e849b4dbff9.png)
+
+If the user has enough rights, then he can add new products. To do this, use the product creation form. To add a new product, the user must enter the product name and click the “+” button.
+
+![image](https://user-images.githubusercontent.com/43994777/220903421-9a9627df-a247-4093-96a5-6fb0dcb93351.png)
+
+Next, a new product will be created and added to the list of products.
+
+![image](https://user-images.githubusercontent.com/43994777/220903593-e2f29e1b-a90d-4c59-b6d2-1b427a16412a.png)
+
+The list of products consists of 4 elements:
+1. Product name (Name) - set when creating a product;
+1. Product manager (Manager) - set when editing a product;
+1. Last Update Time - displays the time when the product data was last updated;
+1. Actions - allow you to edit or delete a product.
+
+To simplify navigation in the list of products, there is a search by (filtering is possible simultaneously by all the following parameters):
+* The name of the product, for this you need to click on the name of the column “Name”;
+
+![image](https://user-images.githubusercontent.com/43994777/220903879-1539e1d2-3375-4b18-95ab-49e7fd53fa29.png)
+
+* Product manager, for this you need to click on the name of the column “Managers”;
+
+![image](https://user-images.githubusercontent.com/43994777/220903960-0b6461fe-1804-48a2-b7c4-4f7c90df469d.png)
+
+The time of the last update, for this you need to click on the name of the column “Last update”. In this case, the user can see a list of products sorted by the latest (
+![image](https://user-images.githubusercontent.com/43994777/220904062-6ce35ef1-d69e-4eb0-9146-12c068d6290d.png)) and obsolete (
+![image](https://user-images.githubusercontent.com/43994777/220904118-068ecc67-705c-4c74-aa37-feb3b4697da7.png)) data;
+
+![image](https://user-images.githubusercontent.com/43994777/220904186-530f3df1-8e14-4941-b047-c55d17fe146c.png)
+
+
+
+
+
 
 
 
