@@ -41,6 +41,7 @@ In addition to displaying statuses on the tree, the user sees an indication of n
 ![image](https://user-images.githubusercontent.com/43994777/220884436-2794386b-4074-4fc6-8ea3-c58907ae03fc.png));
 * Telegram notifications are disabled(
 ![image](https://user-images.githubusercontent.com/43994777/220884554-ee4c24ba-94c5-4ac6-adbd-16489a0c922e.png)).
+
 ![image](https://user-images.githubusercontent.com/43994777/220884220-ff99145d-f1a2-4253-97bd-6eaae5bbfe87.png)
 
 ### Data filtering
@@ -52,14 +53,66 @@ For the convenience of working with the tree, filters are used that the user con
 Possible filtering settings:
 1. **Update tree interval** - time for updating statuses in the tree. Default = 5 seconds. Example: Update tree interval = 5 seconds. After updating the sensor status on the server, within 5 seconds the new status will be displayed on the tree.
 1. **Status** - display sensors with the selected status on the tree. In this case, if the selected status is “lower” in priority than the one on the tree, then the status “higher” in priority will be indicated in the products and nodes. Example:
+
+![image](https://user-images.githubusercontent.com/43994777/220890373-88dd476f-6543-4ac3-acd4-cdc0474e981f.png)
+
 The tree is filtered to show all products, nodes and sensors with the status “Ok”, however there are sensors in the Bitmakerts Live product and node Feed Connections with the status “Error”. In this case, the user sees the nodes with the “Ok” status, and those products and nodes where there is an error is shown with the “Error” status, and the sensors that caused the error are not displayed directly. This is done so that in the case when the user monitors the system on the “Ok” status, there will be no error skipping situation.
-1. **History** - this filter is used to add to the list the display of products for which there is no information. Either it did not come, or all data was cleared / deleted. FxClub Crypto Demo example below:
-1. **Notification** - allows you to leave in the tree display sensors that have enabled (Telegram - ) or disabled (Ignored Sensors - ) personal notifications in the telegram.
-1. **Blocked** - includes all products that have been blocked in the display. (This functionality is being removed at the moment).
-1. **Sort By** - used to define the sort order:
-   - By Name () - alphabetically, from A to Z. Used by default;
-   - By Last Update () - by the time of the last update. That product will be higher, whose update time is closer to the current one. Example, at the given time 17:00, there are 3 products in the list of products: Product 1 (16:50), Product 2 (16:13), Product 3 (16:57). When using sorting by last update time, the order in which products will be displayed in the tree will be as follows (from top to bottom): Product 3, Product 1, Product 2.
-1. **Apply** - This button is used to confirm and apply the filter option that the user has selected.
+
+3. **History** - this filter is used to add to the list the display of products for which there is no information. Either it did not come, or all data was cleared / deleted. FxClub Crypto Demo example below:
+
+![image](https://user-images.githubusercontent.com/43994777/220890453-82fb68ac-5cf5-4c25-b99e-a64ab365a284.png)
+
+4. **Notification** - allows you to leave in the tree display sensors that have enabled (**Telegram** - 
+![image](https://user-images.githubusercontent.com/43994777/220890527-93ecf68c-beaf-49d5-9ed3-d3c3c08c8992.png)) or disabled (**Ignored Sensors** - 
+![image](https://user-images.githubusercontent.com/43994777/220890647-e67d41d3-ba85-49ab-9fe3-94421d19c42f.png)) personal notifications in the telegram.
+
+5. **Blocked** - includes all products that have been blocked in the display. (This functionality is being removed at the moment).
+6. **Sort By** - used to define the sort order:
+   - **By Name** (
+![image](https://user-images.githubusercontent.com/43994777/220891042-de165d85-b6d0-4f65-87e2-8161c7bff641.png)) - alphabetically, from A to Z. Used by default;
+   - **By Last Update** (
+![image](https://user-images.githubusercontent.com/43994777/220891288-e1453807-7222-4084-a36b-3079d1d69664.png)) - by the time of the last update. That product will be higher, whose update time is closer to the current one. Example, at the given time 17:00, there are 3 products in the list of products: Product 1 (16:50), Product 2 (16:13), Product 3 (16:57). When using sorting by last update time, the order in which products will be displayed in the tree will be as follows (from top to bottom): Product 3, Product 1, Product 2.
+7. **Apply** - This button is used to confirm and apply the filter option that the user has selected.
+
+After the filter is applied, tooltips will appear that indicate how the tree is currently filtered and the number of filters applied. Example below:
+
+![image](https://user-images.githubusercontent.com/43994777/220891767-510f57e6-e590-47dc-9929-8868462b1963.png)
+
+In this example, we see that the tree is filtered by 2 filters, by status and by history, with the value No Data. The order of the products on the tree is by the time of the last update.
+
+### Graph and data table
+
+To the right of the tree, the data obtained by the product is displayed using a graph or table. The display depends on whether the node or product has its own sub-products/sensors.
+If the node contains sub-products, then to the right of the tree information about:
+* Product name;
+* The current setting of the Expected Update interval parameter (can be edited);
+* Nodes / sub-products and their states in the form of Grid or List.
+
+The state of the nodes in the form of a grid:
+
+![image](https://user-images.githubusercontent.com/43994777/220892917-8e3d5521-1bb6-4b3b-8006-1629475e7479.png)
+
+The state of the nodes in the form of a list:
+
+![image](https://user-images.githubusercontent.com/43994777/220892969-73fb2434-0a9a-40ad-a35d-5a3f94924f9d.png)
+
+1. If the selected element on the tree is a sensor (node ​​without subproducts), then to the right of the tree information about:
+1. Meta information of the sensor, which includes (to view, you need to click on the text “Show meta info”):
+   - Parent product (Product);
+   - The path (Path) along which this sensor lies;
+   - Sensor type;
+   - Expected update Time - set by default from the parent, i.e. node one level up. In this case, next to the parameter there is a mark (from parent).
+   - Description
+   - Unit of measurement (Unit).
+1. Brief information about the sensor:
+   - Status;
+   - The latest data;
+   - The time of the last update.
+   - Time period for which the data is displayed;
+   - Number of bars (only for sensors that collect information in bars);
+   - Data collected by the sensor in the form of a Graph or a Table. By default, the number of entries to display = 100.
+
+
 
 
 
