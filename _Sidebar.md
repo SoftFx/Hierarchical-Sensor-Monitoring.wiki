@@ -7,7 +7,7 @@ Common information
  - [[Sensors]]
  - [[What's new]]
 
-HSMSite
+HSM WebSite
  - [[Components of HSM Site]]
  - [[Using HSM Site]]
  - [[Site structure]]
