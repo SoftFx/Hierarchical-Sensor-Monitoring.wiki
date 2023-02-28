@@ -231,6 +231,39 @@ IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ## Disk
 
 ### AddFreeDiskSpace
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     DiskSensorOptions contains the next parameters:
+//         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid.
+//         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+IWindowsCollection AddFreeDiskSpace(DiskSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddFreeDiskSpace();
+
+// or with custom options
+// var options = new DiskSensorOptions()
+// {
+//	   TargetPath = "D:\"
+//     NodePath = "Service monitoring",
+// };
+// dataCollector.Windows.AddFreeDiskSpace(options);
+
+dataCollector.Start();
+```
+
 ### AddFreeDisksSpace
 ### AddFreeDiskSpacePrediction
 ### AddFreeDisksSpacePrediction
