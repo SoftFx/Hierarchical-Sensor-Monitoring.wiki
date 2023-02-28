@@ -243,7 +243,7 @@ IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 //     DiskSensorOptions contains the next parameters:
 //         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid.
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
-//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * PostDataPeriod - POST method call time. Default value is 5 min.
 IWindowsCollection AddFreeDiskSpace(DiskSensorOptions options = null);
 ```
 
@@ -257,7 +257,7 @@ dataCollector.Windows.AddFreeDiskSpace();
 // var options = new DiskSensorOptions()
 // {
 //	   TargetPath = "D:\"
-//     NodePath = "Service monitoring",
+//         NodePath = "Service monitoring",
 // };
 // dataCollector.Windows.AddFreeDiskSpace(options);
 
