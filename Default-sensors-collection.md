@@ -137,8 +137,96 @@ IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ## System
 
 ### AddTotalCpu
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IWindowsCollection AddTotalCpu(BarSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddTotalCpu();
+
+// or with custom options
+// var options = new BarSensorOptions()
+// {
+//     NodePath = "Service monitoring",
+//     BarPeriod = TimeSpan.FromMinutes(1),
+//     CollectBarPeriod = TimeSpan.FromSeconds(10),
+// };
+// dataCollector.Windows.AddTotalCpu(options);
+
+dataCollector.Start();
+```
+
 ### AddFreeRamMemory
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IWindowsCollection AddFreeRamMemory(BarSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddFreeRamMemory();
+
+// or with custom options
+// var options = new BarSensorOptions()
+// {
+//     NodePath = "Service monitoring",
+//     BarPeriod = TimeSpan.FromMinutes(1),
+//     CollectBarPeriod = TimeSpan.FromSeconds(10),
+// };
+// dataCollector.Windows.AddFreeRamMemory(options);
+
+dataCollector.Start();
+```
 ### AddSystemMonitoringSensors
+```C#
+// Parameters:
+//   options:
+//     The custom options of the all system monitoring sensors to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+//     IWindowsCollection instance contains next sensors:
+//         * WindowsTotalCpu
+//         * WindowsFreeRamMemory
+IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
+```
 
 ## Disk
 
