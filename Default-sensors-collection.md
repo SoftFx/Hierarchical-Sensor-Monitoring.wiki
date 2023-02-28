@@ -128,9 +128,9 @@ dataCollector.Start();
 //         * BarPeriod - period of a bar. Default value is 5 min.
 //         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
 //     IWindowsCollection instance contains next sensors:
-//         * ProcessCpu
-//         * ProcessMemory
-//         * ProcessThreadCount
+//         * WindowsProcessCpu
+//         * WindowsProcessMemory
+//         * WindowsProcessThreadCount
 IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
