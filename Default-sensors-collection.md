@@ -41,6 +41,23 @@ dataCollector.Start();
 ```
 
 ### AddProcessMemory
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Process monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IWindowsCollection AddProcessMemory(BarSensorOptions options = null);
+```
+
 ### AddProcessThreadCount
 ### AddProcessMonitoringSensors
 
