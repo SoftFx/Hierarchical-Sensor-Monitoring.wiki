@@ -134,6 +134,12 @@ dataCollector.Start();
 IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
+## System
+
+### AddTotalCpu
+### AddFreeRamMemory
+### AddSystemMonitoringSensors
+
 ## Disk
 
 ### AddFreeDiskSpace
