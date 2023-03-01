@@ -244,6 +244,7 @@ IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 //         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid.
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
+//         * CalibrationRequest - TODO: Write Info . Default value is 6. 
 IWindowsCollection AddFreeDiskSpace(DiskSensorOptions options = null);
 ```
 
