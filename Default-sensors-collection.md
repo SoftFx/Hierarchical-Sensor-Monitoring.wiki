@@ -449,7 +449,71 @@ dataCollector.Start();
 ```
 
 ### AddWindowsLastUpdate
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     WindowsSensorOptions contains the next parameters:
+//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * PostDataPeriod - POST method call time. Default value is 12 hours.
+IWindowsCollection AddWindowsLastUpdate(WindowsSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddWindowsLastUpdate();
+
+// or with custom options
+// var options = new WindowsSensorOptions()
+// {
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30)
+// };
+// dataCollector.Windows.AddWindowsLastUpdate(options);
+
+dataCollector.Start();
+```
+
 ### AddWindowsLastRestart
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     WindowsSensorOptions contains the next parameters:
+//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * PostDataPeriod - POST method call time. Default value is 12 hours.
+IWindowsCollection AddWindowsLastRestart(WindowsSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddWindowsLastRestart();
+
+// or with custom options
+// var options = new WindowsSensorOptions()
+// {
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30)
+// };
+// dataCollector.Windows.AddWindowsLastRestart(options);
+
+dataCollector.Start();
+```
+
 ### AddWindowsInfoMonitoringSensors
 
 ## Other
