@@ -269,7 +269,7 @@ dataCollector.Start();
 ```C#
 // Parameters:
 //   options:
-//     The custom options of the all disk monitoring sensors to create. If options is null the default options are using.
+//     The custom options of the disk monitoring sensor for all drives. If options is null the default options are using.
 //
 // Returns:
 //     IWindowsCollection instance for fluent interface.
@@ -339,7 +339,7 @@ dataCollector.Start();
 ```C#
 // Parameters:
 //   options:
-//     The custom options of the all disk monitoring sensors to create. If options is null the default options are using.
+//     The custom options of the disk monitoring sensor for all drives. If options is null the default options are using.
 //
 // Returns:
 //     IWindowsCollection instance for fluent interface.
@@ -515,6 +515,25 @@ dataCollector.Start();
 ```
 
 ### AddWindowsInfoMonitoringSensors
+```C#
+// Parameters:
+//   options:
+//     The custom options of the all Windows monitoring sensors. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     WindowsSensorOptions contains the next parameters:
+//         * AcceptableUpdateInterval - Minimum acceptable time value after windows update. Default value is 30 days.
+//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * PostDataPeriod - POST method call time. Default value is 12 hours.
+//     IWindowsCollection instance contains next sensors:
+//         * WindowsNeedUpdate
+//         * WindowsLastUpdate
+//         * WindowsLastRestart
+IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options = null);
+```
 
 ## Other
 
