@@ -335,9 +335,81 @@ dataCollector.Windows.AddFreeDiskSpacePrediction();
 
 dataCollector.Start();
 ```
-### AddFreeDiskSpacePrediction
 ### AddFreeDisksSpacePrediction
+```C#
+// Parameters:
+//   options:
+//     The custom options of the all disk monitoring sensors to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     DiskSensorOptions contains the next parameters:
+//         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid. (TargetPath parameter is insignificant for this sensor)
+//         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 5 min.
+//         * CalibrationRequest - TODO: Write Info . Default value is 6. 
+IWindowsCollection AddFreeDisksSpacePrediction(DiskSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddFreeDisksSpacePrediction();
+
+// or with custom options
+// var options = new AddFreeDisksSpacePrediction()
+// {
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30),
+//         CalibrationRequest = 4
+// };
+// dataCollector.Windows.AddFreeDisksSpacePrediction(options);
+
+dataCollector.Start();
+```
+
 ### AddDiskMonitoringSensors
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     DiskSensorOptions contains the next parameters:
+//         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid.
+//         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 5 min.
+//         * CalibrationRequest - TODO: Write Info . Default value is 6. 
+//     IWindowsCollection instance contains next sensors:
+//         * WindowsFreeDiskSpace
+//         * WindowsFreeDiskSpacePrediction
+IWindowsCollection AddDiskMonitoringSensors(DiskSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddDiskMonitoringSensors();
+
+// or with custom options
+// var options = new DiskSensorOptions()
+// {
+//	   TargetPath = "D:\"
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30),
+//         CalibrationRequest = 4
+// };
+// dataCollector.Windows.AddDiskMonitoringSensors(options);
+
+dataCollector.Start();
+```
 
 ## WindowsInfo
 
