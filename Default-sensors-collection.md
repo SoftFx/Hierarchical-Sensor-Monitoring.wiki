@@ -256,7 +256,7 @@ dataCollector.Windows.AddFreeDiskSpace();
 // or with custom options
 // var options = new DiskSensorOptions()
 // {
-//	       TargetPath = "D:\"
+//	   TargetPath = "D:\"
 //         NodePath = "Service monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
@@ -326,7 +326,7 @@ dataCollector.Windows.AddFreeDiskSpacePrediction();
 // or with custom options
 // var options = new DiskSensorOptions()
 // {
-//	       TargetPath = "D:\"
+//	   TargetPath = "D:\"
 //         NodePath = "Service monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30),
 //         CalibrationRequest = 4
