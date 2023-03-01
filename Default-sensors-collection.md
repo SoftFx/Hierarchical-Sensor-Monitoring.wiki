@@ -538,16 +538,203 @@ IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options 
 ## Other
 
 ### AddCollectorAlive
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     SensorOptions contains the next parameters:
+//         * NodePath - Specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+IWindowsCollection AddCollectorAlive(SensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddCollectorAlive();
+
+// or with custom options
+// var options = new SensorOptions()
+// {
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30)
+// };
+// dataCollector.Windows.AddCollectorAlive(options);
+
+dataCollector.Start();
+```
 
 # Unix
 
 ## Process
 
 ### AddProcessCpu
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IUnixCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Process monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IUnixCollection AddProcessCpu(BarSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Unix.AddProcessCpu();
+
+// or with custom options
+// var options = new BarSensorOptions()
+// {
+//     NodePath = "Service monitoring",
+//     BarPeriod = TimeSpan.FromMinutes(1),
+//     CollectBarPeriod = TimeSpan.FromSeconds(10),
+// };
+// dataCollector.Unix.AddProcessCpu(options);
+
+dataCollector.Start();
+```
+
 ### AddProcessMemory
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IUnixCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Process monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IUnixCollection AddProcessMemory(BarSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Unix.AddProcessMemory();
+
+// or with custom options
+// var options = new BarSensorOptions()
+// {
+//     NodePath = "Service monitoring",
+//     BarPeriod = TimeSpan.FromMinutes(1),
+//     CollectBarPeriod = TimeSpan.FromSeconds(10),
+// };
+// dataCollector.Unix.AddProcessMemory(options);
+
+dataCollector.Start();
+```
+
 ### AddProcessThreadCount
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IUnixCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Process monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IUnixCollection AddProcessThreadCount(BarSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Unix.AddProcessThreadCount();
+
+// or with custom options
+// var options = new BarSensorOptions()
+// {
+//     NodePath = "Service monitoring",
+//     BarPeriod = TimeSpan.FromMinutes(1),
+//     CollectBarPeriod = TimeSpan.FromSeconds(10),
+// };
+// dataCollector.Unix.AddProcessThreadCount(options);
+
+dataCollector.Start();
+```
+
 ### AddProcessMonitoringSensors
+```C#
+// Parameters:
+//   options:
+//     The custom options of the all process monitoring sensors to create. If options is null the default options are using.
+//
+// Returns:
+//     IUnixCollection instance for fluent interface.
+//
+// Remarks:
+//     BarSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Process monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+//     IUnixCollection instance contains next sensors:
+//         * UnixProcessCpu
+//         * UnixProcessMemory
+//         * UnixProcessThreadCount
+IUnixCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
+```
 
 ## Other
 
 ### AddCollectorAlive
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IUnixCollection instance for fluent interface.
+//
+// Remarks:
+//     SensorOptions contains the next parameters:
+//         * NodePath - Specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+IUnixCollection AddCollectorAlive(SensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Unix.AddCollectorAlive();
+
+// or with custom options
+// var options = new SensorOptions()
+// {
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30)
+// };
+// dataCollector.Unix.AddCollectorAlive(options);
+
+dataCollector.Start();
+```
