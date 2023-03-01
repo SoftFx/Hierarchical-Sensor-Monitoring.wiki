@@ -116,7 +116,7 @@ dataCollector.Start();
 ```C#
 // Parameters:
 //   options:
-//     The custom options of the all process monitoring sensors to create. If options is null the default options are using.
+//     The custom options of the all process monitoring sensors. If options is null the default options are using.
 //
 // Returns:
 //     IWindowsCollection instance for fluent interface.
@@ -211,7 +211,7 @@ dataCollector.Start();
 ```C#
 // Parameters:
 //   options:
-//     The custom options of the all system monitoring sensors to create. If options is null the default options are using.
+//     The custom options of the all system monitoring sensors. If options is null the default options are using.
 //
 // Returns:
 //     IWindowsCollection instance for fluent interface.
@@ -256,7 +256,7 @@ dataCollector.Windows.AddFreeDiskSpace();
 // or with custom options
 // var options = new DiskSensorOptions()
 // {
-//	   TargetPath = "D:\"
+//         TargetPath = "D:\",
 //         NodePath = "Service monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
@@ -313,7 +313,7 @@ dataCollector.Start();
 //         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid.
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
-//         * CalibrationRequest - TODO: Write Info . Default value is 6. 
+//         * CalibrationRequest - number of calibration requests. Default value is 6. 
 IWindowsCollection AddFreeDiskSpacePrediction(DiskSensorOptions options = null);
 ```
 
@@ -349,7 +349,7 @@ dataCollector.Start();
 //         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid. (TargetPath parameter is insignificant for this sensor)
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
-//         * CalibrationRequest - TODO: Write Info . Default value is 6. 
+//         * CalibrationRequest - number of calibration requests. Default value is 6. 
 IWindowsCollection AddFreeDisksSpacePrediction(DiskSensorOptions options = null);
 ```
 
@@ -375,7 +375,7 @@ dataCollector.Start();
 ```C#
 // Parameters:
 //   options:
-//     The custom options of the sensor to create. If options is null the default options are using.
+//     The custom options of the sensors to create. If options is null the default options are using.
 //
 // Returns:
 //     IWindowsCollection instance for fluent interface.
@@ -385,7 +385,7 @@ dataCollector.Start();
 //         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid.
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
-//         * CalibrationRequest - TODO: Write Info . Default value is 6. 
+//         * CalibrationRequest - number of calibration requests. Default value is 6. 
 //     IWindowsCollection instance contains next sensors:
 //         * WindowsFreeDiskSpace
 //         * WindowsFreeDiskSpacePrediction
@@ -424,8 +424,8 @@ dataCollector.Start();
 //
 // Remarks:
 //     WindowsSensorOptions contains the next parameters:
-//         * AcceptableUpdateInterval - Minimum acceptable time value after windows update. Default value is 30 days.
-//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * AcceptableUpdateInterval - minimum acceptable time value after windows update. Default value is 30 days.
+//         * NodePath - specific path to the sensor. Default value is "Windows OS Info".
 //         * PostDataPeriod - POST method call time. Default value is 12 hours.
 IWindowsCollection AddWindowsNeedUpdate(WindowsSensorOptions options = null);
 ```
@@ -459,7 +459,7 @@ dataCollector.Start();
 //
 // Remarks:
 //     WindowsSensorOptions contains the next parameters:
-//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * NodePath - specific path to the sensor. Default value is "Windows OS Info".
 //         * PostDataPeriod - POST method call time. Default value is 12 hours.
 IWindowsCollection AddWindowsLastUpdate(WindowsSensorOptions options = null);
 ```
@@ -492,7 +492,7 @@ dataCollector.Start();
 //
 // Remarks:
 //     WindowsSensorOptions contains the next parameters:
-//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * NodePath - specific path to the sensor. Default value is "Windows OS Info".
 //         * PostDataPeriod - POST method call time. Default value is 12 hours.
 IWindowsCollection AddWindowsLastRestart(WindowsSensorOptions options = null);
 ```
@@ -525,8 +525,8 @@ dataCollector.Start();
 //
 // Remarks:
 //     WindowsSensorOptions contains the next parameters:
-//         * AcceptableUpdateInterval - Minimum acceptable time value after windows update. Default value is 30 days.
-//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * AcceptableUpdateInterval - minimum acceptable time value after windows update. Default value is 30 days.
+//         * NodePath - specific path to the sensor. Default value is "Windows OS Info".
 //         * PostDataPeriod - POST method call time. Default value is 12 hours.
 //     IWindowsCollection instance contains next sensors:
 //         * WindowsNeedUpdate
@@ -548,7 +548,7 @@ IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options 
 //
 // Remarks:
 //     SensorOptions contains the next parameters:
-//         * NodePath - Specific path to the sensor. Default value is "System monitoring".
+//         * NodePath - specific path to the sensor. Default value is "System monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
 IWindowsCollection AddCollectorAlive(SensorOptions options = null);
 ```
@@ -686,7 +686,7 @@ dataCollector.Start();
 ```C#
 // Parameters:
 //   options:
-//     The custom options of the all process monitoring sensors to create. If options is null the default options are using.
+//     The custom options of the all process monitoring sensors. If options is null the default options are using.
 //
 // Returns:
 //     IUnixCollection instance for fluent interface.
