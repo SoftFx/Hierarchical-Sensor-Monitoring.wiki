@@ -414,6 +414,40 @@ dataCollector.Start();
 ## WindowsInfo
 
 ### AddWindowsNeedUpdate
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     WindowsSensorOptions contains the next parameters:
+//         * AcceptableUpdateInterval - Minimum acceptable time value after windows update. Default value is 30 days.
+//         * NodePath - Specific path to the sensor. Default value is "Windows OS Info".
+//         * PostDataPeriod - POST method call time. Default value is 12 hours.
+IWindowsCollection AddWindowsNeedUpdate(WindowsSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddWindowsNeedUpdate();
+
+// or with custom options
+// var options = new WindowsSensorOptions()
+// {
+//         NodePath = "Service monitoring",
+//         PostDataPeriod = TimeSpan.FromSeconds(30),
+//         AcceptableUpdateInterval = TimeSpan.FromDays(15)
+// };
+// dataCollector.Windows.AddWindowsNeedUpdate(options);
+
+dataCollector.Start();
+```
+
 ### AddWindowsLastUpdate
 ### AddWindowsLastRestart
 ### AddWindowsInfoMonitoringSensors
