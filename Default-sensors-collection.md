@@ -113,6 +113,11 @@ dataCollector.Start();
 ```
 
 ### AddProcessMonitoringSensors
+####The current method includes the following methods:
+* WindowsProcessCpu
+* WindowsProcessMemory
+* WindowsProcessThreadCount
+
 ```C#
 // Parameters:
 //   options:
