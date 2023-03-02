@@ -213,6 +213,10 @@ dataCollector.Windows.AddFreeRamMemory();
 dataCollector.Start();
 ```
 ### AddSystemMonitoringSensors
+The current method includes the following methods:
+* [AddTotalCpu](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addtotalcpu)
+* [AddFreeRamMemory](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addfreerammemory)
+
 ```C#
 // Parameters:
 //   options:
