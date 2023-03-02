@@ -132,10 +132,6 @@ The current method includes the following methods:
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
 //         * BarPeriod - period of a bar. Default value is 5 min.
 //         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
-//     IWindowsCollection instance contains next sensors:
-//         * WindowsProcessCpu
-//         * WindowsProcessMemory
-//         * WindowsProcessThreadCount
 IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
@@ -231,9 +227,6 @@ The current method includes the following methods:
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
 //         * BarPeriod - period of a bar. Default value is 5 min.
 //         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
-//     IWindowsCollection instance contains next sensors:
-//         * WindowsTotalCpu
-//         * WindowsFreeRamMemory
 IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
@@ -381,6 +374,10 @@ dataCollector.Start();
 ```
 
 ### AddDiskMonitoringSensors
+The current method includes the following methods:
+* [AddFreeDiskSpace](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addfreediskspace)
+* [AddFreeDiskSpacePrediction](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addfreediskspaceprediction)
+
 ```C#
 // Parameters:
 //   options:
@@ -395,9 +392,6 @@ dataCollector.Start();
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
 //         * CalibrationRequest - number of calibration requests. Default value is 6. 
-//     IWindowsCollection instance contains next sensors:
-//         * WindowsFreeDiskSpace
-//         * WindowsFreeDiskSpacePrediction
 IWindowsCollection AddDiskMonitoringSensors(DiskSensorOptions options = null);
 ```
 
@@ -524,6 +518,11 @@ dataCollector.Start();
 ```
 
 ### AddWindowsInfoMonitoringSensors
+The current method includes the following methods:
+* [AddWindowsNeedUpdate](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addwindowsneedupdate)
+* [AddWindowsLastUpdate](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addwindowslastupdate)
+* [AddWindowsLastRestart](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addwindowslastrestart)
+
 ```C#
 // Parameters:
 //   options:
@@ -537,10 +536,6 @@ dataCollector.Start();
 //         * AcceptableUpdateInterval - minimum acceptable time value after windows update. Default value is 30 days.
 //         * NodePath - specific path to the sensor. Default value is "Windows OS Info".
 //         * PostDataPeriod - POST method call time. Default value is 12 hours.
-//     IWindowsCollection instance contains next sensors:
-//         * WindowsNeedUpdate
-//         * WindowsLastUpdate
-//         * WindowsLastRestart
 IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options = null);
 ```
 
@@ -706,10 +701,6 @@ dataCollector.Start();
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
 //         * BarPeriod - period of a bar. Default value is 5 min.
 //         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
-//     IUnixCollection instance contains next sensors:
-//         * UnixProcessCpu
-//         * UnixProcessMemory
-//         * UnixProcessThreadCount
 IUnixCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
