@@ -113,10 +113,10 @@ dataCollector.Start();
 ```
 
 ### AddProcessMonitoringSensors
-####The current method includes the following methods:
-* WindowsProcessCpu
-* WindowsProcessMemory
-* WindowsProcessThreadCount
+The current method includes the following methods:
+* [WindowsProcessCpu](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addprocesscpu)
+* [WindowsProcessMemory](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addprocessmemory)
+* [WindowsProcessThreadCount](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#addprocessthreadcount)
 
 ```C#
 // Parameters:
