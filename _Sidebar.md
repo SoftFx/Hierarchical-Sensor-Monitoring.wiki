@@ -11,7 +11,7 @@ HSM WebSite
  - [[Components of HSM Site]]
  - [[Using HSM Site]]
  - [[Site structure]]
-   - [[Tree]]
+   - [Tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#tree)
 
 HSMServer
  - [[Server installation]]
