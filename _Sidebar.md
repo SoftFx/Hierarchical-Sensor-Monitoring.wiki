@@ -23,3 +23,5 @@ HSMDataCollector
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
  - [[Default sensors collection]]
+   - [[Windows]]
+   - [[Unix]]
