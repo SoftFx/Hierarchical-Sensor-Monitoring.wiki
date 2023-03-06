@@ -23,4 +23,4 @@ HSMDataCollector
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
  - [[Default sensors collection]]
-   - [[Default-sensors-collection#windows]]
+   - [Windows](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Default-sensors-collection#windows)
