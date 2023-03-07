@@ -287,7 +287,7 @@ The method creates sensors that get current available free space of all disks an
 //
 // Remarks:
 //     DiskSensorOptions contains the next parameters:
-//         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid. (TargetPath parameter is insignificant for this sensor)
+//         * TargetPath is not used because there is monitoring of all disks.
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
 IWindowsCollection AddFreeDisksSpace(DiskSensorOptions options = null);
@@ -359,7 +359,7 @@ The method creates sensorы that get estimated time until disks space runs out a
 //
 // Remarks:
 //     DiskSensorOptions contains the next parameters:
-//         * TargetPath - A valid drive path or drive letter. This can be either uppercase or lowercase, 'a' to 'z'. Default value is "C:\". A null value is not valid. (TargetPath parameter is insignificant for this sensor)
+//         * TargetPath is not used because there is monitoring of all disks.
 //         * NodePath - specific path to the sensor. Default value is "Disk monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
 //         * CalibrationRequest - number of calibration requests. Default value is 6. 
@@ -406,25 +406,6 @@ The current method calls the following methods:
 IWindowsCollection AddDiskMonitoringSensors(DiskSensorOptions options = null);
 ```
 
-Example:
-```C#
-var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
-
-dataCollector.Windows.AddDiskMonitoringSensors();
-
-// or with custom options
-// var options = new DiskSensorOptions()
-// {
-//	   TargetPath = "D:\"
-//         NodePath = "Service monitoring",
-//         PostDataPeriod = TimeSpan.FromSeconds(30),
-//         CalibrationRequest = 4
-// };
-// dataCollector.Windows.AddDiskMonitoringSensors(options);
-
-dataCollector.Start();
-```
-
 ## WindowsInfo
 Sensors in this category collect the information about the Windows OS. RegistryKey and PerformanceCounter classes are used for sensors in the category.
 
@@ -455,7 +436,7 @@ dataCollector.Windows.AddWindowsNeedUpdate();
 // or with custom options
 // var options = new WindowsSensorOptions()
 // {
-//         NodePath = "Service monitoring",
+//         NodePath = "OS monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30),
 //         AcceptableUpdateInterval = TimeSpan.FromDays(15)
 // };
@@ -490,7 +471,7 @@ dataCollector.Windows.AddWindowsLastUpdate();
 // or with custom options
 // var options = new WindowsSensorOptions()
 // {
-//         NodePath = "Service monitoring",
+//         NodePath = "OS monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
 // dataCollector.Windows.AddWindowsLastUpdate(options);
@@ -524,7 +505,7 @@ dataCollector.Windows.AddWindowsLastRestart();
 // or with custom options
 // var options = new WindowsSensorOptions()
 // {
-//         NodePath = "Service monitoring",
+//         NodePath = "OS monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
 // dataCollector.Windows.AddWindowsLastRestart(options);
@@ -759,7 +740,7 @@ dataCollector.Unix.AddFreeDiskSpace();
 // or with custom options
 // var options = new DiskSensorOptions()
 // {
-//         NodePath = "Disk monitoring",
+//         NodePath = "Service monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
 // dataCollector.Unix.AddFreeDiskSpace(options);
@@ -824,24 +805,6 @@ The current method calls the following methods:
 //         * PostDataPeriod - POST method call time. Default value is 5 min.
 //         * CalibrationRequest - number of calibration requests. Default value is 6. 
 IUnixCollection AddDiskMonitoringSensors(DiskSensorOptions options = null);
-```
-
-Example:
-```C#
-var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
-
-dataCollector.Unix.AddDiskMonitoringSensors();
-
-// or with custom options
-// var options = new DiskSensorOptions()
-// {
-//         NodePath = "Service monitoring",
-//         PostDataPeriod = TimeSpan.FromSeconds(30),
-//         CalibrationRequest = 4
-// };
-// dataCollector.Unix.AddDiskMonitoringSensors(options);
-
-dataCollector.Start();
 ```
 
 ## Other
