@@ -9,8 +9,8 @@ In order to deploy the server, we need [docker](https://www.docker.com/). Once i
 
 On first launch, Docker will prompt you to create a test container. We will use a [special script](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts) to quickly set the settings for the HSM server container. It's are two files:
 
-server_load - download and start imadge.
-server_startup - startup or restarts a container.
+* server_load - download and start imadge.
+* server_startup - startup or restarts a container.
 
 For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1** + the required version of the server (at the moment the latest is 3.16.2, you can see the versions here).
 
