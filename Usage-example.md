@@ -46,7 +46,7 @@ To transfer data via API, the user needs to know the project key, which is set w
 
 This resource was used as a source of [weather data](https://open-meteo.com/en/docs/gfs-api#latitude=53.93&longitude=27.61&hourly=temperature_2m) which allows you to get information about the weather in your current locale for every hour.
 
-Using the data from the source, we will create a script that allows to get the temperature, send it to the HSM and thus track the temperature graph.
+Using the data from the source, we will [create a script](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/install_manual/weather.ps1) that allows to get the temperature, send it to the HSM and thus track the temperature graph.
 
 ![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
 
