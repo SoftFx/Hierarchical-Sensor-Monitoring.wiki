@@ -11,8 +11,8 @@ On first launch, Docker will prompt you to create a test container. We will use 
 
 To install, you need to open the archive. Inside are two files:
 
-server_load - needed to download and start imadge.
-server_startup - raises or restarts a container.
+server_load - download and start imadge.
+server_startup - startup or restarts a container.
 
 For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1** + the required version of the server (at the moment the latest is 3.16.2, you can see the versions here).
 
