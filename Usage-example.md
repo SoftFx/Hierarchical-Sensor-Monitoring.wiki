@@ -27,6 +27,28 @@ Go to browser address - https://localhost:44333/ .The HSM start page will open
 
 For testing use the base user - Login: default, password: default.
 
+As a result, access to the site will open. The tree tab will present the site's HSM self-monitoring.
+
+![image](https://user-images.githubusercontent.com/43994777/229755258-48963434-0b28-47c7-ae29-71a68be82aad.png)
+
+Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Enter the name of the product, in the corresponding line, and click the "Add (+)" button. This is how a new product will appear.
+
+![image](https://user-images.githubusercontent.com/43994777/229756239-0371ddb7-4728-4fb5-886d-4eb8d7ee4118.png)
+
+Let's go to the product settings, to do this, click on its name.
+
+![image](https://user-images.githubusercontent.com/43994777/229756815-a6a98218-b1e7-4b3f-9841-886597dd2b44.png)
+
+To transfer data via API, the user needs to know the project key, which is set when creating the product.
+
+![image](https://user-images.githubusercontent.com/43994777/229757935-8c704fa6-6c92-4df8-bc63-28ad262aec37.png)
+
+
+
+
+
+
+
 
 
 
