@@ -5,8 +5,6 @@ Common information
  - [[Usage example]]
  - [[Glossary]]
  - [[HSM architecture]]
- - [[Sensors]]
- - [[What's new]]
 
 HSM WebSite
  - [[Components of HSM Site]]
