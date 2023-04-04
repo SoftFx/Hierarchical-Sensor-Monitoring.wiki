@@ -43,8 +43,7 @@ To transfer data via API, the user needs to know the project key, which is set w
 
 ![image](https://user-images.githubusercontent.com/43994777/229757935-8c704fa6-6c92-4df8-bc63-28ad262aec37.png)
 
-
-
+This resource was used as a source of [weather data](https://open-meteo.com/en/docs/gfs-api#latitude=53.93&longitude=27.61&hourly=temperature_2m)
 
 
 
