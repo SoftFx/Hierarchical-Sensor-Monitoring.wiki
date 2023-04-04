@@ -51,7 +51,7 @@ Using the data from the source, we will [create a script](https://github.com/Sof
     Remove-Variable * -ErrorAction SilentlyContinue; Remove-Module *; $error.Clear();
     function GetWeatherFromSource{
      param([string]$url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m");
-     $headers = @{"key" = $productKey; "Content-Type" = "application/json" }
+     $headers = @{"Content-Type" = "application/json" }
      $response = Invoke-RestMethod -Uri $url -Headers $headers -Method Get
      $temperature = $response.hourly | Select-Object -ExpandProperty temperature_2m;
      $timestamps = $response.hourly | Select-Object -ExpandProperty time;
@@ -61,7 +61,7 @@ Using the data from the source, we will [create a script](https://github.com/Sof
     param([string]$productKey, [string]$address, [string]$path, [string]$time, [double]$value, [int]$status, [string]$comment);
     $headers = @{"key" = $productKey; "Content-Type" = "application/json" }
     $fulladdress = $address + "/api/Sensors/double"
-    #$body = @{ "key" = $productKey; "path" = $path; "time" = Get-Date -Format "yyyy-MM-ddTHH:mm:ss.fff"; "status" = $status; "comment" = $comment; "value" = $value} | ConvertTo-Json # тело запроса в формате JSON
+    #$body = @{"path" = $path; "time" = Get-Date -Format "yyyy-MM-ddTHH:mm:ss.fff"; "status" = $status; "comment" = $comment; "value" = $value} | ConvertTo-Json # тело запроса в формате JSON
     $body = @{"path" = $path; "time" = $time; "status" = $status; "comment" = $comment; "value" = $value} | ConvertTo-Json # тело запроса в формате JSON
     $response = Invoke-RestMethod -Uri $fulladdress -Headers $headers -Method Post -Body $body
     }
@@ -78,7 +78,7 @@ Using the data from the source, we will [create a script](https://github.com/Sof
     for ($i = 0; $i -lt $weatherDataLength; $i += 1)
     {
        Write-Host "$($i + 1) from $weatherDataLength was uploaded"
-       UploadDataToHSM $productKey1 $address1 $path1 $data[1][$i] $data[0][$i] $status1 $comment1
+       UploadDataToHSM $address1 $path1 $data[1][$i] $data[0][$i] $status1 $comment1
     }
 
 In order to get the graph, we need to replace only one variable - $productKey1 = "product_key". Instead of "product_key" insert the previously generated product key on the site, on the "Products" tab.
