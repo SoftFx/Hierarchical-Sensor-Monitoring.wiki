@@ -21,6 +21,11 @@ Docker will add the Image to the list and create a Container for it.
 ![image](https://user-images.githubusercontent.com/43994777/229752595-f4681bd9-bf2d-436e-93e4-4671d0f396e7.png)
 ![image](https://user-images.githubusercontent.com/43994777/229752656-5b3e4785-d7de-425a-a7c6-9a3da9141fe2.png)
 
+Go to browser address - https://localhost:44333/ .The HSM start page will open
+
+![image](https://user-images.githubusercontent.com/43994777/229754859-aec52bae-cfee-4809-9bf2-f41256d410f5.png)
+
+For testing use the base user - Login: default, password: default.
 
 
 
