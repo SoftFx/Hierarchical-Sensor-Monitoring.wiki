@@ -2,6 +2,7 @@
 
 Common information
  - [[About]]
+ - [[Usage example]]
  - [[Glossary]]
  - [[HSM architecture]]
  - [[Sensors]]
