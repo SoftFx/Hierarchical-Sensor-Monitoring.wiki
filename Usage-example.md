@@ -1,4 +1,7 @@
-Demonstrating the capabilities of HSM is quite simple.
+Demonstrating the capabilities of HSM is quite simple. Let's consider the operation of the HSM server using the example of connecting the receipt and rendering of the weather chart in the current user location. Below is the current temperature graph:
+
+![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
+
 
 In order to deploy the server, we need [docker](https://www.docker.com/). Once installed, you need to run it.
 
