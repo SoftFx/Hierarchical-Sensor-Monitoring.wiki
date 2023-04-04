@@ -17,6 +17,7 @@ For the first launch of HSM and adding an Image - you need to run the script **s
 ![image](https://user-images.githubusercontent.com/43994777/229749412-dd668228-2fa3-4482-8784-94ea269b3b5e.png)
 
 Docker will add the Image to the list and create a Container for it.
+
 ![image](https://user-images.githubusercontent.com/43994777/229752595-f4681bd9-bf2d-436e-93e4-4671d0f396e7.png)
 ![image](https://user-images.githubusercontent.com/43994777/229752656-5b3e4785-d7de-425a-a7c6-9a3da9141fe2.png)
 
