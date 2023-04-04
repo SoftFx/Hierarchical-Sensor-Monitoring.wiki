@@ -7,6 +7,21 @@ In order to deploy the server, we need [docker](https://www.docker.com/). Once i
 
 ![image](https://user-images.githubusercontent.com/43994777/229570143-02fe1f8a-768b-4dc1-9622-1a4a2cde8a94.png)
 
+Downloading and launching Image is possible manually or through ready-made scripts provided by HSM.
+
+## Manually Install
+
+1. Open [HSM product dockerhub](https://hub.docker.com/r/hsmonitoring/hierarchical_sensor_monitoring/tags);
+2. Copy pull command for last image Tag;
+3. Open Command prompt;
+4. Paste pull command from clipboard;
+5. Use "docker images" command ;
+6. Use "docker run -d -it -v  C:\HSM\Logs:\app\Logs -v C:\HSM\Config:\app\Config -v C:\HSM\Databases:\app\Databases -p 44330:44330 -p 443:44333 image_ID". Where image_ID - data from step 5.
+
+![image](https://user-images.githubusercontent.com/43994777/229819579-e7ea8b18-0b5f-4b38-adfc-8e89fdc80525.png)
+
+## Scripts Install
+
 On first launch, Docker will prompt you to create a test container. We will use a [special script](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts) to quickly set the settings for the HSM server container. It's are two files:
 
 * server_load - download image and start container.
@@ -22,6 +37,7 @@ Docker will add the Image to the list and create a Container for it.
 ![image](https://user-images.githubusercontent.com/43994777/229752595-f4681bd9-bf2d-436e-93e4-4671d0f396e7.png)
 ![image](https://user-images.githubusercontent.com/43994777/229752656-5b3e4785-d7de-425a-a7c6-9a3da9141fe2.png)
 
+## Site
 Go to browser address - https://localhost:44333/ .The HSM start page will open
 
 ![image](https://user-images.githubusercontent.com/43994777/229754859-aec52bae-cfee-4809-9bf2-f41256d410f5.png)
@@ -32,17 +48,21 @@ As a result, access to the site will open. The tree tab will present the site's 
 
 ![image](https://user-images.githubusercontent.com/43994777/229755258-48963434-0b28-47c7-ae29-71a68be82aad.png)
 
+### Product creating
+
 Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Enter the name of the product, in the corresponding line, and click the "Add (+)" button. This is how a new product will appear.
 
 ![image](https://user-images.githubusercontent.com/43994777/229756239-0371ddb7-4728-4fb5-886d-4eb8d7ee4118.png)
 
-Let's go to the product settings, to do this, click on its name.
+Go to the product settings, to do this, click on its name.
 
 ![image](https://user-images.githubusercontent.com/43994777/229756815-a6a98218-b1e7-4b3f-9841-886597dd2b44.png)
 
 To transfer data via API, the user needs to know the project key, which is set when creating the product.
 
 ![image](https://user-images.githubusercontent.com/43994777/229757935-8c704fa6-6c92-4df8-bc63-28ad262aec37.png)
+
+## Preparing weather data
 
 This resource was used as a source of [weather data](https://open-meteo.com/en/docs/gfs-api#latitude=53.93&longitude=27.61&hourly=temperature_2m) which allows you to get information about the weather in your current locale for every hour.
 
