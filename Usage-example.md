@@ -48,8 +48,11 @@ This resource was used as a source of [weather data](https://open-meteo.com/en/d
 
 Using the data from the source, we will [create a script](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/install_manual/weather.ps1) that allows to get the temperature, send it to the HSM and thus track the temperature graph.
 
+In order to get the graph, we need to replace only one variable - $productKey1 = "product_key". Instead of "product_key" insert the previously generated product key on the site, on the "Products" tab.
+
 ![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
 
+Now, if we add the launch of this script every hour, the temperature will be updated on the chart, to collect and process the received actual data.
 
 
 
