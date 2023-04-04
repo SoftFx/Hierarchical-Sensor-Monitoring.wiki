@@ -7,7 +7,9 @@ In order to deploy the server, we need [docker](https://www.docker.com/). Once i
 On first launch, Docker will prompt you to create a test container. We will use a special script to quickly set the settings for the HSM server container.
 
 To install, you need to open the archive. Inside are two files:
+
 server_load - Needed then
+
 server_startup - then needed.
 
 
