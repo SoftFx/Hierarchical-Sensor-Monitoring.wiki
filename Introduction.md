@@ -1,30 +1,26 @@
-# Welcome to the Hierarchical-Sensor-Monitoring wiki!
-
-
-**Hierarchical Sensor Monitoring (HSM)** - freeware product designed to monitor network usage, sensors (standard and custom), collecting information about the system and drawing up reports. Works in the family of Windows and Linux operating systems.
-
-**Program features:**
-* collection of information about data streams passing through specific devices, saving it in the program database;
-* data collection via GRPC, https protocols;
-* viewing statistics in the database in the form of graphs and tables;
-* statistics of transmitted data packets and ping time;
-* viewing results in real time or for a certain period of time in the past on different devices;
-* collection of data on the load on the memory subsystems and the processor.
-
-The results can be displayed through the program's own graphical interface or in an Internet browser. In addition, a web server is integrated into the program, which allows you to receive data using a remote connection, and the built-in authentication system allows you to monitor the results in multi-user mode. Demonstrating the capabilities of HSM is quite simple. 
+# Demonstration work
 
 Let's consider the operation of the HSM server using the example of connecting the receipt and rendering of the weather chart in the current user location. Below is the current temperature graph:
 
 ![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
 
+In order to build such a graph, we need to take the following steps:
+1. Install Docker;
+2. Deploy HSM image;
+3. Create product on HSM site;
+4. Collect data from the source and send it to the HSM site.
+
+# Docker Install
 
 In order to deploy the server, we need [docker](https://www.docker.com/). Once installed, you need to run it.
 
 ![image](https://user-images.githubusercontent.com/43994777/229570143-02fe1f8a-768b-4dc1-9622-1a4a2cde8a94.png)
 
+# Docker HSM image
+
 Downloading and launching Image is possible manually or through ready-made scripts provided by HSM.
 
-## Manually Install
+## Manually deploy
 
 1. Open [HSM product dockerhub](https://hub.docker.com/r/hsmonitoring/hierarchical_sensor_monitoring/tags);
 2. Copy pull command for last image Tag;
@@ -35,7 +31,7 @@ Downloading and launching Image is possible manually or through ready-made scrip
 
 ![image](https://user-images.githubusercontent.com/43994777/229819579-e7ea8b18-0b5f-4b38-adfc-8e89fdc80525.png)
 
-## Scripts Install
+## Scripts deploy
 
 On first launch, Docker will prompt you to create a test container. We will use a [special script](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts) to quickly set the settings for the HSM server container. It's are two files:
 
@@ -44,7 +40,6 @@ On first launch, Docker will prompt you to create a test container. We will use 
 
 For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1** + the required version of the server (at the moment the latest is 3.16.2, you can see the versions here).
 
-
 ![image](https://user-images.githubusercontent.com/43994777/229749412-dd668228-2fa3-4482-8784-94ea269b3b5e.png)
 
 Docker will add the Image to the list and create a Container for it.
@@ -52,7 +47,8 @@ Docker will add the Image to the list and create a Container for it.
 ![image](https://user-images.githubusercontent.com/43994777/229752595-f4681bd9-bf2d-436e-93e4-4671d0f396e7.png)
 ![image](https://user-images.githubusercontent.com/43994777/229752656-5b3e4785-d7de-425a-a7c6-9a3da9141fe2.png)
 
-## Site
+# Product on HSM site
+
 Go to browser address - https://localhost:44333/ .The HSM start page will open
 
 ![image](https://user-images.githubusercontent.com/43994777/229754859-aec52bae-cfee-4809-9bf2-f41256d410f5.png)
@@ -63,7 +59,7 @@ As a result, access to the site will open. The tree tab will present the site's 
 
 ![image](https://user-images.githubusercontent.com/43994777/229755258-48963434-0b28-47c7-ae29-71a68be82aad.png)
 
-### Product creating
+## Product creating
 
 Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Enter the name of the product, in the corresponding line, and click the "Add (+)" button. This is how a new product will appear.
 
@@ -77,7 +73,7 @@ To transfer data via API, the user needs to know the project key, which is set w
 
 ![image](https://user-images.githubusercontent.com/43994777/229757935-8c704fa6-6c92-4df8-bc63-28ad262aec37.png)
 
-## Preparing weather data
+# Collect and send data
 
 This resource was used as a source of [weather data](https://open-meteo.com/en/docs/gfs-api#latitude=53.93&longitude=27.61&hourly=temperature_2m) which allows you to get information about the weather in your current locale for every hour.
 
