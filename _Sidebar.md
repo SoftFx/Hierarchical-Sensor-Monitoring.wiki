@@ -1,8 +1,7 @@
 [[Home]]
 
 Common information
- - [[About]]
- - [[Usage example]]
+ - [[Introduction]]
  - [[Glossary]]
  - [[HSM architecture]]
 
