@@ -114,7 +114,9 @@ The state of the nodes in the form of a list:
 
 ![image](https://user-images.githubusercontent.com/43994777/220901391-6c872893-9587-4fbd-9042-a9ad84308df1.png)
 
-### Products
+***
+
+## Products
 
 ![image](https://user-images.githubusercontent.com/43994777/220903183-f9ed4ad0-7c1d-481c-a5a6-6990c7c68578.png)
 
@@ -151,7 +153,7 @@ The time of the last update, for this you need to click on the name of the colum
 
 ![image](https://user-images.githubusercontent.com/43994777/220904186-530f3df1-8e14-4941-b047-c55d17fe146c.png)
 
-## Products
+
 
 
 
