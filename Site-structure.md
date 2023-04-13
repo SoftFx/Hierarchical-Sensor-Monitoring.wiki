@@ -1,5 +1,5 @@
 The HSM site is the main product for visualizing data coming to the server. It has the following structure:
-* Tree;
+* [[Tree]];
 * Products;
 * Access keys;
 * Users;
@@ -166,9 +166,18 @@ To edit a product it is possible:
 
 
 As a result of this action, the product editing window will be opened. The product editing window consists of 3 parts:
-* List of users who have access to this product;
-* List of access keys for this product;
-* Group telegram notification settings.
+* **Members** - List of users who have access to this product;
+* **Access keys** - List of access keys for this product;
+* **Telegram groups** - Group telegram notification settings.
+
+![image](https://user-images.githubusercontent.com/43994777/231723906-87341529-f888-4f91-959e-ff5457644e94.png)
+
+Members is divided into 2 parts:
+* Adding a new user;
+* View previously added and edit them.
+
+To add a new user to this project, the Admin/Product Manager must select the user's login from the drop-down list, their role (ProductManager and ProductViewer are currently available), and click the "Add" (+) button. After that, the user will appear in the Members list, where his name and role are displayed. Admin/Product Manager can edit the role of this user or remove his access to the project.
+
 
 
 
