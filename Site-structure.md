@@ -131,6 +131,8 @@ The products tab is required to create/edit/delete and view products added by cu
 
 ![image](https://user-images.githubusercontent.com/43994777/220903327-5c80ddfc-f46f-447b-b690-2e849b4dbff9.png)
 
+### Products and their creation
+
 If the user has enough rights, then he can add new products. To do this, use the product creation form. To add a new product, the user must enter the product name and click the “+” button.
 
 ![image](https://user-images.githubusercontent.com/43994777/220903421-9a9627df-a247-4093-96a5-6fb0dcb93351.png)
@@ -175,6 +177,7 @@ As a result of this action, the product editing window will be opened. The produ
 * **Telegram groups** - Group telegram notification settings.
 
 ![image](https://user-images.githubusercontent.com/43994777/231723906-87341529-f888-4f91-959e-ff5457644e94.png)
+***
 
 **Members** is divided into 2 parts:
 * Adding a new user;
@@ -183,6 +186,7 @@ As a result of this action, the product editing window will be opened. The produ
 To add a new user to this project, the Admin/Product Manager must select the user's login from the drop-down list, their role (ProductManager and ProductViewer are currently available), and click the "Add" (+) button. After that, the user will appear in the Members list, where his name and role are displayed. Admin/Product Manager can edit the role of this user or remove his access to the project.
 
 ![image](https://user-images.githubusercontent.com/43994777/231726900-fd42dd0d-5b30-4673-951b-501c72c803c4.png)
+***
 
 **Access keys** - a list of keys that allow the user to send / read data, create nodes / sensors.
 
@@ -215,10 +219,33 @@ In this form, the user specifies:
 * Display name - display name for the key;
 * Permissions - all permissions that the key has, the description of each was above;
 * Expiration - expiration date of this key (set when creating a key, cannot be edited).
+***
 
+**Telegram groups** - is responsible for setting up telegram messages, contains instructions on how to connect a telegram bot to send messages regarding the status of this product, as well as information about already connected telegram groups.
 
+![image](https://user-images.githubusercontent.com/43994777/231759252-4f353b08-43bf-4e04-a452-112b9edf53a7.png)
 
+**Messages settings** - contains the basic settings for sending messages to the telegram group from this product:
+* Messages delay - delay time, before sending to tegeram. Allows you to aggregate messages of the same type within a specified delay.
+* Min status level - the minimum status to which the notification system will respond. To the right of the minimum status, a transition table is written, in which case notifications regarding the product will be sent to the user.
+* Enable messages - checkbox that allows you to enable / disable sending messages for this product.
 
+![image](https://user-images.githubusercontent.com/43994777/231759072-cdd69754-72a7-449b-bf3c-7e8658656bb7.png)
+
+If the product was not authorized in the telegram, it will be written in brackets, but the tables of authorized chats will not be
+
+![image](https://user-images.githubusercontent.com/43994777/231760303-f84ef0f8-906a-4bd1-a873-5e137133014e.png)
+
+If the product is authorized, under the instructions, the user can view the list of authorized chats.
+
+![image](https://user-images.githubusercontent.com/43994777/231760472-7ced464d-9133-4acd-b7d6-7a2314337f73.png)
+
+If the product is authorized, under the instructions, the user can view the list of authorized chats. The following interaction is available in the table:
+* **Group name** - Allows to go to the telegram channel where the product is added by clicking on the group name;
+* **Authorized** - Allows to view authorization date;
+* **Actions** - Interact with Authorization:
+    - Send a test message to the group;
+    - Delete authorization in this group.
 
 
 
