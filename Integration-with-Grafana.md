@@ -13,8 +13,8 @@ The table shows which Graphana formats are supported by different sensor types.
 | Double          | ✅        |   ✅   |
 | String          | ✅        |   ✅   |
 | TimeSpan        | ✅        |   ✅   |
-| IntegerBar      | ❌        |   ✅*  |
-| DoubleBar       | ❌        |   ✅*  |
+| IntegerBar      | ❌        |    ✅*  |
+| DoubleBar       | ❌        |    ✅*  |
 | File            | ❌        |   ❌   |
 
 * ✅ - supported (✅* supported but the format is a bit different)
