@@ -17,5 +17,5 @@ The table shows which Graphana formats are supported by different sensor types.
 | DoubleBar       | ❌        |   ✅*  |
 | File            | ❌        |   ❌   |
 
-* ✅ - supported
+* ✅ - supported (✅* supported but the format is a bit different)
 * ❌ - unsupported
