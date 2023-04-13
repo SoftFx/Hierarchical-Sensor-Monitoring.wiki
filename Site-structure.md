@@ -166,7 +166,7 @@ The time of the last update, for this you need to click on the name of the colum
 
 ### Products editing
 
-To edit a product it is possible:
+To open the product edit form:
 * Click on the product name;
 * Select "Edit" from the "Actions" dropdown menu.
 
