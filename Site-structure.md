@@ -200,7 +200,21 @@ The list contains information about:
     - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
     - Expired(![image](https://user-images.githubusercontent.com/43994777/231736905-8284479c-2f90-4998-9735-f77614756fb6.png)) - this key has expired;
     - Blocked(![image](https://user-images.githubusercontent.com/43994777/231736957-9c738ce1-4e73-4455-bae1-9e481db56662.png)) - the key was manually blocked..
-* **Actions**
+* **Actions** - a list of actions that can be performed with a key from the list:
+    - Edit - opens the key editing form;
+    - Block/Unblock - manually blocks the key, the operations of the corresponding permissions are blocked until the Manager/Admin unblocks the key;
+    - Delete - deletes the key.
+
+To add a new key, the user must click "add" (+). Then a form for adding a new key appears, which is similar to the edit form, except that it is not possible to change the **Expiration** parameter in the edit form. Below is an example of a form for adding and editing a key.
+
+![image](https://user-images.githubusercontent.com/43994777/231751528-7d909b43-de60-4d55-b7e5-5e9b153ea088.png)
+
+![image](https://user-images.githubusercontent.com/43994777/231752709-c23054d3-a17c-4e51-b05b-65e8923b7093.png)
+
+In this form, the user specifies: 
+* Display name - display name for the key;
+* Permissions - all permissions that the key has, the description of each was above;
+* Expiration - expiration date of this key (set when creating a key, cannot be edited).
 
 
 
