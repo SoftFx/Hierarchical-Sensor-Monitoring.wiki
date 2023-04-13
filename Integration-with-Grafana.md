@@ -1,4 +1,4 @@
-# Supported types
+# Datasources
 
 ## Json Datasource
 Source: https://grafana.com/grafana/plugins/simpod-json-datasource/
