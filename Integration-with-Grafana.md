@@ -1,6 +1,9 @@
 # Supported types
 
-| Left-aligned | Center-aligned | Right-aligned |
+| HSM sensor type | Center-aligned | Right-aligned |
 | :---         |     :---:      |    :---:      |
-| git status   | git status     | git status    |
-| git diff     | git diff       | git diff      |
+| Boolean | git status     | git status    |
+| Integer    | git diff       | git diff      |
+| Integer    | git diff       | git diff      |
+| Integer    | git diff       | git diff      |
+| Integer    | git diff       | git diff      |
