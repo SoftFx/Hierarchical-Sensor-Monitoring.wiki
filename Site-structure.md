@@ -156,6 +156,20 @@ The time of the last update, for this you need to click on the name of the colum
 
 ![image](https://user-images.githubusercontent.com/43994777/220904186-530f3df1-8e14-4941-b047-c55d17fe146c.png)
 
+### Products editing
+
+To edit a product it is possible:
+* Click on the product name;
+* Select "Edit" from the "Actions" dropdown menu.
+
+![image](https://user-images.githubusercontent.com/43994777/231719119-3beff7bb-7edf-4740-889f-2c45f839c064.png)
+
+
+As a result of this action, the product editing window will be opened. The product editing window consists of 3 parts:
+* List of users who have access to this product;
+* List of access keys for this product;
+* Group telegram notification settings.
+
 
 
 
