@@ -1,12 +1,12 @@
 The HSM site is the main product for visualizing data coming to the server. It has the following structure:
 * [Tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#tree);
-* Products;
+* [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
 * Access keys;
 * Users;
-* Personal Area;
 * Configuration;
-* Personal Area;
+* Telegram;
 * API.
+
 Let's take a look at each of the blocks below.
 
 ## Tree
@@ -136,10 +136,10 @@ Next, a new product will be created and added to the list of products.
 ![image](https://user-images.githubusercontent.com/43994777/220903593-e2f29e1b-a90d-4c59-b6d2-1b427a16412a.png)
 
 The list of products consists of 4 elements:
-1. Product name (Name) - set when creating a product;
-1. Product manager (Manager) - set when editing a product;
-1. Last Update Time - displays the time when the product data was last updated;
-1. Actions - allow you to edit or delete a product.
+1. **Name** - Product name, set when creating a product;
+1. **Manager** - Product manager, set when editing a product;
+1. **Last Update Time** - displays the time when the product data was last updated;
+1. **Actions** - allow you to edit or delete a product.
 
 To simplify navigation in the list of products, there is a search by (filtering is possible simultaneously by all the following parameters):
 * The name of the product, for this you need to click on the name of the column “Name”;
@@ -172,16 +172,31 @@ As a result of this action, the product editing window will be opened. The produ
 
 ![image](https://user-images.githubusercontent.com/43994777/231723906-87341529-f888-4f91-959e-ff5457644e94.png)
 
-Members is divided into 2 parts:
+**Members** is divided into 2 parts:
 * Adding a new user;
 * View previously added and edit them.
 
 To add a new user to this project, the Admin/Product Manager must select the user's login from the drop-down list, their role (ProductManager and ProductViewer are currently available), and click the "Add" (+) button. After that, the user will appear in the Members list, where his name and role are displayed. Admin/Product Manager can edit the role of this user or remove his access to the project.
 
+![image](https://user-images.githubusercontent.com/43994777/231726900-fd42dd0d-5b30-4673-951b-501c72c803c4.png)
 
+**Access keys** - a list of keys that allow the user to send / read data, create nodes / sensors.
 
-
-
+The list contains information about:
+* **Name** - the name of the key given by the user. When a product is created, a DefaultKey is created;
+* **Key** - the key;
+* **Copy** - a button that allows you to copy the key to the clipboard;
+* **Permissions** - list, permission for the given key. What they can be:
+    - CanSendSensorData - the user will be able to send sensor data using this key;
+    - CanReadSensorData - the user will be able to read sensor data using this key;
+    - CanAddNodes - the user will be able to create nodes for this product;
+    - CanAddSensors - the user will be able to create sensors for this product.
+    - Full - includes all permissions described above.
+* **State** - displays the status of the key. There are 3 statuses possible:
+    - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
+    - Expired(![image](https://user-images.githubusercontent.com/43994777/231736905-8284479c-2f90-4998-9735-f77614756fb6.png)) - this key has expired;
+    - Blocked(![image](https://user-images.githubusercontent.com/43994777/231736957-9c738ce1-4e73-4455-bae1-9e481db56662.png)) - the key was manually blocked..
+* **Actions**
 
 
 
