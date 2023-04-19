@@ -1,4 +1,4 @@
-In this window, the admin can see a list of all registered users, add and edit existing HSM users.
+In this window, admin can see a list of all registered users, add and edit existing HSM users.
 
 The window contains a table divided into two parts:
 * Adding a new user;
