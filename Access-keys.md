@@ -8,7 +8,7 @@ The search is conducted by the key, you can use only part of the key, after whic
 
 ![image](https://user-images.githubusercontent.com/43994777/232474571-57c83f86-f6de-414b-a16a-10b0fadbdba4.png)
 
-The list of keys consists of 47 elements:
+The list of keys consists of 7 elements:
 
 * Product - The name of the product this key belongs to;
 * Name- The name of the key that the user specifies when creating it. The Default key is created when the product is created;
