@@ -22,3 +22,6 @@ To add a user, the admin needs to set the Username, Password, add admin rights (
 
 The list of products and the role (ProductManager/Viewer) is defined within each project. Through the user window there is no way to change this.
 
+![image](https://user-images.githubusercontent.com/43994777/233078597-a97ebb9c-4a66-4e33-8080-154a2d7535ce.png)
+
+
