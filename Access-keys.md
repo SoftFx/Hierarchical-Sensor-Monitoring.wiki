@@ -31,9 +31,7 @@ The list of keys consists of 7 elements:
     - Delete - deletes the key.
 
 
-![image](https://user-images.githubusercontent.com/43994777/231751528-7d909b43-de60-4d55-b7e5-5e9b153ea088.png)
-
-![image](https://user-images.githubusercontent.com/43994777/231752709-c23054d3-a17c-4e51-b05b-65e8923b7093.png)
+![image](https://user-images.githubusercontent.com/43994777/233072825-4d3b291c-8f6d-4c97-bb65-cd83f01b4184.png)
 
 In this form, the user specifies: 
 * Display name - display name for the key;
