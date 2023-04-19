@@ -7,3 +7,14 @@ Access keys are very similar in structure to the Products window. Structurally, 
 The search is conducted by the key, you can use only part of the key, after which all information on it will be found.
 
 ![image](https://user-images.githubusercontent.com/43994777/232474571-57c83f86-f6de-414b-a16a-10b0fadbdba4.png)
+
+The list of keys consists of 47 elements:
+
+* Product - The name of the product this key belongs to;
+* Name- The name of the key that the user specifies when creating it. The Default key is created when the product is created;
+* Key - displays the time when the product data was last updated;
+* Permissionss - allow you to edit or delete a product;
+* Author - contains information about all permissions that the key has.
+
+* State 
+* Actions
