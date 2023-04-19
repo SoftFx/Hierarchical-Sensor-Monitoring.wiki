@@ -214,9 +214,9 @@ The list contains information about:
 
 To add a new key, the user must click "add" (+). Then a form for adding a new key appears, which is similar to the edit form, except that it is not possible to change the **Expiration** parameter in the edit form. Below is an example of a form for adding and editing a key.
 
-![image](https://user-images.githubusercontent.com/43994777/231751528-7d909b43-de60-4d55-b7e5-5e9b153ea088.png)
+![image](https://user-images.githubusercontent.com/43994777/233073078-e77529ec-cd8e-45ff-b61f-34c14b8d5749.png)
 
-![image](https://user-images.githubusercontent.com/43994777/231752709-c23054d3-a17c-4e51-b05b-65e8923b7093.png)
+![image](https://user-images.githubusercontent.com/43994777/233072965-e9a660a4-1e35-48de-91e3-3fac46220a0a.png)
 
 In this form, the user specifies: 
 * Display name - display name for the key;
