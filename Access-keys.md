@@ -14,7 +14,12 @@ The list of keys consists of 47 elements:
 * Name- The name of the key that the user specifies when creating it. The Default key is created when the product is created;
 * Key - displays the time when the product data was last updated;
 * Permissionss - allow you to edit or delete a product;
-* Author - contains information about all permissions that the key has.
-
+* Author - contains information about all permissions that the key has:
+    - CanSendSensorData - the user will be able to send sensor data using this key;
+    - CanReadSensorData - the user will be able to read sensor data using this key;
+    - CanAddNodes - the user will be able to create nodes for this product;
+    - CanAddSensors - the user will be able to create sensors for this product.
+    - CanUseGrafana - the user will be able to use the key to interact with Grafana.
+    - Full - includes all permissions described above.
 * State 
 * Actions
