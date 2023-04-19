@@ -5,3 +5,16 @@ The window contains a table divided into two parts:
 * Table of already existing users.
 
 ![image](https://user-images.githubusercontent.com/43994777/233075848-8eb15392-8401-43af-86af-377561a884f1.png)
+
+The whole table consists of 5 columns:
+* Username - login, which is set by the user/admin during registration;
+* Password - the password that the user/admin sets during registration;
+* IsAdmin - a checkbox that determines whether the given user is an admin;
+* Products - a list of all products to which the user is connected as a ProductManager/Viewer;
+* Action - a list of actions that can be performed on the user:
+    - Delete user;
+    - Edit user (at the moment only adding/removing admin rights is possible);
+    - Confirmation/rejection of editing.
+
+
+
