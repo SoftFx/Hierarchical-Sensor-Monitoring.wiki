@@ -206,7 +206,7 @@ The list contains information about:
 * **State** - displays the status of the key. There are 3 statuses possible:
     - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
     - Expired(![image](https://user-images.githubusercontent.com/43994777/231736905-8284479c-2f90-4998-9735-f77614756fb6.png)) - this key has expired;
-    - Blocked(![image](https://user-images.githubusercontent.com/43994777/231736957-9c738ce1-4e73-4455-bae1-9e481db56662.png)) - the key was manually blocked..
+    - Blocked(![image](https://user-images.githubusercontent.com/43994777/231736957-9c738ce1-4e73-4455-bae1-9e481db56662.png)) - the key was manually blocked.
 * **Actions** - a list of actions that can be performed with a key from the list:
     - Edit - opens the key editing form;
     - Block/Unblock - manually blocks the key, the operations of the corresponding permissions are blocked until the Manager/Admin unblocks the key;
