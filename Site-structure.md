@@ -201,6 +201,7 @@ The list contains information about:
     - CanReadSensorData - the user will be able to read sensor data using this key;
     - CanAddNodes - the user will be able to create nodes for this product;
     - CanAddSensors - the user will be able to create sensors for this product.
+    - CanUseGrafana - the user will be able to use the key to interact with Grafana.
     - Full - includes all permissions described above.
 * **State** - displays the status of the key. There are 3 statuses possible:
     - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
