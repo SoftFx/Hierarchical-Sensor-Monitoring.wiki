@@ -21,5 +21,8 @@ The list of keys consists of 7 elements:
     - CanAddSensors - the user will be able to create sensors for this product.
     - CanUseGrafana - the user will be able to use the key to interact with Grafana.
     - Full - includes all permissions described above.
-* State 
+* State - displays the status of the key. There are 3 statuses possible:
+    - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
+    - Expired(![image](https://user-images.githubusercontent.com/43994777/231736905-8284479c-2f90-4998-9735-f77614756fb6.png)) - this key has expired;
+    - Blocked(![image](https://user-images.githubusercontent.com/43994777/231736957-9c738ce1-4e73-4455-bae1-9e481db56662.png)) - the key was manually blocked.
 * Actions
