@@ -16,5 +16,9 @@ The whole table consists of 5 columns:
     - Edit user (at the moment only adding/removing admin rights is possible);
     - Confirmation/rejection of editing.
 
+To add a user, the admin needs to set the Username, Password, add admin rights (if necessary) and click the "+" button.
 
+![image](https://user-images.githubusercontent.com/43994777/233078200-a157a34d-ec98-4e5f-bad7-af1d836e65ba.png)
+
+The list of products and the role (ProductManager/Viewer) is defined within each project. Through the user window there is no way to change this.
 
