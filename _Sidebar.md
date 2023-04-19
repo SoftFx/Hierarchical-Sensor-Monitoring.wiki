@@ -12,6 +12,7 @@ HSM WebSite
    - [Tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#tree)
    - [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#products)
    - [Access keys](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys)
+   - [Users]
 
 HSMServer
  - [[Server installation]]
