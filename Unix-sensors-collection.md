@@ -247,9 +247,11 @@ The method creates sensor that sends `true` boolean value to indicate that the m
 //     IUnixCollection instance for fluent interface.
 //
 // Remarks:
-//     SensorOptions contains the next parameters:
+//     CollectorMonitoringInfoOptions contains the next parameters:
 //         * NodePath - specific path to the sensor. Default value is "System monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
 IUnixCollection AddCollectorHeartbeat(SensorOptions options = null);
 ```
 
@@ -332,6 +334,27 @@ dataCollector.Unix.AddCollectorStatus();
 // dataCollector.Unix.AddCollectorStatus(options);
 
 dataCollector.Start();
+```
+### AddCollectorMonitoringSensors
+The current method calls the following methods:
+* [AddCollectorHeartbeat](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectorheartbeat)
+* [AddCollectorVersion](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectorversion)
+* [AddCollectorStatus](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectorstatus)
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IUnixCollection instance for fluent interface.
+//
+// Remarks:
+//     CollectorMonitoringInfoOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IUnixCollection AddCollectorMonitoringSensors(CollectorMonitoringInfoOptionsoptions = null);
 ```
 
 # Other
