@@ -24,6 +24,7 @@ HSMServer
 
 HSMDataCollector
  - [[HSMDataCollector]]
+ - [[DataCollector statuses]]
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
  - [[Default sensors collection]]
