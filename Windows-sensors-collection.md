@@ -535,9 +535,7 @@ IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options 
 
 # Datacollector
 
-# Other
-
-### AddCollectorAlive
+### AddCollectorHeartbeat
 The method creates sensor that sends `true` boolean value to indicate that the monitored service is alive and has the next definition:
 ```C#
 // Parameters:
@@ -551,14 +549,14 @@ The method creates sensor that sends `true` boolean value to indicate that the m
 //     SensorOptions contains the next parameters:
 //         * NodePath - specific path to the sensor. Default value is "System monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
-IWindowsCollection AddCollectorAlive(SensorOptions options = null);
+IWindowsCollection AddCollectorHeartbeat(SensorOptions options = null);
 ```
 
 Example:
 ```C#
 var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
 
-dataCollector.Windows.AddCollectorAlive();
+dataCollector.Windows.AddCollectorHeartbeat();
 
 // or with custom options
 // var options = new SensorOptions()
@@ -566,7 +564,111 @@ dataCollector.Windows.AddCollectorAlive();
 //         NodePath = "Service monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
-// dataCollector.Windows.AddCollectorAlive(options);
+// dataCollector.Windows.AddCollectorHeartbeat(options);
+
+dataCollector.Start();
+```
+
+### AddCollectorVersion
+The method creates sensor that sends current DataCollector version after calling Start method:
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     CollectorInfoOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Product Info/Collector".
+IWindowsCollection AddCollectorVersion(CollectorInfoOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddCollectorVersion();
+
+// or with custom options
+// var options = new CollectorInfoOptions ()
+// {
+//         NodePath = "Product Info/Collector",
+// };
+// dataCollector.Windows.AddCollectorVersion(options);
+
+dataCollector.Start();
+```
+
+### AddCollectorStatus
+The method creates sensor that sends current collector status ([More info](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/DataCollector-statuses)):
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     CollectorInfoOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Product Info/Collector".
+IWindowsCollection AddCollectorStatus(CollectorInfoOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddCollectorStatus();
+
+// or with custom options
+// var options = new CollectorInfoOptions ()
+// {
+//         NodePath = "Product Info/Collector",
+// };
+// dataCollector.Windows.AddCollectorStatus(options);
+
+dataCollector.Start();
+```
+
+# Other
+
+### AddProductVersion
+The method creates sensor that sends current connected product version after calling Start method:
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     VersionSensorOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "Product Info".
+//         * Version - connected product version. Default value is "0.0.0".
+//         * SensorName - specific sensor name. Default value is "Version".
+//         * StartTime - specific time when the product has been started. Default value is [DateTime.UtcNow](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.utcnow?view=net-8.0).   
+IWindowsCollection AddProductVersion(VersionSensorOptions options = null);
+```
+
+Example:
+```C#
+var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
+
+dataCollector.Windows.AddProductVersion();
+
+// or with custom options
+// var options = new VersionSensorOptions()
+// {
+//         NodePath = "Product Info",
+//         Version = Assembly.GetEntryAssembly()?.GetName().Version,
+//         SensorName = "Version",
+//         StartTime = DateTime.UtcNow,
+// };
+// dataCollector.Windows.AddProductVersion(options);
 
 dataCollector.Start();
 ```
