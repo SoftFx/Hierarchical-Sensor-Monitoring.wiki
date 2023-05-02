@@ -533,6 +533,8 @@ The current method calls the following methods:
 IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options = null);
 ```
 
+# Datacollector
+
 # Other
 
 ### AddCollectorAlive
