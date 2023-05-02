@@ -1,6 +1,4 @@
-# Windows
-
-## Process
+# Process
 Sensors in this category collect the information about the current process (HSM Server process). PerformanceCounter class is used for sensors in the category.
 
 ### AddProcessCpu
@@ -137,7 +135,7 @@ The current method calls the following methods:
 IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
-## System
+# System
 Sensors in this category collect the information about the system. PerformanceCounter class is used for sensors in the category.
 
 ### AddTotalCpu
@@ -236,7 +234,7 @@ The current method calls the following methods:
 IWindowsCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
-## Disk
+# Disk
 Sensors in this category collect the information about the disk(s). DriveInfo class is used for sensors in the category.
 
 ### AddFreeDiskSpace
@@ -406,7 +404,7 @@ The current method calls the following methods:
 IWindowsCollection AddDiskMonitoringSensors(DiskSensorOptions options = null);
 ```
 
-## WindowsInfo
+# WindowsInfo
 Sensors in this category collect the information about the Windows OS. RegistryKey and PerformanceCounter classes are used for sensors in the category.
 
 ### AddWindowsNeedUpdate
@@ -535,7 +533,7 @@ The current method calls the following methods:
 IWindowsCollection AddWindowsInfoMonitoringSensors(WindowsSensorOptions options = null);
 ```
 
-## Other
+# Other
 
 ### AddCollectorAlive
 The method creates sensor that sends `true` boolean value to indicate that the monitored service is alive and has the next definition:
