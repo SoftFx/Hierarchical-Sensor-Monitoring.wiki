@@ -650,7 +650,7 @@ The method creates sensor that sends current connected product version after cal
 //         * NodePath - specific path to the sensor. Default value is "Product Info".
 //         * Version - connected product version. Default value is "0.0.0".
 //         * SensorName - specific sensor name. Default value is "Version".
-//         * StartTime - specific time when the product has been started. Default value is <pre><a href="https://learn.microsoft.com/en-us/dotnet/api/system.datetime.utcnow?view=net-8.0">DateTime.UtcNow</a></pre>.   
+//         * StartTime - specific time when the product has been started. Default value is DateTime.UtcNow.
 IWindowsCollection AddProductVersion(VersionSensorOptions options = null);
 ```
 
