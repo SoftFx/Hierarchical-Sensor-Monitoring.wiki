@@ -549,6 +549,8 @@ The method creates sensor that sends `true` boolean value to indicate that the m
 //     SensorOptions contains the next parameters:
 //         * NodePath - specific path to the sensor. Default value is "System monitoring".
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
 IWindowsCollection AddCollectorHeartbeat(SensorOptions options = null);
 ```
 
@@ -562,7 +564,9 @@ dataCollector.Windows.AddCollectorHeartbeat();
 // var options = new SensorOptions()
 // {
 //         NodePath = "Service monitoring",
-//         PostDataPeriod = TimeSpan.FromSeconds(30)
+//         PostDataPeriod = TimeSpan.FromSeconds(30),
+//         BarPeriod = TimeSpan.FromMinutes(1),
+//         CollectBarPeriod = TimeSpan.FromSeconds(10),
 // };
 // dataCollector.Windows.AddCollectorHeartbeat(options);
 
@@ -631,6 +635,27 @@ dataCollector.Windows.AddCollectorStatus();
 // dataCollector.Windows.AddCollectorStatus(options);
 
 dataCollector.Start();
+```
+### AddCollectorMonitoringSensors
+The current method calls the following methods:
+* [AddCollectorHeartbeat](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectorheartbeat)
+* [AddCollectorVersion](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectorversion)
+* [AddCollectorStatus](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectorstatus)
+```C#
+// Parameters:
+//   options:
+//     The custom options of the sensor to create. If options is null the default options are using.
+//
+// Returns:
+//     IWindowsCollection instance for fluent interface.
+//
+// Remarks:
+//     CollectorMonitoringInfoOptions contains the next parameters:
+//         * NodePath - specific path to the sensor. Default value is "System monitoring".
+//         * PostDataPeriod - POST method call time. Default value is 15 sec.
+//         * BarPeriod - period of a bar. Default value is 5 min.
+//         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
+IWindowsCollection AddCollectorMonitoringSensors(CollectorMonitoringInfoOptionsoptions = null);
 ```
 
 # Other
