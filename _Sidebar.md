@@ -6,7 +6,7 @@
  - [[Sensor types]]
  - [[HSM architecture]]
 
-HSM WebSite
+**HSM WebSite**
  - [[Components of HSM Site]]
  - [[Using HSM Site]]
  - [[Site structure]]
@@ -17,12 +17,12 @@ HSM WebSite
    - [Configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration)
    - [Telegram](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Telegram)
 
-HSMServer
+**HSM Server**
  - [[Server installation]]
  - [[Server configuration]]
  - [[HSM Server Monitoring]]
 
-HSMDataCollector
+**HSM DataCollector**
  - [[HSMDataCollector]]
  - [[DataCollector statuses]]
  - [[Standard Performance Sensors]]
