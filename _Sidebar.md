@@ -1,6 +1,6 @@
 [[Home]]
 
-Common information
+Common
  - [[Introduction]]
  - [[Glossary]]
  - [[Sensor types]]
