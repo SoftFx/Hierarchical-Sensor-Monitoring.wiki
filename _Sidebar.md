@@ -3,7 +3,7 @@
 Common information
  - [[Introduction]]
  - [[Glossary]]
- - [Sensor types](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Sensor-types)
+ - [[Sensor types]]
  - [[HSM architecture]]
 
 HSM WebSite
