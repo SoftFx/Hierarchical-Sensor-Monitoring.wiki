@@ -2,9 +2,9 @@
 | Status | Switching after... | Actions |
 | :--- | :--- | :--- |
 | Starting | calling Start method |  <ul><li>Server synchronization</li><li>Session creating</li><li>Sensor starting</li><li>Timers initialization</li><li>Dataqueue initialization</li></ul> |
-| Running | finishing start method and user custom task (if exists) | Sending user data to the server   |
+| Running | finishing Start method and user custom task (if exists) | Sending user data to the server   |
 | Stopping | calling Stop method | <ul><li>Sending remaining values</li><li>Dataqueue flushing</li><li>Session closing</li><li>Sensor stopping</li><li>Timers stopping</li><li>Dataqueue stopping</li></ul> |
-| Stopped | finishing stop method and user custom task (if exists) | - |
+| Stopped | finishing Stop method and user custom task (if exists) | - |
 
 
 ## State map
