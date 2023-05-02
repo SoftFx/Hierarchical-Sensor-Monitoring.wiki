@@ -27,7 +27,7 @@
  - [[DataCollector statuses]]
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
- - [[Default sensors collection]]
+ - Default sensors collection
    - [Windows](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection)
      - [Process](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#process)
      - [System](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#system)
