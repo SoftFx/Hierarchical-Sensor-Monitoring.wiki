@@ -1,6 +1,4 @@
-# Unix
-
-## Process
+# Process
 Sensors in this category collect the information about the current process (HSM Server process). C# Process class is used for sensors in the category.
 
 ### AddProcessCpu
@@ -236,7 +234,7 @@ The current method calls the following methods:
 IUnixCollection AddProcessMonitoringSensors(BarSensorOptions options = null);
 ```
 
-## Disk
+# Disk
 Sensors in this category collect the information about the disk. 'df' command is used for sensors in the category.
 
 ### AddFreeDiskSpace
