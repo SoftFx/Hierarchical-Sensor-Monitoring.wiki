@@ -16,6 +16,12 @@ This happens because user has not been added to product. A user can have 3 roles
 * Productviewer;
 * Product manager;
 * Admin.
+
+After obtaining the appropriate role for one of the products, it will be displayed on the tree. Example below:
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/912c340e-099f-4411-a42b-bda8a5144bd5)
+
+Now more about all the roles
 ***
 
 ## Productviewer;
