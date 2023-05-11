@@ -1,3 +1,5 @@
+# First connection
+
 To start working in the monitoring system, the user needs to register.
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/8693d1e6-0fb1-413e-ad3c-4047fc932306)
