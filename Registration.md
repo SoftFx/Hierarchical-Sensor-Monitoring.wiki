@@ -16,8 +16,15 @@ This happens because user has not been added to product. A user can have 3 roles
 * Productviewer;
 * Product manager;
 * Admin.
+***
 
 ## Productviewer;
+***
+
 ## Product manager;
+***
+
 ## Admin.
+***
+
 
