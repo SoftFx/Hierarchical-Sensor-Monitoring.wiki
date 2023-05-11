@@ -1,4 +1,4 @@
-# First connection
+## First connection
 
 To start working in the monitoring system, the user needs to register.
 
