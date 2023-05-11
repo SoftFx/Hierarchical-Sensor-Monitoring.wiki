@@ -9,7 +9,7 @@ The HSM site is the main product for visualizing data coming to the server. It h
     - [Products editing](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-editing);
 * [Access keys](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
 * [Users](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
-* Configuration;
+* [Configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
 * Telegram;
 * API.
 
