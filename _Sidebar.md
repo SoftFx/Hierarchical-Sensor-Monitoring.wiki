@@ -15,6 +15,7 @@
    - [Access keys](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys)
    - [Users](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users)
    - [Configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration)
+-[[Registration]][
 
 **HSM Server**
  - [[Server installation]]
