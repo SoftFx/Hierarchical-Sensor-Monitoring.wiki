@@ -22,6 +22,10 @@
  - [[Server configuration]]
  - [[HSM Server Monitoring]]
 
+**Grafana**
+ - [[Integration with Grafana]](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Integration-with-Grafana)
+ - [[Available datasources]](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Supported-Grafana-datasources)
+
 **HSM DataCollector**
  - [[HSMDataCollector]]
  - [[DataCollector statuses]]
