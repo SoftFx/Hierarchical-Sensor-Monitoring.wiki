@@ -333,7 +333,7 @@ IUnixCollection AddDiskMonitoringSensors(DiskSensorOptions options = null);
 
 # Datacollector
 
-### AddCollectorHeartbeat
+### AddCollectorAlive
 The method creates sensor that sends `true` boolean value to indicate that the monitored service is alive and has the next definition:
 ```C#
 // Parameters:
@@ -349,14 +349,14 @@ The method creates sensor that sends `true` boolean value to indicate that the m
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
 //         * BarPeriod - period of a bar. Default value is 5 min.
 //         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
-IUnixCollection AddCollectorHeartbeat(SensorOptions options = null);
+IUnixCollection AddCollectorAlive(SensorOptions options = null);
 ```
 
 Example:
 ```C#
 var dataCollector = new DataCollector(new CollectorOptions() { AccessKey = Key, ServerAddress = "https://localhost" });
 
-dataCollector.Unix.AddCollectorHeartbeat();
+dataCollector.Unix.AddCollectorAlive();
 
 // or with custom options
 // var options = new SensorOptions()
