@@ -364,7 +364,7 @@ dataCollector.Unix.AddCollectorAlive();
 //         NodePath = "Service monitoring",
 //         PostDataPeriod = TimeSpan.FromSeconds(30)
 // };
-// dataCollector.Unix.AddCollectorHeartbeat(options);
+// dataCollector.Unix.AddCollectorAlive(options);
 
 dataCollector.Start();
 ```
@@ -434,7 +434,7 @@ dataCollector.Start();
 ```
 ### AddCollectorMonitoringSensors
 The current method calls the following methods:
-* [AddCollectorHeartbeat](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectorheartbeat)
+* [AddCollectorAlive](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectoralive)
 * [AddCollectorVersion](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectorversion)
 * [AddCollectorStatus](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection#addcollectorstatus)
 ```C#
