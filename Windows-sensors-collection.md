@@ -638,7 +638,7 @@ dataCollector.Start();
 ```
 ### AddCollectorMonitoringSensors
 The current method calls the following methods:
-* [AddCollectorHeartbeat](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectorheartbeat)
+* [AddCollectorAlive](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectoralive)
 * [AddCollectorVersion](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectorversion)
 * [AddCollectorStatus](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection#addcollectorstatus)
 ```C#
@@ -655,7 +655,7 @@ The current method calls the following methods:
 //         * PostDataPeriod - POST method call time. Default value is 15 sec.
 //         * BarPeriod - period of a bar. Default value is 5 min.
 //         * CollectBarPeriod - time between collection of sensor values. Default value is 5 sec.
-IWindowsCollection AddCollectorMonitoringSensors(CollectorMonitoringInfoOptionsoptions = null);
+IWindowsCollection AddCollectorMonitoringSensors(CollectorMonitoringInfoOptions = null);
 ```
 
 # Other
