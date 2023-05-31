@@ -31,7 +31,6 @@ var connectionOptions = new CollectorOptions()
     ServerAddress = "https://localhost",
 };
 
-
 var loggerOptions = new LoggerOptions()
 {
     WriteDebug = true
