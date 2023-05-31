@@ -28,6 +28,7 @@
 
 **HSM DataCollector**
  - [[HSMDataCollector]]
+ - [[DataCollector fast start]]
  - [[DataCollector statuses]]
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
