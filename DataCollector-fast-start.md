@@ -1,4 +1,4 @@
-`
+```C#
 using HSMDataCollector.Core;
 
 var connectionOptions = new CollectorOptions()
@@ -15,4 +15,4 @@ _dataCollector.Windows.AddSystemMonitoringSensors()
                       .AddCollectorMonitoringSensors();
 
 await _dataCollector.Start();
-`
+```
