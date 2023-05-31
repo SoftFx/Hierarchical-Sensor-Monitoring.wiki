@@ -9,7 +9,6 @@ var connectionOptions = new CollectorOptions()
     ServerAddress = "https://localhost",
 };
 
-
 var _dataCollector = new DataCollector(connectionOptions);
 
 _dataCollector.Windows.AddSystemMonitoringSensors()
