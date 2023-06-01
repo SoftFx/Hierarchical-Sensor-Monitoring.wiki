@@ -4,8 +4,8 @@ HSM supports the ability to integrate its data with the Grafana service. Support
 
 In order to connect HSM to Grafana, you need to make the following steps:
 1. Preparing Grafana to work with HSM (done once on the server);
-2. Creating a data source on Grafana;
-3. Preparing HSM to work with Grafana;
+2. Preparing HSM to work with Grafana;
+3. Creating a data source on Grafana;
 4. Data integration (creation of dashboards).
 ***
 
@@ -24,6 +24,30 @@ This operation is performed 1 time, during the first integration of systems. Thi
 
 ***
 
+## Preparing HSM to work with Grafana
+
+Working with HSM data is done through **Access Keys**.
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/aee2bb47-061a-4206-9a29-274e25c0f6ea)
+
+There are two types of keys:
+1. Master Key - gives access to all server products;
+1. Product Key - a specific product key.
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/607eca52-f7e2-4df8-844d-fee5e2a9e08a)
+
+Master Key can be created by admins and used only to communicate with Grafana. For operations not related to Grafana, this key is not valid.
+
+In addition to using the key, you must specify on the site exactly what data should be sent. To do this, right-click on the product/node/sensor whose data we want to display on Grafana, and check "Enable Grafana"
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/6ec2b79d-d4c9-4f9e-a9cc-2528ca61460f)
+
+Next to the product/node/sensor that was selected, a graphana icon will appear, which indicates that data for this entity will be sent (The icon may not be displayed if the visualization of icons is disabled in filters).
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/67b73ec9-8ab5-4f28-b609-07c73e1fc6eb)
+
+Now to visualize the data, you need to copy the product key, or the master key, whose data you want to visualize in Grafana.
+
 
 ## Creating a data source on Grafana
 
@@ -37,7 +61,6 @@ This is what the page will look like.
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/8a23c61b-8836-432a-810d-8eb56d396014)
 
-This completes the preparation for integration by Grafana. **Steps 1 to 4 - only need to be done once.** To configure subsequent connections, you must perform steps 5 to 7.
 
 
 
