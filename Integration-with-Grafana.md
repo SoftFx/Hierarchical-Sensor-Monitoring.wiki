@@ -66,7 +66,7 @@ Now to visualize the data, you need to copy the product key, or the master key, 
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a6d03513-0665-42b5-a44f-0ca2e51ea601)
 
-7. **Header **- key, **Value **- use Access Key from HSM (Master or Product);
+7. **Header** - key, **Value** - use Access Key from HSM (Master or Product);
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a7ba0c27-6394-43b7-bb59-2b7d5b96f5b9)
 
