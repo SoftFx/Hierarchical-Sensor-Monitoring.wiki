@@ -57,9 +57,21 @@ Now to visualize the data, you need to copy the product key, or the master key, 
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a7e8fe66-302d-4e91-b3da-2cded2ee5217)
 
-This is what the page will look like.
+4. Click on the JSON option that appears;
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/8a23c61b-8836-432a-810d-8eb56d396014)
+
+5. Fill URL adress, as example - https://hsm.soft-fx.lv;
+6. Click "Add header";
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a6d03513-0665-42b5-a44f-0ca2e51ea601)
+
+7. **Header **- key, **Value **- use Access Key from HSM (Master or Product);
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a7ba0c27-6394-43b7-bb59-2b7d5b96f5b9)
+
+ 
+
 
 
 
