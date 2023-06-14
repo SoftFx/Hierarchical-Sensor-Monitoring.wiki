@@ -1,5 +1,5 @@
 ### Default
-[NLog](https://nlog-project.org/) is used by default. Default settings are
+[NLog](https://nlog-project.org/) is used by default. Default settings are:
 * WriteDebug = false
 * ConfigPath = "collector.nlog.config"
 ```C#
