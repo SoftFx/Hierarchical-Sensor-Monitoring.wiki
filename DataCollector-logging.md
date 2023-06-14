@@ -22,6 +22,7 @@ var collectorOptions = new CollectorOptions()
 };
 var loggerOptions = new LoggerOptions()
 {
+    ConfigPath = "logger.config";
     WriteDebug = true,
 };
 
@@ -33,16 +34,13 @@ You can use your custom logger. It should implement interface ICollectorLogger.
 ```C#
 internal sealed class CustomLogger : ICollectorLogger
 {
-    private readonly Logger _logger = LogManager.GetLogger("custom");
+    public void Debug(string message) => Console.WriteLine($"Debug: {message}");
 
+    public void Info(string message) => Console.WriteLine($"Info: {message}");
 
-    public void Debug(string message) { }
+    public void Error(string message) => Console.WriteLine($"Error: {message}");
 
-    public void Info(string message) => _logger.Info(message);
-
-    public void Error(string message) => _logger.Error(message);
-
-    public void Error(Exception ex) => _logger.Error(ex);
+    public void Error(Exception ex) => Console.WriteLine($"Exception: {ex.Message}");
 }
 
 
