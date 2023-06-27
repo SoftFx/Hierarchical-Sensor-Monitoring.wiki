@@ -47,7 +47,7 @@ Next to the product/node/sensor that was selected, a graphana icon will appear, 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/67b73ec9-8ab5-4f28-b609-07c73e1fc6eb)
 
 Now to visualize the data, you need to copy the product key, or the master key, whose data you want to visualize in Grafana.
-
+***
 
 ## Creating a data source on Grafana
 
@@ -80,6 +80,11 @@ Now to visualize the data, you need to copy the product key, or the master key, 
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/e56ff703-71fe-4988-a2cb-8b65a77d0621)
 
+Done!
+
+***
+
+## Data integration
  
 
 
