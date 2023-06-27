@@ -61,16 +61,23 @@ Now to visualize the data, you need to copy the product key, or the master key, 
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/8a23c61b-8836-432a-810d-8eb56d396014)
 
-5. Fill URL adress, as example - https://hsm.soft-fx.lv;
-6. Click "Add header";
+5. Fill URL adress, as example - https://hsm.dev.soft-fx.eu:44333 + /grafana/jsondatasource. Full URL - https://hsm.dev.soft-fx.eu:44333/grafana/jsondatasource;
+6. Check "Skip TLS Verify";
+7. Click "Add header";
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a6d03513-0665-42b5-a44f-0ca2e51ea601)
 
-7. **Header** - key, **Value** - use Access Key from HSM (Master or Product);
+8. Enable checkbox "Skip TLS Verify";
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/17f78de8-91b3-4f03-a05b-63571bb2cdba)
+
+
+9. Fill **Header** - key and **Value** - use Access Key from HSM (Master or Product);
 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a7ba0c27-6394-43b7-bb59-2b7d5b96f5b9)
 
-8. 
+10. Click "Save & test"
+
+![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/e56ff703-71fe-4988-a2cb-8b65a77d0621)
 
  
 
