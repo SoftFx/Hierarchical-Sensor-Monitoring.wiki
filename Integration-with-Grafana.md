@@ -68,6 +68,7 @@ Now to visualize the data, you need to copy the product key, or the master key, 
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/a6d03513-0665-42b5-a44f-0ca2e51ea601)
 
 8. Enable checkbox "Skip TLS Verify";
+
 ![image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/43994777/17f78de8-91b3-4f03-a05b-63571bb2cdba)
 
 
