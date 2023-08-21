@@ -26,7 +26,14 @@ var sensorOptions = new InstantSensorOptions()
     }
 };
 
-var str = collector.CreateDoubleSensor("testSettings/testAlerts22222", sensorOptions);
+var sensor = collector.CreateDoubleSensor("testSettings/testAlerts22222", sensorOptions);
 
 await collector.Start();
 ```
+
+**or**
+var collector = new DataCollector(productKey);
+
+var sensor = collector.CreateDoubleSensor("testSettings/testAlerts22222", "test description");
+
+await collector.Start();
