@@ -1,4 +1,4 @@
-``` C#
+```C#
             var collector = new DataCollector(productKey);
 
             var instantSensorSettings = new InstantSensorOption()
