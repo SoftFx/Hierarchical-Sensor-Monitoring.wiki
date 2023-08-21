@@ -31,7 +31,7 @@ var sensor = collector.CreateDoubleSensor("testSettings/testAlerts22222", sensor
 await collector.Start();
 ```
 
-*or*
+or just set a description of a sensor
 
 ```C#
 var collector = new DataCollector(productKey);
