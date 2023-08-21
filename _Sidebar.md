@@ -16,7 +16,7 @@
    - [Users](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users)
    - [Configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration)
  - [[Registration]]
- - [Alert constructor](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Alert-constructor)
+ - [Alerts constructor](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Alert-constructor)
 
 **HSM Server**
  - [[Server installation]]
