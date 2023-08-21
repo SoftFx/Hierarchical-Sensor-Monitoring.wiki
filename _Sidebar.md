@@ -32,6 +32,7 @@
  - [[Quick start]]
  - [[DataCollector logging]]
  - [[DataCollector statuses]]
+ - [[DataCollector sensor settings]]
  - [[Standard Performance Sensors]]
  - [[DataCollector sensor types]]
  - Default sensors collection
