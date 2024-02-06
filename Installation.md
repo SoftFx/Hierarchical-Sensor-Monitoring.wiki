@@ -29,7 +29,7 @@ Downloading and launching Image is possible manually or through ready-made scrip
 5. Use "docker images" command ;
 6. Use 
 ```bash 
-docker run -d -it -v  C:\HSM\Logs:/app/Logs -v C:\HSM\Config:/app/Config -v C:\HSM\Databases:/app/Databases -v C:\HSM\DatabasesBackups:/app/DatabasesBackups -p 44330:44330 -p 44333:44333 image_ID
+docker run -d -it -u 0 -v  C:\HSM\Logs:/app/Logs -v C:\HSM\Config:/app/Config -v C:\HSM\Databases:/app/Databases -v C:\HSM\DatabasesBackups:/app/DatabasesBackups -p 44330:44330 -p 44333:44333 image_ID
 ```  
 
 Where image_ID - data from step 5.
