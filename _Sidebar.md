@@ -1,7 +1,7 @@
 [[Home]]
 
 **Common**
- - [[Introduction]]
+ - [[Installation]]
  - [[Glossary]]
  - [[Sensor types]]
  - [[HSM architecture]]
