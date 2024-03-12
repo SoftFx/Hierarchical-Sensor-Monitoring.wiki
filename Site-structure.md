@@ -34,30 +34,17 @@ The user has the ability to set up alerts, ignore the sensor, edit product metad
 
 The list of parameters available to the user depends on the rights granted to him on the site. Rights and accesses will be described in more detail in the Roles section on the site.
 
-### Products indication
-
-In addition to displaying statuses on the tree, the user sees an indication of notifications for products. Types of indication on the tree:
-
-* Connected personal notification in telegram (
-![image](https://user-images.githubusercontent.com/43994777/220884342-a5284155-14d4-43e8-94df-cc30f2fe87fb.png));
-* Group notification is connected in telegram(
-![image](https://user-images.githubusercontent.com/43994777/220884436-2794386b-4074-4fc6-8ea3-c58907ae03fc.png));
-* Telegram notifications are disabled(
-![image](https://user-images.githubusercontent.com/43994777/220884554-ee4c24ba-94c5-4ac6-adbd-16489a0c922e.png)).
-
-![image](https://user-images.githubusercontent.com/43994777/220884220-ff99145d-f1a2-4253-97bd-6eaae5bbfe87.png)
-
 ### Data filtering
 
 For the convenience of working with the tree, filters are used that the user configures personally for himself. To call the filtering settings, click on the “Filters” button. The filter settings form appears as a pop-up window to the left of the tree:
 
-![image](https://user-images.githubusercontent.com/43994777/220884807-52f3b977-ec3c-4386-8cd9-7a1fc713910b.png)
+![3Data filtering](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/d9870673-165c-4ece-b6f8-f086eb362270)
 
 Possible filtering settings:
 1. **Update tree interval** - time for updating statuses in the tree. Default = 5 seconds. Example: Update tree interval = 5 seconds. After updating the sensor status on the server, within 5 seconds the new status will be displayed on the tree.
 1. **Status** - display sensors with the selected status on the tree. In this case, if the selected status is “lower” in priority than the one on the tree, then the status “higher” in priority will be indicated in the products and nodes. Example:
 
-![image](https://user-images.githubusercontent.com/43994777/220890373-88dd476f-6543-4ac3-acd4-cdc0474e981f.png)
+![4StatusFilter](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/d67f988b-7c75-4bd1-89c8-5f34fe1a6da9)
 
 The tree is filtered to show all products, nodes and sensors with the status “Ok”, however there are sensors in the Bitmakerts Live product and node Feed Connections with the status “Error”. In this case, the user sees the nodes with the “Ok” status, and those products and nodes where there is an error is shown with the “Error” status, and the sensors that caused the error are not displayed directly. This is done so that in the case when the user monitors the system on the “Ok” status, there will be no error skipping situation.
 
