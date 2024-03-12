@@ -6,6 +6,7 @@
 
 ![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components2.PNG)
 
-**Node** - a subgroup for collecting sensors together that is smaller than a product and is represented by a node in the visual tree. An example node for sensors is below (Service monitoring is a node, for sensors Process CPU, Process memory MB, etc.)
+**Node** - a subgroup for collecting sensors together that is smaller than a product and is represented by a node in the visual tree. An example node for sensors is below (.module is a node, for sensors Collector version, Service alive, Version
+and nodes Collector queue stats, Process dotnet)
 
 ![NewProjectButton](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/.github/Screens/Components/Components3.PNG)
