@@ -63,6 +63,7 @@ After the filter is applied, tooltips will appear that indicate how the tree is 
 
 ![5FilterApplied](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/7971af80-9c29-437f-975d-fa07a299a2ec)
 
+
 In this example, we see that the tree is filtered by 2 filters, by status and by visibility, with the value Icons. The order of the products on the tree is by the name.
 
 ### Graph and data table
@@ -75,11 +76,11 @@ If the node contains sub-products, then to the right of the tree information abo
 
 The state of the nodes in the form of a grid:
 
-![image](https://user-images.githubusercontent.com/43994777/220892917-8e3d5521-1bb6-4b3b-8006-1629475e7479.png)
+![6GraphAndDataTable1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/6ec249eb-d8ad-49b4-bb19-6f9cbc540d08)
 
 The state of the nodes in the form of a list:
 
-![image](https://user-images.githubusercontent.com/43994777/220892969-73fb2434-0a9a-40ad-a35d-5a3f94924f9d.png)
+![7GraphAndDataTable2](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/ff98e3ed-74f3-44d5-abae-bfb6e2987cfe)
 
 1. If the selected element on the tree is a sensor (node ​​without subproducts), then to the right of the tree information about:
 1. Meta information of the sensor, which includes (to view, you need to click on the text “Show meta info”):
