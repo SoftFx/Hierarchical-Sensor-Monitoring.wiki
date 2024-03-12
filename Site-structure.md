@@ -48,15 +48,10 @@ Possible filtering settings:
 
 The tree is filtered to show all products, nodes and sensors with the status “Ok”, however there are sensors in the Bitmakerts Live product and node Feed Connections with the status “Error”. In this case, the user sees the nodes with the “Ok” status, and those products and nodes where there is an error is shown with the “Error” status, and the sensors that caused the error are not displayed directly. This is done so that in the case when the user monitors the system on the “Ok” status, there will be no error skipping situation.
 
-3. **History** - this filter is used to add to the list the display of products for which there is no information. Either it did not come, or all data was cleared / deleted. FxClub Crypto Demo example below:
+3. **History** - this filter is used to add to the list the display of products for which there is no information. Either it did not come, or all data was cleared / deleted. !Not supported!
 
-![image](https://user-images.githubusercontent.com/43994777/220890453-82fb68ac-5cf5-4c25-b99e-a64ab365a284.png)
-
-4. **Notification** - allows you to leave in the tree display sensors that have enabled (**Telegram** - 
-![image](https://user-images.githubusercontent.com/43994777/220890527-93ecf68c-beaf-49d5-9ed3-d3c3c08c8992.png)) or disabled (**Ignored Sensors** - 
-![image](https://user-images.githubusercontent.com/43994777/220890647-e67d41d3-ba85-49ab-9fe3-94421d19c42f.png)) personal notifications in the telegram.
-
-5. **Blocked** - includes all products that have been blocked in the display. (This functionality is being removed at the moment).
+4. **Notification** - !Not supported! - allows you to leave in the tree display sensors that have enabled 
+5. **Blocked** -!Not supported!- includes all products that have been blocked in the display. (This functionality is being removed at the moment).
 6. **Sort By** - used to define the sort order:
    - **By Name** (
 ![image](https://user-images.githubusercontent.com/43994777/220891042-de165d85-b6d0-4f65-87e2-8161c7bff641.png)) - alphabetically, from A to Z. Used by default;
