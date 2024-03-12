@@ -61,9 +61,9 @@ The tree is filtered to show all products, nodes and sensors with the status “
 
 After the filter is applied, tooltips will appear that indicate how the tree is currently filtered and the number of filters applied. Example below:
 
-![image](https://user-images.githubusercontent.com/43994777/220891767-510f57e6-e590-47dc-9929-8868462b1963.png)
+![5FilterApplied](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/7971af80-9c29-437f-975d-fa07a299a2ec)
 
-In this example, we see that the tree is filtered by 2 filters, by status and by history, with the value No Data. The order of the products on the tree is by the time of the last update.
+In this example, we see that the tree is filtered by 2 filters, by status and by visibility, with the value Icons. The order of the products on the tree is by the name.
 
 ### Graph and data table
 
