@@ -5,10 +5,10 @@ Let's consider the operation of the HSM server using the example of connecting t
 ![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
 
 In order to build such a graph, we need to take the following steps:
-1. [Install Docker](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Introduction#Docker-Install);
-2. [Deploy HSM image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Introduction#Docker-HSM-image);
-3. [Create product on HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Introduction#Product-on-HSM-site);
-4. [Collect and send data to the HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Introduction#Collect-and-send-data).
+1. [Install Docker](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-Install);
+2. [Deploy HSM image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-HSM-image);
+3. [Create product on HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Product-on-HSM-site);
+4. [Collect and send data to the HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Collect-and-send-data).
 
 # Docker Install
 
