@@ -19,7 +19,6 @@
  - [Alerts constructor](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Alerts-constructor)
 
 **HSM Server**
- - [[Server installation]]
  - [[Server configuration]]
  - [[HSM Server Monitoring]]
 
