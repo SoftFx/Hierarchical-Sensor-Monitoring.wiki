@@ -1,7 +1,7 @@
 In order to to deploy HSM server, we need to take the following steps:
-1. [Install Docker](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-Install);
-2. [Deploy HSM image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-HSM-image);
-3. [Create product on HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Product-on-HSM-site);
+1. [Install Docker](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation##Docker-Install);
+2. [Deploy HSM image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation##Docker-HSM-image) ([manually] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation###Manually-deploy) or [using script] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation###Script-deploy) );
+3. [Go to HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Product-on-HSM-site);
 
 To consider the operation of the HSM server using the example, go to [Demonstration work](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Demonstration-work).
 
@@ -34,33 +34,29 @@ Where image_ID - data from step 5.
 
 ![image](https://user-images.githubusercontent.com/43994777/229819579-e7ea8b18-0b5f-4b38-adfc-8e89fdc80525.png)
 
-### Scripts deploy
+### Script deploy
 
-On first launch, Docker will prompt you to create a test container. We will use a [special script](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts) to quickly set the settings for the HSM server container. It's are two files:
+On first launch, Docker will prompt you to create a test container. We will use script [server_load](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts/HSMserver) to download image and start HSM server container.
 
-* server_load - download image and start container.
-* server_startup - start or restarts a container.
+For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1**.
 
-For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1** + the required version of the server (at the moment the latest is 3.16.2, you can see the versions here).
-
-![image](https://user-images.githubusercontent.com/43994777/229749412-dd668228-2fa3-4482-8784-94ea269b3b5e.png)
+![runScript](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/0b363034-b30e-4f99-a71f-6d9da5d0b2a4)
 
 Docker will add the Image to the list and create a Container for it.
 
-![image](https://user-images.githubusercontent.com/43994777/229752595-f4681bd9-bf2d-436e-93e4-4671d0f396e7.png)
-![image](https://user-images.githubusercontent.com/43994777/229752656-5b3e4785-d7de-425a-a7c6-9a3da9141fe2.png)
+![DockIMG](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/55cbfc88-ea2c-451d-8d9e-f7102489f861)
+![DockCNTR](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/0b3b4f1e-69bd-4286-9ed3-a8812c9c01d4)
 
-## Product on HSM site
-
+## HSM site
 Go to browser address - https://localhost:44333/ .The HSM start page will open
 
-![image](https://user-images.githubusercontent.com/43994777/229754859-aec52bae-cfee-4809-9bf2-f41256d410f5.png)
+![Browser](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/b9cde867-6f3a-4578-9e59-94ec418a8907)
 
 For testing use the base user - Login: default, password: default.
 
 As a result, access to the site will open. The tree tab will present the site's HSM self-monitoring.
 
-![image](https://user-images.githubusercontent.com/43994777/229755258-48963434-0b28-47c7-ae29-71a68be82aad.png)
+![HSMselfMonitoring](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/05c03b78-d8e0-48a1-b9e1-0b23c8477d32)
 
 ## Demonstration work
 
@@ -70,17 +66,14 @@ Let's consider the operation of the HSM server using the example of connecting t
 
 ### Product creating
 
-Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Enter the name of the product, in the corresponding line, and click the "Add (+)" button. This is how a new product will appear.
+Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Click link "+Add product". Enter the name of the product, in the corresponding line, and click the "Add" button. This is how a new product will appear.
 
-![image](https://user-images.githubusercontent.com/43994777/229756239-0371ddb7-4728-4fb5-886d-4eb8d7ee4118.png)
+![AddProd](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/df04acbf-de80-4f22-b3c6-6056929790d6)
 
 Go to the product settings, to do this, click on its name.
-
-![image](https://user-images.githubusercontent.com/43994777/229756815-a6a98218-b1e7-4b3f-9841-886597dd2b44.png)
-
 To transfer data via API, the user needs to know the project key, which is set when creating the product.
 
-![image](https://user-images.githubusercontent.com/43994777/229757935-8c704fa6-6c92-4df8-bc63-28ad262aec37.png)
+![ProdKey](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/20fcf14f-d807-4e57-ae71-88b7a8c2525f)
 
 ## Collect and send data
 
