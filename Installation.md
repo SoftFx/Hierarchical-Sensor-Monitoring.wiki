@@ -1,10 +1,4 @@
-# Demonstration work
-
-Let's consider the operation of the HSM server using the example of connecting the receipt and rendering of the weather chart in the current user location. Below is the current temperature graph:
-
-![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
-
-In order to build such a graph, we need to take the following steps:
+In order to to deploy HSM server, we need to take the following steps:
 1. [Install Docker](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-Install);
 2. [Deploy HSM image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-HSM-image);
 3. [Create product on HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Product-on-HSM-site);
