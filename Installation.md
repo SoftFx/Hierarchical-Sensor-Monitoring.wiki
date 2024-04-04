@@ -2,7 +2,7 @@ In order to to deploy HSM server, we need to take the following steps:
 1. [Install Docker](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-Install);
 2. [Deploy HSM image](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Docker-HSM-image);
 3. [Create product on HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Product-on-HSM-site);
-4. [Collect and send data to the HSM site](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Collect-and-send-data).
+4. [Demonstration work](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Installation#Demonstration-work).
 
 # Docker Install
 
