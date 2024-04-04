@@ -67,6 +67,12 @@ As a result, access to the site will open. The tree tab will present the site's 
 
 ![image](https://user-images.githubusercontent.com/43994777/229755258-48963434-0b28-47c7-ae29-71a68be82aad.png)
 
+# Demonstration work
+
+Let's consider the operation of the HSM server using the example of connecting the receipt and rendering of the weather chart in the current user location. Below is the current temperature graph:
+
+![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
+
 ## Product creating
 
 Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Enter the name of the product, in the corresponding line, and click the "Add (+)" button. This is how a new product will appear.
