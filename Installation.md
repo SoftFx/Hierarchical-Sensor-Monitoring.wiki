@@ -26,7 +26,10 @@ Downloading and launching Image is possible manually or through ready-made scrip
 2. Copy pull command for last image Tag;
 3. Open Command prompt;
 4. Paste pull command from clipboard;
-5. Use "docker images" command ;
+5. Use 
+```bash
+docker images
+``` 
 6. Use 
 ```bash 
 docker run -u 0 -d -it -v  C:\HSM\Logs:/app/Logs -v C:\HSM\Config:/app/Config -v C:\HSM\Databases:/app/Databases -v C:\HSM\DatabasesBackups:/app/DatabasesBackups -p 44330:44330 -p 44333:44333 imageID
