@@ -52,7 +52,7 @@ Go to browser address - https://localhost:44333/ .The HSM start page will open
 
 ![Browser](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/b9cde867-6f3a-4578-9e59-94ec418a8907)
 
-For testing use the base user - Login: **default**, password: **default** .
+For testing use the base user - Login: **default**, password: **default**.
 
 As a result, access to the site will open. The tree tab will present the site's HSM self-monitoring.
 
