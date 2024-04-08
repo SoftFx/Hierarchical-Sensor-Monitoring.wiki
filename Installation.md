@@ -64,7 +64,7 @@ Let's consider the operation of the HSM server using the example of connecting t
 
 ![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
 
-Instruction how add any external product to HSM see in link.
+Instruction how to add any external product to HSM see in [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#products) section.
 
 ### Product creating
 
