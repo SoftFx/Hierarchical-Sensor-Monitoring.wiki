@@ -64,6 +64,8 @@ Let's consider the operation of the HSM server using the example of connecting t
 
 ![image](https://user-images.githubusercontent.com/43994777/229767254-e9cfb412-ebbe-42f9-8ebe-4924c75243ca.png)
 
+Instruction how add any external product to HSM see in link.
+
 ### Product creating
 
 Now, in order to add our own sensor, which, for example, will track the weather, we need to create a new product. To do this, go to the Products tab. Click link "+Add product". Enter the name of the product, in the corresponding line, and click the "Add" button. This is how a new product will appear.
