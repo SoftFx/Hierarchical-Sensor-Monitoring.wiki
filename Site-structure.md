@@ -1,10 +1,11 @@
 The HSM site is the main product for visualizing data coming to the server. It has the following structure:
 * [Tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#tree);
     - [Work with tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Work-with-Tree);
-    - [Products indication](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-indication);
     - [Data filtering](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Data-filtering);
     - [Graph and data table](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Graph-and-data-table);
 * [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
+    - [Folder and their creation](!!link!!)
+    - [Folder editing](!!link!!)
     - [Products and their creation](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-and-their-creation);
     - [Products editing](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-editing);
 * [Access keys](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
@@ -107,11 +108,9 @@ The state of the nodes in the form of a list:
 
 ## Products
 
-![image](https://user-images.githubusercontent.com/43994777/220903183-f9ed4ad0-7c1d-481c-a5a6-6990c7c68578.png)
+The products tab is required to create/edit/delete and view folders/products added by customers on HSM. After opening the tab, the user will see a list of folders/products available to him on the project.
 
-The products tab is required to create/edit/delete and view products added by customers on HSM. After opening the tab, the user will see a list of products available to him on the project.
-
-![image](https://user-images.githubusercontent.com/43994777/220903327-5c80ddfc-f46f-447b-b690-2e849b4dbff9.png)
+![ProductsTabView](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/148eebf4-929c-4e2a-b715-094ddba688bf)
 
 ### Products and their creation
 
