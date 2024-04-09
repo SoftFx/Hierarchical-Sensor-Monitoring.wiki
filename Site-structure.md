@@ -127,12 +127,15 @@ _'Telegram'_ tab provides information about telegram chats connected to the fold
 ![03Folder_Teleggram](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/5cc97993-f74e-4de7-aef7-1c0ff800f686)
 
 Also user could edit telegram chat settings on "Edit telegram group" page that opens by click on the chat name. 
-Alert notifications enabled/disabled via "Enable messages" toggle. Parameter "Messages delay" define alert notifications aggregation period.  
+Alert notifications enabled/disabled via "Enable messages" toggle. Parameter "Messages delay" define alert notifications aggregation period.   
 List of folders this chat is connected to is presented in Connected folders section.
 
 ![03Folder_TeleggrSett](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/35759732-032e-46c4-9867-58c83c4da1e3)
 
+_'Users'_ tab show list of users and their roles. To add new user click "+Add user", select user and set role. It is possible to update a role or remove user from a folder using the operations Edit/Remove in Action column.
 
+![04Folder_Users](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/eebc8b8d-982c-4312-a622-43664cf4753d)
+ 
 ### Products and their creation
 
 If the user has enough rights, then he can add new products. To do this, use the product creation form. To add a new product, the user must enter the product name and click the “+” button.
