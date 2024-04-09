@@ -112,9 +112,25 @@ The products tab is required to create/edit/delete and view folders/products add
 
 If the user has enough rights, then he can add folder by link "+Add folder" on Products tab. To create a folder you need to specify its name (description) and click the "Save" button. After that, the user will be redirected to the "Edit folder" page, where he can configure it.
 To delete a folder click "Remove" link. In case containing products by folder, all products from this folder will be moved to "Other products" section (products without folder).
-Let's look at the folder settings that user could configure. On General tab we see name, description, color, author, creation date  information and connected to this folder products list. New products could be added via "+Add product(s)" link. To exclude product select "Exclude from folder" option in "Action" column. 
+Let's look at the folder settings that user could configure. On _General_ tab we see name, description, color, author, creation date  information and connected to this folder products list. New products could be added via "+Add product(s)" link. To exclude product select "Exclude from folder" option in "Action" column. 
 
 ![01Folder_General](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/f9fffd8b-d3f3-413a-a429-f3799226533b)
+
+On _Settings_ tab user could set "Keep sensors history". The period during which the sensor history will be stored. After this period has expired, the history will be clean up. 
+"Remove sensors after inactivity" defines the period after which the sensor will be deleted by the system. This settings applied only for sensors. Empty nodes user have to delete manually. Default values for "Keep sensors history" and "Remove sensors after inactivity" settings is 1 month.
+Parameter "Time to sensors live" used for TTL alert. These settings will be used as parent when setting up TTL alert. Default value is Never.
+
+![02Folder_Settings](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/36666398-356c-4f75-ac29-76cd6580e7aa)
+
+_'Telegram'_ tab provides information about telegram chats connected to the folder. User could add chat connected to HSM via "Choose chats to add" list or add new chat via link "+Add new chat". Guide for inviting all types of telegram chat (group and direct) described in "Add new telegram chat help" modal window. 
+
+![03Folder_Teleggram](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/5cc97993-f74e-4de7-aef7-1c0ff800f686)
+
+Also user could edit telegram chat settings on "Edit telegram group" page that opens by click on the chat name. 
+Alert notifications enabled/disabled via "Enable messages" toggle. Parameter "Messages delay" define alert notifications aggregation period.  
+List of folders this chat is connected to is presented in Connected folders section.
+
+![03Folder_TeleggrSett](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/35759732-032e-46c4-9867-58c83c4da1e3)
 
 
 ### Products and their creation
