@@ -3,14 +3,13 @@ The HSM site is the main product for visualizing data coming to the server. It h
     - [Work with tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Work-with-Tree);
     - [Data filtering](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Data-filtering);
     - [Graph and data table](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Graph-and-data-table);
-* [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
-    - [Folder and their creation](!!link!!)
-    - [Folder editing](!!link!!)
+* [Products tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
+    - [Folders](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Folders);  
     - [Products and their creation](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-and-their-creation);
     - [Products editing](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-editing);
-* [Access keys](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
-* [Users](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
-* [Configuration](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
+* [Access keys tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
+* [Users tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
+* [Configuration tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
 * API.
 
 Let's take a look at each of the blocks below.
@@ -103,14 +102,20 @@ The state of the nodes in the form of a list:
 
 ***
 
-
-
-
 ## Products
 
 The products tab is required to create/edit/delete and view folders/products added by customers on HSM. After opening the tab, the user will see a list of folders/products available to him on the project.
 
 ![ProductsTabView](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/148eebf4-929c-4e2a-b715-094ddba688bf)
+
+### Folders
+
+If the user has enough rights, then he can add folder by link "+Add folder" on Products tab. To create a folder you need to specify its name (description) and click the "Save" button. After that, the user will be redirected to the "Edit folder" page, where he can configure it.
+To delete a folder click "Remove" link. In case containing products by folder, all products from this folder will be moved to "Other products" section (products without folder).
+Let's look at the folder settings that user could configure. On General tab we see name, description, color, author, creation date  information and connected to this folder products list. New products could be added via "+Add product(s)" link. To exclude product select "Exclude from folder" option in "Action" column. 
+
+![01Folder_General](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/f9fffd8b-d3f3-413a-a429-f3799226533b)
+
 
 ### Products and their creation
 
