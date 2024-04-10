@@ -123,6 +123,7 @@ Parameter "Time to sensors live" used for TTL alert. These settings will be used
 ![02Folder_Settings](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/36666398-356c-4f75-ac29-76cd6580e7aa)
 
 _'Telegram'_ tab provides information about telegram chats connected to the folder. User could add chat connected to HSM via "Choose chats to add" list or add new chat via link "+Add new chat". Guide for inviting all types of telegram chat (group and direct) described in "Add new telegram chat help" modal window. 
+Next actions available for user: "View/Edit" (redirect user to "Edit telegram group" page), "Remove from folder" (group will be deleted for this folder and alerts of products that are nested in this folder), "Send test message" (test message will be sent in selected group for user request it), "Go to chat" (user will be redirect to telegram group).
 
 ![03Folder_Teleggram](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/5cc97993-f74e-4de7-aef7-1c0ff800f686)
 
