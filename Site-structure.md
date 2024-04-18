@@ -153,7 +153,7 @@ To simplify navigation in the list of products, there is a search by (filtering 
 ### Product editing
 
 To open the product edit form user should click on the product name or select "Edit" from the "Actions" context menu.
-On this page user could edit product "Name", "Description"; add/edit/remove managers and keys. 
+On this page user could edit product "Name", "Description"; add/edit/remove members and access keys. 
 
 ![ProductsEdit](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/64467668-2e85-4dc5-abdc-759959d2ca10)
 
