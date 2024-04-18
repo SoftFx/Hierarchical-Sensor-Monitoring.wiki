@@ -140,12 +140,12 @@ _'Users'_ tab show list of users and their roles. To add new user click "+Add us
 
 If the user has enough rights, then he can add new products by link "+Add product". A new product will be created and added to the list of products.
 
-![image](https://user-images.githubusercontent.com/43994777/220903593-e2f29e1b-a90d-4c59-b6d2-1b427a16412a.png)
+![ProductsTabView](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/b5247e88-670e-4dff-978f-e49bbeb53063)
 
 The list of products consists of 4 elements:
 1. **Name** - Product name, set when creating a product;
-1. **Manager** - Product manager, set when editing a product;
-1. **Last Update Time** - displays the time when the product data was last updated;
+1. **Managers** - Product manager, set when editing a product;
+1. **Last Update** - displays the time when the product data was last updated;
 1. **Actions** - allow you to edit or delete a product.
 
 To simplify navigation in the list of products, there is a search by (filtering is possible simultaneously by all the following parameters “Name”, “Managers”). 
@@ -154,8 +154,7 @@ To simplify navigation in the list of products, there is a search by (filtering 
 
 To open the product edit form user should click on the product name or select "Edit" from the "Actions" context menu.
 
-![image](https://user-images.githubusercontent.com/43994777/231719119-3beff7bb-7edf-4740-889f-2c45f839c064.png)
-
+![ProductsEdit](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/64467668-2e85-4dc5-abdc-759959d2ca10)
 
 As a result of this action, the product editing window will be opened. The product editing window consists of 3 parts:
 * **Members** - List of users who have access to this product;
