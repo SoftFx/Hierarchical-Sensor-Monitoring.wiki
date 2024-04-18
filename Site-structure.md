@@ -3,10 +3,9 @@ The HSM site is the main product for visualizing data coming to the server. It h
     - [Work with tree](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Work-with-Tree);
     - [Data filtering](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Data-filtering);
     - [Graph and data table](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Graph-and-data-table);
-* [Products tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
+* [Products tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-tab);
     - [Folders](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Folders);  
-    - [Products and their creation](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-and-their-creation);
-    - [Products editing](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-editing);
+    - [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
 * [Access keys tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
 * [Users tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
 * [Configuration tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
@@ -102,7 +101,7 @@ The state of the nodes in the form of a list:
 
 ***
 
-## Products
+## Products tab
 
 The products tab is required to create/edit/delete and view folders/products added by customers on HSM. After opening the tab, the user will see a list of folders/products available to him on the project.
 
@@ -137,13 +136,9 @@ _'Users'_ tab show list of users and their roles. To add new user click "+Add us
 
 ![04Folder_Users](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/eebc8b8d-982c-4312-a622-43664cf4753d)
  
-### Products and their creation
+### Products
 
-If the user has enough rights, then he can add new products. To do this, use the product creation form. To add a new product, the user must enter the product name and click the “+” button.
-
-![image](https://user-images.githubusercontent.com/43994777/220903421-9a9627df-a247-4093-96a5-6fb0dcb93351.png)
-
-Next, a new product will be created and added to the list of products.
+If the user has enough rights, then he can add new products by link "+Add product". A new product will be created and added to the list of products.
 
 ![image](https://user-images.githubusercontent.com/43994777/220903593-e2f29e1b-a90d-4c59-b6d2-1b427a16412a.png)
 
@@ -153,26 +148,11 @@ The list of products consists of 4 elements:
 1. **Last Update Time** - displays the time when the product data was last updated;
 1. **Actions** - allow you to edit or delete a product.
 
-To simplify navigation in the list of products, there is a search by (filtering is possible simultaneously by all the following parameters):
-* The name of the product, for this you need to click on the name of the column “Name”;
+To simplify navigation in the list of products, there is a search by (filtering is possible simultaneously by all the following parameters “Name”, “Managers”). 
 
-![image](https://user-images.githubusercontent.com/43994777/220903879-1539e1d2-3375-4b18-95ab-49e7fd53fa29.png)
+### Product editing
 
-* Product manager, for this you need to click on the name of the column “Managers”;
-
-![image](https://user-images.githubusercontent.com/43994777/220903960-0b6461fe-1804-48a2-b7c4-4f7c90df469d.png)
-
-The time of the last update, for this you need to click on the name of the column “Last update”. In this case, the user can see a list of products sorted by the latest (
-![image](https://user-images.githubusercontent.com/43994777/220904062-6ce35ef1-d69e-4eb0-9146-12c068d6290d.png)) and obsolete (
-![image](https://user-images.githubusercontent.com/43994777/220904118-068ecc67-705c-4c74-aa37-feb3b4697da7.png)) data;
-
-![image](https://user-images.githubusercontent.com/43994777/220904186-530f3df1-8e14-4941-b047-c55d17fe146c.png)
-
-### Products editing
-
-To open the product edit form:
-* Click on the product name;
-* Select "Edit" from the "Actions" dropdown menu.
+To open the product edit form user should click on the product name or select "Edit" from the "Actions" context menu.
 
 ![image](https://user-images.githubusercontent.com/43994777/231719119-3beff7bb-7edf-4740-889f-2c45f839c064.png)
 
@@ -180,7 +160,6 @@ To open the product edit form:
 As a result of this action, the product editing window will be opened. The product editing window consists of 3 parts:
 * **Members** - List of users who have access to this product;
 * **Access keys** - List of access keys for this product;
-* **Telegram groups** - Group telegram notification settings.
 
 ![image](https://user-images.githubusercontent.com/43994777/231723906-87341529-f888-4f91-959e-ff5457644e94.png)
 ***
@@ -226,33 +205,3 @@ In this form, the user specifies:
 * Display name - display name for the key;
 * Permissions - all permissions that the key has, the description of each was above;
 * Expiration - expiration date of this key (set when creating a key, cannot be edited).
-***
-
-**Telegram groups** - is responsible for setting up telegram messages, contains instructions on how to connect a telegram bot to send messages regarding the status of this product, as well as information about already connected telegram groups.
-
-![image](https://user-images.githubusercontent.com/43994777/231759252-4f353b08-43bf-4e04-a452-112b9edf53a7.png)
-
-**Messages settings** - contains the basic settings for sending messages to the telegram group from this product:
-* Messages delay - delay time, before sending to tegeram. Allows you to aggregate messages of the same type within a specified delay.
-* Min status level - the minimum status to which the notification system will respond. To the right of the minimum status, a transition table is written, in which case notifications regarding the product will be sent to the user.
-* Enable messages - checkbox that allows you to enable / disable sending messages for this product.
-
-![image](https://user-images.githubusercontent.com/43994777/231759072-cdd69754-72a7-449b-bf3c-7e8658656bb7.png)
-
-If the product was not authorized in the telegram, it will be written in brackets, but the tables of authorized chats will not be
-
-![image](https://user-images.githubusercontent.com/43994777/231760303-f84ef0f8-906a-4bd1-a873-5e137133014e.png)
-
-If the product is authorized, under the instructions, the user can view the list of authorized chats.
-
-![image](https://user-images.githubusercontent.com/43994777/231760472-7ced464d-9133-4acd-b7d6-7a2314337f73.png)
-
-If the product is authorized, under the instructions, the user can view the list of authorized chats. The following interaction is available in the table:
-* **Group name** - Allows to go to the telegram channel where the product is added by clicking on the group name;
-* **Authorized** - Allows to view authorization date;
-* **Actions** - Interact with Authorization:
-    - Send a test message to the group;
-    - Delete authorization in this group.
-
-
-
