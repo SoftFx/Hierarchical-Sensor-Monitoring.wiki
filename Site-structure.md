@@ -153,20 +153,11 @@ To simplify navigation in the list of products, there is a search by (filtering 
 ### Product editing
 
 To open the product edit form user should click on the product name or select "Edit" from the "Actions" context menu.
+On this page user could edit product "Name", "Description"; add/edit/remove managers and keys. 
 
 ![ProductsEdit](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/64467668-2e85-4dc5-abdc-759959d2ca10)
 
-As a result of this action, the product editing window will be opened. The product editing window consists of 3 parts:
-* **Members** - List of users who have access to this product;
-* **Access keys** - List of access keys for this product;
-
-![image](https://user-images.githubusercontent.com/43994777/231723906-87341529-f888-4f91-959e-ff5457644e94.png)
 ***
-
-**Members** is divided into 2 parts:
-* Adding a new user;
-* View previously added and edit them.
-
 To add a new user to this project, the Admin/Product Manager must select the user's login from the drop-down list, their role (ProductManager and ProductViewer are currently available), and click the "Add" (+) button. After that, the user will appear in the Members list, where his name and role are displayed. Admin/Product Manager can edit the role of this user or remove his access to the project.
 
 ![image](https://user-images.githubusercontent.com/43994777/231726900-fd42dd0d-5b30-4673-951b-501c72c803c4.png)
