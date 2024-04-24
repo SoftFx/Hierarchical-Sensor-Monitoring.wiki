@@ -18,8 +18,7 @@ The list of keys consists of 7 elements:
     - CanSendSensorData - the user will be able to send sensor data using this key;
     - CanReadSensorData - the user will be able to read sensor data using this key;
     - CanAddNodes - the user will be able to create nodes for this product;
-    - CanAddSensors - the user will be able to create sensors for this product.
-    - CanUseGrafana - the user will be able to use the key to interact with Grafana.
+    - CanAddSensors - the user will be able to create sensors for this product;    
     - Full - includes all permissions described above.
 * State - displays the status of the key. To learn more, hover your mouse cursor over the icon. There are 3 statuses possible:
     - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
@@ -30,8 +29,7 @@ The list of keys consists of 7 elements:
     - Block/Unblock - manually blocks the key, the operations of the corresponding permissions are blocked until the Manager/Admin unblocks the key;
     - Delete - deletes the key.
 
-
-![image](https://user-images.githubusercontent.com/43994777/233072825-4d3b291c-8f6d-4c97-bb65-cd83f01b4184.png)
+![EditKey](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/616bd2e5-77b2-4363-a79a-29ea3f2855db)
 
 In this form, the user specifies: 
 * Display name - display name for the key;
