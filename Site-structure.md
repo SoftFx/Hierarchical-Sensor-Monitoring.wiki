@@ -174,7 +174,6 @@ The list contains information about:
     - CanReadSensorData - the user will be able to read sensor data using this key;
     - CanAddNodes - the user will be able to create nodes for this product;
     - CanAddSensors - the user will be able to create sensors for this product.
-    - CanUseGrafana - the user will be able to use the key to interact with Grafana.
     - Full - includes all permissions described above.
 * **State** - displays the status of the key. There are 3 statuses possible:
     - Active (![image](https://user-images.githubusercontent.com/43994777/231736874-77570252-28d8-4f78-94d4-ee86649fe723.png)) - this key is available for work, in accordance with its permissions;
@@ -185,11 +184,11 @@ The list contains information about:
     - Block/Unblock - manually blocks the key, the operations of the corresponding permissions are blocked until the Manager/Admin unblocks the key;
     - Delete - deletes the key.
 
-To add a new key, the user must click "add" (+). Then a form for adding a new key appears, which is similar to the edit form, except that it is not possible to change the **Expiration** parameter in the edit form. Below is an example of a form for adding and editing a key.
+To add a new key, the user must click "Add key". Then a form for adding a new key appears, which is similar to the edit form, except that it is not possible to change the **Expiration** parameter in the edit form. Below is an example of a form for adding and editing a key.
 
-![image](https://user-images.githubusercontent.com/43994777/233073078-e77529ec-cd8e-45ff-b61f-34c14b8d5749.png)
+![NewKew](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/4f98b494-782d-4238-9604-bc38f6d92292)
 
-![image](https://user-images.githubusercontent.com/43994777/233072965-e9a660a4-1e35-48de-91e3-3fac46220a0a.png)
+![EditKey](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/f31e8208-fce3-496f-a821-58058b3b4ba1)
 
 In this form, the user specifies: 
 * Display name - display name for the key;
