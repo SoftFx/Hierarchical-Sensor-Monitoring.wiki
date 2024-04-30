@@ -6,6 +6,7 @@ The HSM site is the main product for visualizing data coming to the server. It h
 * [Products tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-tab);
     - [Folders](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Folders);  
     - [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
+    - [Examples of connecting external services (tts, aggregator, adminEye)] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Examples of connecting external services (tts, aggregator, adminEye));
 * [Access keys tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
 * [Users tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
 * [Configuration tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
@@ -162,6 +163,18 @@ To add a new user to this project, the Admin/Product Manager must select the use
 
 ![image](https://user-images.githubusercontent.com/43994777/231726900-fd42dd0d-5b30-4673-951b-501c72c803c4.png)
 ***
+### Examples of connecting external services (tts, aggregator, adminEye)
+
+User could connect external products and HSM using product access key and server address. 
+Connection TTS performed via TTA:
+![TTS_key](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/df2e4684-1090-44c1-9f0a-41e60c195972)
+
+![TTS_key2](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/7d894a6c-dde3-4976-bdbb-3c63d61a10f3)
+
+Connection aggregator and adminEye performed via adminEye:
+![Agg_key](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/01e25846-829e-429a-a7c4-016443818664)
+
+![Agg_key2](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/d7ce063d-d314-4aab-8aa7-f565aaf92f00)
 
 **Access keys** - a list of keys that allow the user to send / read data, create nodes / sensors.
 
