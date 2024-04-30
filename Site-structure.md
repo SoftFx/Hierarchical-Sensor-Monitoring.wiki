@@ -6,7 +6,7 @@ The HSM site is the main product for visualizing data coming to the server. It h
 * [Products tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-tab);
     - [Folders](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Folders);  
     - [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
-    - [Examples of connecting external services] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Examples of connecting external services);
+    - [Examples of connecting external services] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Examples-of-connecting-external-services);
 * [Access keys tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
 * [Users tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
 * [Configuration tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
