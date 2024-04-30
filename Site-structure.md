@@ -176,6 +176,7 @@ Connection aggregator and adminEye performed via adminEye:
 
 ![Agg_key2](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/d7ce063d-d314-4aab-8aa7-f565aaf92f00)
 
+***
 **Access keys** - a list of keys that allow the user to send / read data, create nodes / sensors.
 
 The list contains information about:
