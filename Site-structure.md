@@ -6,7 +6,7 @@ The HSM site is the main product for visualizing data coming to the server. It h
 * [Products tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products-tab);
     - [Folders](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Folders);  
     - [Products](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Products);
-    - [Examples of connecting external services] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Examples of connecting external services (tts, aggregator, adminEye) );
+    - [Examples of connecting external services] (https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Site-structure#Examples of connecting external services);
 * [Access keys tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Access-keys);
 * [Users tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Users);
 * [Configuration tab](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Configuration);
@@ -163,7 +163,7 @@ To add a new user to this project, the Admin/Product Manager must select the use
 
 ![image](https://user-images.githubusercontent.com/43994777/231726900-fd42dd0d-5b30-4673-951b-501c72c803c4.png)
 ***
-### Examples of connecting external services (tts, aggregator, adminEye)
+### Examples of connecting external services
 
 User could connect external products and HSM using product access key and server address. 
 Connection TTS performed via TTA:
