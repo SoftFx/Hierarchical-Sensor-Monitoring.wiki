@@ -15,6 +15,15 @@ In order to deploy the server, we need [docker](https://www.docker.com/). Once i
 
 Downloading and launching Image is possible manually or through ready-made scripts provided by HSM.
 
+### Using docker compose file
+
+1. Download [docker-compose.yml](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker-compose.yml)
+2. Open Command prompt.
+3. Use 
+```
+docker compose up
+```
+
 ### Manually deploy
 
 1. Open [HSM product dockerhub](https://hub.docker.com/r/hsmonitoring/hierarchical_sensor_monitoring/tags);
@@ -36,9 +45,13 @@ Where image_ID - data from step 5.
 
 ### Script deploy
 
-On first launch, Docker will prompt you to create a test container. We will use script [server_load](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts/HSMserver) to download image and start HSM server container.
+On first launch, Docker will prompt you to create a test container. We will use script:
+1) If you have [powershell](https://learn.microsoft.com/en-us/powershell/) installed use [server_load.ps1](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts/HSMserver/server_load.ps1) to download image and start HSM server container.
+2) If you have bash use [load.sh](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/docker_scripts/HSMserver/load.sh)
 
-For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1**.
+For the first launch of HSM and adding an Image - you need to run the script **server_load.ps1** or **load.sh**.
+
+**Powershell script example**:
 
 ![runScript](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/assets/84241056/0b363034-b30e-4f99-a71f-6d9da5d0b2a4)
 
