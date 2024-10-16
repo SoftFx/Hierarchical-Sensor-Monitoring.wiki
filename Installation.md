@@ -23,6 +23,7 @@ Downloading and launching Image is possible manually or through ready-made scrip
 ```
 docker compose up
 ```
+![image](https://github.com/user-attachments/assets/431e0c6c-79fc-479d-a7e3-f64f06f6b10d)
 
 ### Manually deploy
 
