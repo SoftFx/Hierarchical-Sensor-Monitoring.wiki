@@ -2,7 +2,7 @@
 
 **Getting Started**
  - [[Installation]]
- - [[Getting-Started|Quick Start]]
+ - [[Getting-Started|Overview]]
  - [[Core-Concepts|Core Concepts]]
  - [[Server-Configuration|Server Configuration]]
  - [[REST-API|REST API]]
