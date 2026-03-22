@@ -2,8 +2,10 @@
 
 **Getting Started**
  - [[Getting-Started|Installation & Quick Start]]
+ - [[Core-Concepts|Core Concepts]]
  - [[Server-Configuration|Server Configuration]]
  - [[REST-API|REST API]]
+ - [[HSM-Server-Monitoring|Server Self-Monitoring]]
 
 **🔔 Alerts**
  - [[Alerts-Overview|Alerts Overview]]
