@@ -1,136 +1,66 @@
 # Getting Started
 
-This page walks you through installing HSM and sending your first sensor value in about 5 minutes.
+HSM is a self-hosted monitoring platform. You deploy one server, connect your applications to it, and get real-time alerts when something goes wrong.
 
 ---
 
-## Step 1 — Install HSM Server
+## How It Works
 
-The easiest way to run HSM is with Docker Compose.
-
-**1. Download the compose file:**
-```bash
-curl -O https://raw.githubusercontent.com/SoftFx/Hierarchical-Sensor-Monitoring/master/docker-compose.yml
+```
+Your Application
+  └── HSMDataCollector (NuGet)  ──►  HSM Server  ──►  Telegram
+       or REST API                      │
+                                        └──► Web UI (graphs, history, alerts)
 ```
 
-**2. Start HSM:**
-```bash
-docker compose up -d
-```
-
-**3. Open the web UI:**
-
-Navigate to `https://localhost:44333` in your browser.
-Accept the self-signed certificate warning if prompted.
-
-**Default credentials:**
-- Login: `default`
-- Password: `default`
-
-> Change the default password immediately after first login.
-
-**Ports:**
-| Port | Purpose |
-|---|---|
-| `44333` | Web UI (HTTPS) |
-| `44330` | Sensor data ingestion (HTTPS) |
-
-For other installation methods, see [Installation](Installation).
+1. **Your application** sends sensor values — metrics, statuses, any numeric or text data
+2. **HSM Server** receives them, stores history, and evaluates alert rules on each value
+3. When a rule triggers — **Telegram notification** is sent to the configured chats
+4. You can also view all data and manage settings in the **Web UI**
 
 ---
 
-## Step 2 — Create a Product and Access Key
+## Key Concepts
 
-Before sending data, you need a **Product** (a logical container for your sensors) and an **Access Key** to authenticate.
+**Product** — a container for one application or service. Holds all its sensors and access keys.
 
-1. Go to **Products** → click **+ Add product** → enter a name → confirm
-2. Open the product → go to **Access Keys** → click **+ Add key**
-3. Copy the generated key — you will use it in the next step
+**Sensor** — a single data stream identified by a path (e.g. `MyApp/database/query_time_ms`). Created automatically the first time data is sent to a new path.
 
----
+**Access Key** — authenticates data coming from your application. Created per product.
 
-## Step 3 — Send Your First Sensor Value
+**Folder** — groups products together. Telegram chats are connected at the folder level.
 
-### Option A: HSMDataCollector (for .NET applications)
+**Alert Policy** — a rule on a sensor: if value > 90 → send message to Telegram chat.
 
-Install the NuGet package:
-```bash
-dotnet add package HSMDataCollector
-```
-
-Minimal setup:
-```csharp
-using HSMDataCollector.Core;
-
-var options = new CollectorOptions
-{
-    ServerAddress = "https://localhost",
-    AccessKey = "YOUR_ACCESS_KEY"
-};
-
-var collector = new DataCollector(options);
-
-// Optional: add built-in system sensors
-collector.Windows.AddProcessMonitoringSensors()
-                 .AddSystemMonitoringSensors();
-
-await collector.Start();
-
-// Send a custom value
-var cpuSensor = collector.CreateDoubleSensor("MyApp/cpu_usage");
-cpuSensor.AddValue(42.5);
-
-// On application shutdown:
-await collector.Stop();
-```
-
-For full API reference, see [HSM DataCollector](HSMDataCollector).
-
-### Option B: REST API (any language)
-
-Send a double value:
-```bash
-curl -X POST https://localhost:44330/api/sensors/double \
-  -H "Content-Type: application/json" \
-  -H "Key: YOUR_ACCESS_KEY" \
-  -d '{
-    "path": "MyApp/cpu_usage",
-    "value": 42.5,
-    "comment": "test value"
-  }'
-```
-
-For all available endpoints, see [REST API](REST-API).
+**TTL** — if a sensor stops sending data for too long → OffTime alert.
 
 ---
 
-## Step 4 — View the Sensor in the Web UI
+## Where to Go Next
 
-1. Open `https://localhost:44333`
-2. Go to **Products** → open your product
-3. You should see `MyApp/cpu_usage` in the sensor tree with the value you sent
+### I want to deploy the server
+→ [Installation](Installation) — Docker Compose, docker run, scripts
 
----
+### I want to configure the server
+→ [Server Configuration](Server-Configuration) — ports, TLS, backups, Telegram bot setup
 
-## Step 5 — Create Your First Alert
+### I want to send data from my .NET application
+→ [HSM DataCollector](HSMDataCollector) — NuGet package, CollectorOptions, built-in and custom sensors
 
-1. Click on the sensor → open **Alerts**
-2. Click **+ Add alert**
-3. Set a condition, e.g.:
-   - Property: `Value`
-   - Operation: `>`
-   - Target: `90`
-4. Set the message: `[$product] $sensor is high: $value%`
-5. Set destination: **From parent** (uses the product's default Telegram chats)
-6. Save
+### I want to send data from any other language
+→ [REST API](REST-API) — HTTP endpoints with JSON examples for all sensor types
 
-To receive the alert in Telegram, connect a chat first — see [Telegram Setup](Telegram-Setup).
+### I want to set up alerts
+→ [Alerts Overview](Alerts-Overview) — conditions, templates, TTL, scheduling, inheritance
 
----
+### I want to connect Telegram notifications
+→ [Telegram Setup](Telegram-Setup) — step-by-step for direct and group chats
 
-## What's Next
+### I don't know what sensor type to use
+→ [Alert Conditions Reference](Alert-Conditions-Reference) — all types and their available conditions
 
-- [HSM DataCollector](HSMDataCollector) — full NuGet API reference
-- [Alerts Overview](Alerts-Overview) — all alert features
-- [Telegram Setup](Telegram-Setup) — connect notification chats
-- [Server Configuration](Server-Configuration) — ports, TLS, backups
+### I want to apply the same alert to many sensors
+→ [Alert Templates](Alert-Templates) — path pattern matching, auto-apply
+
+### I want to suppress alerts outside working hours
+→ [Alert Schedules](Alert-Schedules) — YAML-based working hours configuration
