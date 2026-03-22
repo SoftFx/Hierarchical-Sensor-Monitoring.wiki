@@ -1,7 +1,8 @@
 [[Home]]
 
 **Getting Started**
- - [[Getting-Started|Installation & Quick Start]]
+ - [[Installation]]
+ - [[Getting-Started|Quick Start]]
  - [[Core-Concepts|Core Concepts]]
  - [[Server-Configuration|Server Configuration]]
  - [[REST-API|REST API]]
