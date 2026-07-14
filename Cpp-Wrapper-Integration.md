@@ -39,9 +39,18 @@ HSMCppWrapper-<ver>/
 > the step-by-step swap recipe. The exact runtime DLL names (libcurl + zlib) are listed there too —
 > they depend on the vcpkg build, so they aren't hard-coded here.
 
-Download the latest asset from the
-[**Releases**](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/releases) page (look for a
-`wrapper-v*` tag).
+### Where to download
+
+The wrapper is published as **its own GitHub Release** — title **`HSMCppWrapper <ver>`**, tag
+**`wrapper-v<ver>`** — which is *separate* from the `HSMServer` / `server-v*` releases on the same page.
+Open that release and download the **single asset `HSMCppWrapper-<ver>.zip`**: that one zip *is* the
+whole bundle shown above — there is nothing else to grab.
+
+- Filtered list of wrapper releases:
+  [releases?q=wrapper-v](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/releases?q=wrapper-v)
+- A specific version: `https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/releases/tag/wrapper-v<ver>`
+
+Ignore the many `HSMServer` (`server-v*`) releases — those are the monitoring server, not this library.
 
 ---
 
@@ -177,7 +186,8 @@ Build / release instructions:
   build both configs, run the ABI smoke, and publish a Release with the zip.
 - The wrapper version is **independent** of the server version and of the native core's C ABI
   (`HSM_COLLECTOR_VERSION`). Each bundle's `MANIFEST.md` records the exact source commit.
-- To update: download the latest Release asset and repeat the §3 recipe.
+- To update: download the newest `HSMCppWrapper-<ver>.zip` (from the latest `wrapper-v*` release) and
+  repeat the §3 recipe.
 
 ---
 
