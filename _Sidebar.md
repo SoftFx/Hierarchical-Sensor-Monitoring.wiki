@@ -27,6 +27,9 @@
    - [Windows](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Windows-sensors-collection)
    - [Unix](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/wiki/Unix-sensors-collection)
 
+**HSM DataCollector (C++)**
+ - [C++ Wrapper Integration](Cpp-Wrapper-Integration)
+
 **HSM Web UI**
  - [Using HSM Site](Using-HSM-Site)
  - [Site Structure](Site-structure)
