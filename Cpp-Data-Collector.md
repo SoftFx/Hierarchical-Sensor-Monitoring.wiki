@@ -1,0 +1,184 @@
+# C++ Data Collector
+
+The native **C++ data collector** (`hsm::collector`) is the modern, CLR-free client library for
+sending sensor data to an HSM server from C++. It is a header-only C++ RAII API over a stable C ABI,
+consumed with CMake `find_package` (or vendored source). This page is for a developer integrating it
+into an application (e.g. an aggregator).
+
+> Looking to *relink* an existing consumer that used the old C++/CLI `DataCollectorProxy` wrapper
+> instead of writing a fresh integration? That is a different, compatibility-only path — ask the
+> maintainers; this page covers the native API.
+
+---
+
+## 1. What it is
+
+- **Library:** `hsm::collector` (CMake project `HsmCollectorNative`), in
+  [`src/native/collector/`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/src/native/collector).
+- **API:** header-only C++ RAII (`#include <hsm_collector/hsm_collector.hpp>`) over an `extern "C"`
+  ABI (`hsm_collector.h`) — no CLR / .NET.
+- **Language / build:** C++17, CMake ≥ 3.21, MSVC or Clang/GCC. The core and custom sensors are
+  cross-platform (CI builds Windows + Linux); the *built-in* OS/process/disk/network sensors are
+  Windows-only (Win32 `iphlpapi`/`pdh`).
+- **Transport:** libcurl (HTTPS), enabled with the `HSM_COLLECTOR_HTTP` build option.
+- **Errors:** every failing call throws `hsm::collector::Error` (a `std::runtime_error`).
+
+Two exported CMake targets:
+- `hsm_collector::hsm_collector_cpp` — the header-only C++ RAII API (link this).
+- `hsm_collector::hsm_collector_core` — the static core + C ABI (pulled in automatically).
+
+---
+
+## 2. How to get it (recommended)
+
+The collector is a **static library with transitive dependencies** (libcurl + Win32 `iphlpapi`/`pdh`),
+so the clean way to consume it is via CMake, which resolves those for you. Two options:
+
+### A. `find_package` from an installed package (prebuilt)
+
+Install the collector to a prefix, then point your build at it:
+
+```powershell
+cmake -S src/native/collector -B build/collector `
+  -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows `
+  -DHSM_COLLECTOR_HTTP=ON -DHSM_COLLECTOR_INSTALL=ON
+cmake --build build/collector --config Release
+cmake --install build/collector --config Release --prefix <install-prefix>
+```
+
+```cmake
+# in your CMakeLists.txt (with CMAKE_PREFIX_PATH pointing at <install-prefix>)
+find_package(hsm_collector CONFIG REQUIRED)
+target_link_libraries(your_app PRIVATE hsm_collector::hsm_collector_cpp)
+```
+
+The installed `hsm_collectorConfig.cmake` re-resolves `Threads` and (when built with HTTP) `CURL` for
+you. This is the path exercised by the CI `install-consume` lane. Canonical consumer:
+[`examples/console/standalone/CMakeLists.txt`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/src/native/collector/examples/console/standalone/CMakeLists.txt).
+
+### B. Vendor the source + `add_subdirectory`
+
+Copy or submodule `src/native/collector/` into your tree and:
+
+```cmake
+add_subdirectory(external/hsm_collector)
+target_link_libraries(your_app PRIVATE hsm_collector::hsm_collector_cpp)
+```
+
+No prebuilt binaries → no MSVC-runtime/ABI matching to worry about; your build compiles the collector.
+
+> **libcurl:** for the HTTPS transport (`HSM_COLLECTOR_HTTP=ON`) the consumer must provide libcurl —
+> easiest via vcpkg (`curl:x64-windows`). `conan` and `vcpkg` consumption are also supported and
+> covered by CI (`conan-consume` / `vcpkg-consume`).
+
+---
+
+## 3. How to use it
+
+Minimal integration (distilled from the runnable
+[`examples/console/main.cpp`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/src/native/collector/examples/console/main.cpp)):
+
+```cpp
+#include <hsm_collector/hsm_collector.hpp>
+namespace hc = hsm::collector;
+
+hc::CollectorOptions options;
+options.access_key      = "<product-access-key>";   // required
+options.server_address  = "https://<hsm-host>";     // required
+options.port            = 44330;                    // Sensor API port
+options.module          = "<Module>";               // node name in the tree
+options.computer_name   = "<host>";
+
+hc::Collector collector(options);
+
+collector.SetLogger([](hc::LogLevel lvl, const std::string& msg) { /* route to your log */ });
+collector.AddLifecycleListener([](hc::CollectorStatus st) { /* observe start/stop */ });
+
+// Built-in module sensors (collector alive / version / errors + queue self-diagnostics).
+collector.AddAllModuleSensors("1.0.0.0");
+
+// A custom double sensor with a "> 100" threshold alert (fluent DSL, attach BEFORE Start).
+auto alert = collector.CreateAlert(hc::AlertKind::Instant)
+                 .If(hc::AlertProperty::Value, hc::AlertOperation::GreaterThan, "100")
+                 .ThenNotify("[$product]$path $operation $target")
+                 .WithIcon(hc::AlertIcon::Warning);
+auto temperature = collector.CreateDoubleSensor("Example/Temperature");
+temperature.AttachAlert(alert);
+
+auto requests = collector.CreateRateSensor("Example/Requests");
+auto uptime   = collector.CreateFunctionSensor("Example/UptimeTicks",
+                    std::chrono::seconds(1), []() -> std::int32_t { return get_ticks(); });
+
+collector.Start();
+temperature.AddValue(93.5);
+requests.AddValue(1.0);
+// ... work ...
+collector.Stop();   // the destructor also disposes + joins; Start/Stop throw hc::Error on failure
+```
+
+Wrap construction / registration in `try { … } catch (const hc::Error& e) { … }`.
+
+> **Lifetime note:** state captured by reference into a collector-owned callback (e.g. a function
+> sensor's lambda) must **outlive the `Collector`** — the destructor joins the scheduler thread, so
+> declare such state *before* the collector.
+
+---
+
+## 4. `CollectorOptions` reference
+
+| Field | Meaning |
+|---|---|
+| `access_key` *(required)* | Product access key (GUID) on the HSM server |
+| `server_address` *(required)* | e.g. `https://host` |
+| `port` | Sensor API port (default 443; the repo server uses 44330) |
+| `module`, `computer_name`, `client_name` | Placement/identity in the sensor tree |
+| `package_collect_period_ms` | Send batching period (`0` → default 15000) |
+| `max_queue_size`, `max_values_in_package`, `request_timeout_ms`, `max_sensors` | Bounds (`0` → managed defaults) |
+| `allow_untrusted_server_certificate`, `allow_plaintext_transport` | TLS/transport relaxations (dev only) |
+| `exception_deduplicator_window_ms`, `max_deduplicated_messages` | Error-log dedup window |
+| `extra_request_headers`, `on_server_directive` | Server-directive channel (inject headers; observe `X-Hsm-Directive` responses) |
+
+Any numeric `0` means "use the managed default".
+
+---
+
+## 5. Sensors and alerts
+
+- **Instant sensors:** `CreateBool/Int/Double/String/EnumSensor(...)`.
+- **Bar sensors:** `CreateIntBarSensor` / `CreateDoubleBarSensor` (min/mean/max/count over a period).
+- **Rate:** `CreateRateSensor` (double).
+- **Last-value:** `CreateLastValue{Bool,Int,Double,String}Sensor`.
+- **Function (pull):** `CreateFunctionSensor` / `CreateValuesFunctionSensor` (int).
+- **File:** `CreateFileSensor(...)` → `SendFile(path)` / `AddContent(string)`.
+- **Built-in groups:** `AddSystemMonitoringSensors`, `AddProcessMonitoringSensors`,
+  `AddDiskMonitoringSensors`, `AddAllNetworkSensors`, `AddCollectorMonitoringSensors`,
+  `AddAllModuleSensors(version)`, `EnableServiceStatusMonitoring(name, period)` (Windows).
+- **Alerts:** `collector.CreateAlert(kind).If(property, op, "target").ThenNotify("…").WithIcon(…)` →
+  `sensor.AttachAlert(alert)` **before** `Start()`.
+
+The full API surface is in
+[`include/hsm_collector/`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/src/native/collector/include/hsm_collector)
+(`hsm_collector.hpp` is the umbrella include).
+
+---
+
+## 6. More examples
+
+Runnable examples under
+[`src/native/collector/examples/`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/src/native/collector/examples):
+`console` (every sensor kind, no server needed), `server-monitor`, `windows-monitor`, `crypto-monitor`.
+
+---
+
+## 7. Where to look (authoritative sources)
+
+| What | Where |
+|---|---|
+| Full runnable usage | [`examples/console/main.cpp`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/src/native/collector/examples/console/main.cpp) |
+| `find_package` consumer | [`examples/console/standalone/CMakeLists.txt`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/src/native/collector/examples/console/standalone/CMakeLists.txt) |
+| Public API headers | [`include/hsm_collector/`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/src/native/collector/include/hsm_collector) |
+| Behavior vs the old managed collector | [`docs/native-collector-migration.md`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/docs/native-collector-migration.md) |
+
+If a call throws or a sensor doesn't appear on the server, the useful details to report are: the
+`hsm::collector::Error` message, your `CollectorOptions` (minus the key), and the CMake consumption
+mode (`find_package` vs `add_subdirectory`).
