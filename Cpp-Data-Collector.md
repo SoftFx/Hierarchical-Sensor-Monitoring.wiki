@@ -32,9 +32,57 @@ Two exported CMake targets:
 ## 2. How to get it (recommended)
 
 The collector is a **static library with transitive dependencies** (libcurl + Win32 `iphlpapi`/`pdh`),
-so the clean way to consume it is via CMake, which resolves those for you. Two options:
+so the clean way to consume it is via CMake/vcpkg, which resolves those for you.
 
-### A. `find_package` from an installed package (prebuilt)
+### A. vcpkg registry (recommended)
+
+This repository is itself a **vcpkg registry** that serves the `hsm-collector` package, so a project can
+depend on it with no checkout of the HSM sources — the closest thing to a NuGet-style experience for C++.
+
+1. Add the registry to your project's `vcpkg-configuration.json`:
+
+```json
+{
+  "default-registry": {
+    "kind": "git",
+    "repository": "https://github.com/microsoft/vcpkg",
+    "baseline": "<your microsoft/vcpkg baseline>"
+  },
+  "registries": [
+    {
+      "kind": "git",
+      "repository": "https://github.com/SoftFx/Hierarchical-Sensor-Monitoring",
+      "baseline": "<HSM repo master commit>",
+      "packages": ["hsm-collector"]
+    }
+  ]
+}
+```
+
+Run `vcpkg x-update-baseline` to fill/refresh both baselines to each registry's latest commit — no need
+to copy commit SHAs by hand.
+
+2. Declare the dependency in your `vcpkg.json` (`http` = the libcurl HTTPS transport):
+
+```json
+{
+  "dependencies": [
+    { "name": "hsm-collector", "features": ["http"] }
+  ]
+}
+```
+
+3. Configure with the vcpkg toolchain, then link in CMake:
+
+```cmake
+find_package(hsm_collector CONFIG REQUIRED)
+target_link_libraries(your_app PRIVATE hsm_collector::hsm_collector_cpp)
+```
+
+vcpkg fetches and builds `hsm-collector` and its dependencies (libcurl for `[http]`, plus the Win32
+`iphlpapi`/`pdh`) automatically — this is the install path CI verifies in the `hsm-collector-registry` lane.
+
+### B. `find_package` from a local install (no registry)
 
 Install the collector to a prefix, then point your build at it:
 
@@ -56,7 +104,7 @@ The installed `hsm_collectorConfig.cmake` re-resolves `Threads` and (when built 
 you. This is the path exercised by the CI `install-consume` lane. Canonical consumer:
 [`examples/console/standalone/CMakeLists.txt`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/src/native/collector/examples/console/standalone/CMakeLists.txt).
 
-### B. Vendor the source + `add_subdirectory`
+### C. Vendor the source + `add_subdirectory`
 
 Copy or submodule `src/native/collector/` into your tree and:
 
