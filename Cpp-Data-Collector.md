@@ -123,6 +123,90 @@ No prebuilt binaries → no MSVC-runtime/ABI matching to worry about; your build
 
 ## 3. How to use it
 
+### Prerequisites
+
+- The HSM **server address** and its **Sensor API port** (default `44330`).
+- A **product access key** (a GUID) — create it in the HSM web UI; see [Access Keys](Access-keys).
+  The key decides which product the data lands under.
+
+### Quick start — a complete, copy-paste project
+
+Four files. `vcpkg-configuration.json` is the registry snippet from §2A above; the rest:
+
+**`vcpkg.json`**
+```json
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "dependencies": [
+    { "name": "hsm-collector", "features": ["http"] }
+  ]
+}
+```
+
+**`CMakeLists.txt`**
+```cmake
+cmake_minimum_required(VERSION 3.21)
+project(my_app LANGUAGES CXX)
+
+find_package(hsm_collector CONFIG REQUIRED)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE hsm_collector::hsm_collector_cpp)
+target_compile_features(my_app PRIVATE cxx_std_17)
+```
+
+**`main.cpp`**
+```cpp
+#include <hsm_collector/hsm_collector.hpp>
+
+#include <chrono>
+#include <iostream>
+#include <thread>
+
+int main()
+{
+    namespace hc = hsm::collector;
+    try
+    {
+        hc::CollectorOptions options;
+        options.access_key     = "<product-access-key>";  // required — see Prerequisites
+        options.server_address = "https://<hsm-host>";    // required
+        options.port           = 44330;                   // Sensor API port
+        options.module         = "MyApp";                 // where it appears in the tree
+
+        hc::Collector collector(options);
+        auto load = collector.CreateDoubleSensor("MyApp/load");
+
+        collector.Start();
+        for (int i = 0; i < 5; ++i)
+        {
+            load.AddValue(1.5 * i);
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+        }
+        collector.Stop();   // flushes what's queued
+    }
+    catch (const hsm::collector::Error& ex)
+    {
+        std::cerr << "hsm collector: " << ex.what() << '\n';
+        return 1;
+    }
+    return 0;
+}
+```
+
+**Build** (vcpkg resolves `hsm-collector` + libcurl from the registry):
+```powershell
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake
+cmake --build build --config Release
+```
+
+Run it, then open the HSM web UI: the sensor shows up in the tree under your product as
+`MyApp/load`. If nothing appears, check the access key and that the host/port are reachable —
+failures surface as `hsm::collector::Error` (see the `catch` above).
+
+### Walkthrough
+
 Minimal integration (distilled from the runnable
 [`examples/console/main.cpp`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/blob/master/src/native/collector/examples/console/main.cpp)):
 
