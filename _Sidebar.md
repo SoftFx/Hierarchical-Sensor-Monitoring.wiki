@@ -39,3 +39,6 @@
 **Grafana**
  - [Integration with Grafana](Integration-with-Grafana)
  - [Supported Datasources](Supported-Grafana-datasources)
+
+**Maintainers**
+ - [Release Process](Release-Process)
