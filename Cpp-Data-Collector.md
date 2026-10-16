@@ -18,8 +18,11 @@ into an application (e.g. an aggregator).
 - **API:** header-only C++ RAII (`#include <hsm_collector/hsm_collector.hpp>`) over an `extern "C"`
   ABI (`hsm_collector.h`) — no CLR / .NET.
 - **Language / build:** C++17, CMake ≥ 3.21, MSVC or Clang/GCC. The core and custom sensors are
-  cross-platform (CI builds Windows + Linux); the *built-in* OS/process/disk/network sensors are
-  Windows-only (Win32 `iphlpapi`/`pdh`).
+  cross-platform (CI builds Windows + Linux). The *built-in* OS/process/disk sensors read Win32 on
+  Windows and `/proc` + `statvfs` on Linux (call `InstallLinuxMetricSources()` before `Start()`,
+  see §5); the network, Windows-info and service-status groups are Windows-only.
+- **Current version:** `0.11.1` (registry tag `collector-v0.11.1`). The library reports its own
+  version as `HSM_COLLECTOR_VERSION_STRING` and posts it to `.module/Collector version`.
 - **Transport:** libcurl (HTTPS), enabled with the `HSM_COLLECTOR_HTTP` build option.
 - **Errors:** every failing call throws `hsm::collector::Error` (a `std::runtime_error`).
 
@@ -229,7 +232,7 @@ collector.AddLifecycleListener([](hc::CollectorStatus st) { /* observe start/sto
 // Built-in module sensors (collector alive / version / errors + queue self-diagnostics).
 collector.AddAllModuleSensors("1.0.0.0");
 
-// A custom double sensor with a "> 100" threshold alert (fluent DSL, attach BEFORE Start).
+// A custom double sensor with a "> 100" threshold alert (fluent DSL; attach before or after Start).
 auto alert = collector.CreateAlert(hc::AlertKind::Instant)
                  .If(hc::AlertProperty::Value, hc::AlertOperation::GreaterThan, "100")
                  .ThenNotify("[$product]$path $operation $target")
@@ -277,7 +280,8 @@ Any numeric `0` means "use the managed default".
 ## 5. Sensors and alerts
 
 - **Instant sensors:** `CreateBool/Int/Double/String/EnumSensor(...)`.
-- **Bar sensors:** `CreateIntBarSensor` / `CreateDoubleBarSensor` (min/mean/max/count over a period).
+- **Bar sensors:** `CreateIntBarSensor` / `CreateDoubleBarSensor` (min/mean/max/count and, since
+  0.11.0, the population standard deviation `StdDev` over a period; the server draws it as a band).
 - **Rate:** `CreateRateSensor` (double).
 - **Last-value:** `CreateLastValue{Bool,Int,Double,String}Sensor`.
 - **Function (pull):** `CreateFunctionSensor` / `CreateValuesFunctionSensor` (int).
@@ -286,7 +290,31 @@ Any numeric `0` means "use the managed default".
   `AddDiskMonitoringSensors`, `AddAllNetworkSensors`, `AddCollectorMonitoringSensors`,
   `AddAllModuleSensors(version)`, `EnableServiceStatusMonitoring(name, period)` (Windows).
 - **Alerts:** `collector.CreateAlert(kind).If(property, op, "target").ThenNotify("…").WithIcon(…)` →
-  `sensor.AttachAlert(alert)` **before** `Start()`.
+  `sensor.AttachAlert(alert)`. Before `Start()` the alert rides the Start registration; attached
+  while the collector runs (0.9.1) the sensor is re-registered at the worker's next cycle.
+
+### Registering while running, descriptions, Linux built-ins (0.9 – 0.11)
+
+- **Sensors created after `Start()` are registered on the server (0.9.1).** Any `Create…Sensor`
+  call while the collector runs queues the registration; the worker posts it to `/commands` before
+  that cycle's values, and `Stop()` flushes it first. Before 0.9.1 such a sensor reached the server
+  through its values only, without metadata or alerts.
+- **Description updates (0.10.0).** `hsm_sensor_set_description(sensor.handle(), "text")` (C ABI;
+  there is no RAII wrapper yet) replaces the registration description and re-registers the sensor
+  with the same rules as `AttachAlert`. Pass `""` to clear a description the server already has;
+  `NULL` means "unchanged".
+- **Linux built-in sensors (0.7.2).** On Linux call `collector.InstallLinuxMetricSources()` before
+  `Start()`, then the usual `AddSystemMonitoringSensors()` / `AddProcessMonitoringSensors()` /
+  `AddDiskMonitoringSensors()` post live values: `Total CPU`
+  (`/proc/stat`), `Free RAM memory` (`/proc/meminfo` `MemAvailable`), `Free space on disk` and its
+  prediction (`statvfs("/")`), `Process CPU` / `Process memory` / `Process thread count`
+  (`/proc/self`). Each reads the same OS source with the same normalization as the managed Unix
+  sensor, so the two collectors report identical values. Off Linux the call
+  throws `hsm::collector::Error`.
+- **Enum sensors with full options (0.9.0).** `hsm_collector_create_enum_sensor_with_sensor_options`
+  registers an enum sensor with both its `EnumOptions` and the complete sensor-options surface.
+- **Lifecycle markers (0.7.4).** `.module/Version` and `.module/Collector version` post a value
+  with a `Start: …` / `Stop: …` comment on every Start and Stop.
 
 The full API surface is in
 [`include/hsm_collector/`](https://github.com/SoftFx/Hierarchical-Sensor-Monitoring/tree/master/src/native/collector/include/hsm_collector)
