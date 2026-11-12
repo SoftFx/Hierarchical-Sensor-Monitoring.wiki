@@ -39,7 +39,7 @@ await collector.Stop();
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `ServerAddress` | string | `"localhost"` | HSM server address — include `https://` |
-| `Port` | int | `44330` | HSM server sensor port |
+| `Port` | int | `443` | HSM server port (443 since #1590). `44330` of the old two-port scheme is no longer served (#1696): a collector still configured with it must be set to 443 |
 | `AccessKey` | string | — | **Required.** Access key from the product settings |
 | `ClientName` | string | — | Identifier for this collector instance (shown in server logs) |
 | `ComputerName` | string | — | Host name used in built-in sensor paths. Defaults to `Environment.MachineName` if not set |
@@ -157,7 +157,7 @@ These sensors expose the DataCollector's own internal health. Always recommended
 | `Collector errors` | String | Internal DataCollector errors (connection failures, exceptions) |
 | `Queue overflow` | IntBar | Count of values dropped due to queue overflow (should be 0) |
 | `Package content size` | IntBar | Number of values per sent package |
-| `Package process time` | IntBar | Time to process and send a package (ms) |
+| `Package process time` | DoubleBar | Per sent package, the average time (seconds) its values waited in the send queue before the package was collected |
 | `Package data count` | IntBar | Total values sent per package |
 | `Product version` | Version | Version of the monitored application |
 
