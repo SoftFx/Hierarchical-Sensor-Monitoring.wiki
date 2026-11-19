@@ -43,3 +43,4 @@
 
 **Maintainers**
  - [Release Process](Release-Process)
+ - [Sensor History Storage Research](Sensor-History-Storage-Research)
