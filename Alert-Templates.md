@@ -1,110 +1,85 @@
 # Alert Templates
 
-Alert Templates let you define a set of alert policies once and apply them automatically to multiple sensors based on a **path pattern** and **sensor type**.
+An alert template defines rules once and puts them on every matching sensor of a folder's
+products, including sensors that appear later. Use it when many sensors need the same rule, such as
+"CPU above 90%" on every machine.
 
-Instead of manually configuring alerts on each sensor, you create a template — and any sensor that matches the template's path and type inherits its policies automatically.
+**Before you start:** the products are in a folder (**Products → Add folder**), and you may change
+that folder. Chats for the messages are connected to the folder: see [Chats](Chats).
 
----
+## What a template is made of
 
-## When to Use Templates
-
-- You have many sensors with the same monitoring requirements (e.g., all CPU sensors should alert above 90%)
-- You want to enforce consistent alert rules across a product or folder
-- You add new sensors regularly and want them configured automatically
-
----
-
-## Managing Templates
-
-Go to **Alerts → Templates** in the HSM Web UI.
-
-Templates are **scoped to a Folder** — they apply only to sensors in products belonging to that folder.
-
----
-
-## Template Fields
-
-| Field | Description |
+| Part | Meaning |
 |---|---|
-| **Name** | Display name for the template |
-| **Folder** | Which folder's sensors this template applies to |
-| **Path pattern** | Glob-style pattern to match sensor paths |
-| **Sensor type** | The sensor type to match, or **Any type** |
-| **Alert policies** | One or more conditions (same as regular sensor alerts) |
-| **TTL** | Optional inactivity timeout |
+| Folder | The template works on the products of this folder only. |
+| Type | The sensor type it matches, or **Any**. Table sensors have no alerts. |
+| Paths | One or more patterns of full sensor paths, product name first, such as `demo-shop/*/cpu`. |
+| Alerts | Value rules and silence rules, built as in [Value Rules](Value-Rules). |
+| Name | Unique on the server. |
 
----
+## Path patterns
 
-## Path Pattern Matching
+A pattern is compared with the sensor's whole path, from the product name to the sensor name.
 
-The path pattern uses **glob-style wildcards** to match sensor full paths.
+| Pattern | Matches | Does not match |
+|---|---|---|
+| `demo-shop/*/cpu` | `demo-shop/web-01/cpu`, `demo-shop/web-02/cpu` | `demo-shop/eu/web-01/cpu` |
+| `demo-shop/web-*/cpu` | `demo-shop/web-01/cpu` | `demo-shop/db-01/cpu` |
+| `*/*/cpu` | a `cpu` sensor one node below any product of the folder | `cpu` at other depths |
 
-| Pattern | Matches |
-|---|---|
-| `MyProduct/Services/*/cpu` | Any sensor named `cpu` one level under `Services` |
-| `MyProduct/**/memory` | Any `memory` sensor anywhere under `MyProduct` |
-| `*/process/cpu` | Any product, then `process/cpu` |
-| `MyProduct/worker-*/status` | Sensors like `worker-1/status`, `worker-prod/status` |
+`*` stands for any characters within one level: it never crosses `/`. There is no pattern for "any
+depth": write one pattern per depth. Keep to letters, digits, `-`, `_` and `*` in patterns; a `.`
+matches any character.
 
-The match is against the **full sensor path** including the product name.
+## In the web UI
 
----
+1. **Alerts → Alert Templates → Add Template**, or right-click a sensor in the tree and choose
+   **Add alert template...**.
+2. Choose the **Folder** and the **Type**, add one or more paths with **Add path**, and a **Name**.
+3. Under **Alerts**, choose **Add** and build the rule.
+4. Choose **Create**.
 
-## Sensor Type Filter
+Check: the **Affected Sensors** column of **Alert Templates** shows how many sensors got the rules.
 
-A template can be restricted to a specific sensor type (Bool, Int, Double, etc.) or set to **Any type** to match all sensors at a given path regardless of type.
+## Through the management API or MCP
 
-| Setting | Behaviour |
-|---|---|
-| Specific type (e.g. `Double`) | Only applies to Double sensors matching the path |
-| **Any type** | Applies to all sensor types at matching paths |
+`POST /api/v1/alertTemplates`, or the MCP tool `create_alert_template`. The template's body uses
+numbers for its enums; MCP clients get the full table in the tool's description, the management API
+in `/api/swagger`. Example: double sensors called `cpu` one level below the product `demo-shop`;
+alert when the value stays above 90 for 10 minutes:
 
----
-
-## How Templates Are Applied
-
-When a sensor is created or its path changes, HSM checks all templates in the sensor's folder:
-
-1. Does the sensor's full path match the template's path pattern?
-2. Does the sensor's type match the template's sensor type (or is it "Any type")?
-3. Is the sensor's product in the template's folder?
-
-If all three match, the template's policies are applied to the sensor.
-
-> Templates are applied automatically. You do not need to manually assign them to sensors.
-
----
-
-## Template vs Manual Policies
-
-A sensor can have both template-applied policies and manually added policies. They coexist independently.
-
-If a template is updated, the changes propagate automatically to all matching sensors.
-
----
-
-## Example Use Cases
-
-**Alert on high CPU for all services:**
-```
-Path pattern: */services/*/cpu
-Sensor type: Double
-Condition: Value > 90
-Template: "[$product] $sensor CPU high: $value%"
+```json
+{
+  "name": "CPU high",
+  "folderId": "<FOLDER_ID>",
+  "sensorType": 2,
+  "paths": ["demo-shop/*/cpu"],
+  "policies": [{
+    "conditions": [{ "property": 20, "operation": 2, "target": { "type": 0, "value": "90" } }],
+    "confirmationPeriod": 6000000000,
+    "destination": { "chats": { "<CHAT_ID>": "ops-team" } },
+    "template": "$product $path = $value",
+    "sensorStatus": 1
+  }],
+  "ttlPolicies": [],
+  "ttls": []
+}
 ```
 
-**TTL alert for all heartbeat sensors:**
-```
-Path pattern: **/alive
-Sensor type: Bool
-TTL: 5 minutes
-Message: "[$product] $path is not responding"
-```
+Here `property` 20 is Value, `operation` 2 is greater than, `sensorType` 2 is Double,
+`sensorStatus` 1 is Error, and `confirmationPeriod` is in 100-nanosecond ticks (6,000,000,000 is 10
+minutes). `GET /api/v1/folders` gives the folder id, `GET /api/v1/chats` the chat id.
 
-**Error status on any sensor in a critical product:**
-```
-Path pattern: CriticalProduct/**
-Sensor type: Any type
-Condition: Status = Error
-Message: "🔴 [$product] $sensor: $status — $comment"
-```
+The answer lists `warnings` when a pattern matched no sensor, or a sensor refused a rule.
+
+## Changing and deleting
+
+- Changing a template changes its rules on every matching sensor.
+- On a sensor, a rule from a template can only be switched on or off.
+- Deleting a template removes its rules from all sensors.
+
+## See also
+
+- [Value Rules](Value-Rules)
+- [Silence Rules](Silence-Rules)
+- [Alert Conditions](Reference-Alert-Conditions)
